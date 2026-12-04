@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="refresh" content="3600" />
+    <style>
+      :root {
+        --img-padding: 0;
+        --content-container-bg: #00000030;
+        --content-container-text: #CCC;
+      }
+
+      * {
+        padding: 0;
+        margin: 0;
+        box-sizing: border-box;
+      }
+      
+      body {
+        font-family: monospace;
+        background-color: black;
+        height: 100vh;
+        font-size: 10px;
+      }
+
+      .hide-cursor {
+        position: absolute;
+        z-index: 100;
+        right:0;
+        bottom:0;
+        width: 100px;
+        height: 100px;
+        cursor: none;
+      }
+      
+      .foreground {
+        position: absolute;
+        inset: var(--img-padding);
+        background-size: contain;
+        background-position: center;
+        background-repeat: no-repeat;
+      }
+
+      .background {
+        position: absolute;
+        top:0;
+        left:0;
+        right:0;
+        bottom:0;
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        filter: blur(30px) opacity(0.3);
+      }
+      
+
+      .content-container {
+        position: absolute;
+        padding: 0.2em 0.5em;
+        background-color: var(--content-container-bg);
+        color: var(--content-container-text);
+        border-radius: 0.5em;
+      }
+      
+      .main-container {
+        top: 1em;
+        left: 1em;
+      }
+
+      .second-container {
+        bottom: 1em;
+        left: 1em;
+      }
+      
+      h1, h2 {
+        display: inline-block;
+      }
+
+      .dates {
+        opacity: 0.5;
+      }
+
+    </style>
+  </head>
+  <body>
+    <div class="background"></div>
+    <div class="foreground"></div>
+    <div class="content-container main-container">
+      <h1 class="title"></h1>
+      <h1 class="dates"></h1>
+    </div>
+    <div class="content-container second-container">
+      <h1 class="artist"></h1>
+    </div>
+    <div class="hide-cursor"></div>
+    <script defer>
+      const ART_TYPES = [
+        "photograph", 
+        "painting", 
+        "digital_art", 
+        "sculpture", 
+        "drawing", 
+        "miniature"
+      ];
+      const API_KEY = 'd9168e0e57694e459c92207c7a63fb78';
+
+      function setBackground(data) {
+        const e = document.querySelector(".background");
+        e.style.backgroundImage = `url(${data.url})`;
+      }
+
+      function setForeground(data) {
+        const e = document.querySelector(".foreground");
+        e.style.backgroundImage = `url(${data.url})`;
+      }
+
+      function setDetails(data) {
+        const title = document.querySelector(".title");
+        title.innerHTML = data.title;
+
+        const dates = document.querySelector(".dates");
+        const datesStr = 
+        [
+          data.dates.start, 
+          data.dates.end && data.dates.end !== data.dates.start &&data.dates.end
+        ].filter((v) => !!v).join("-");
+        if(datesStr.length) {
+          dates.innerHTML = datesStr;
+        }
+
+        const artist = document.querySelector(".artist");
+        artist.innerHTML = data.artist;
+      }
+
+      async function getPicsum() {
+        const url = new URL("https://picsum.photos/v2/list"); 
+        url.searchParams.append("limit", 100);
+        // url.searchParams.append("offset", Math.floor(Math.random() * 40));
+
+        const response = await fetch(url, {
+          headers: {
+            "Content-Type": "application/json"
+          }
+        })
+        .then(response => {
+          if (!response.ok) {
+            throw new Error(`HTTP error! Status: ${response.status}`);
+          }
+          return response.json();
+        })
+        .catch(error => {
+          console.error("Fetch error", error);
+        });
+        // .then((data) => {
+        //   return data[0]
+        // });
+        const index = Math.floor(response.length * Math.random())
+        const artwork = response[index];
+        console.log({artwork});
+        try {
+          return {
+            request: {
+              url,
+              response,
+            },
+            title: "Untitled",
+            artist: artwork.author || "unknown",
+            origin: "unknown",
+            description: "none",
+            dates: {
+              start: 1900,
+              end: 1901
+            },
+            url: artwork.download_url,
+          }
+        } catch(e) {
+          console.log(e, {url, response, index, artwork})
+        }
+      }
+
+      async function getArtSearchQuery(params) {
+        const url = new URL("https://api.artsearch.io/artworks");
+        url.searchParams.append("type", params.type);
+        url.searchParams.append("offset", params.offset);
+        url.searchParams.append("number", 1);
+
+        const response = await fetch(url, {
+          method: 'GET',
+          headers: {
+            'x-api-key': API_KEY
+          }
+        })
+        .then(response => {
+          if (!response.ok) 
+            throw new Error(`HTTP error! Status: ${response.status}`);
+          return response.json();
+        })
+        .catch(error => {
+          console.error("Fetch error", error);
+        });
+        try {
+          const artwork = response.artworks[0];
+          return {
+            request: {
+              params,
+              url,
+              response,
+            },
+            title: artwork.title || "untitled",
+            artist: artwork.author || "unknown",
+            origin: artwork.origin || "unknown",
+            description: artwork.description || "none",
+            dates: {
+              start: artwork.start_date,
+              end: artwork.end_date
+            },
+            url: artwork.image
+          };
+        } catch(e) {
+          console.log(e, {params, url, response})
+        }
+      }
+
+      async function getArt(source) {
+        switch(source) {
+          case "art-search":
+            return getArtSearchQuery({
+              type: ART_TYPES[Math.floor(ART_TYPES.length * Math.random())],
+              offset: Math.round(Math.random() * 1000)
+            });
+          case "picsum-photos":
+            return getPicsum();
+          default:
+            throw Error(`Unrecognized source: ${source}`)
+        }
+      }
+
+      async function updateImage() {
+        const data = await getArt("art-search");
+        console.log(data);
+        setBackground(data);
+        setForeground(data);
+        setDetails(data);
+      }
+
+      updateImage()
+    </script>      
+  </body>
+</html>
