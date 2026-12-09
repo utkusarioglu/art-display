@@ -22,5 +22,10 @@ export const App = () => {
     .filter((v) => !!v)
     .join("-");
 
-  return <ArtworkDisplay artwork={{ ...req.artwork, dateString }} />;
+  return (
+    <>
+      <ArtworkDisplay artwork={{ ...req.artwork, dateString }} />;
+      {req.timeWarning ? <div className={style.warn} /> : null}
+    </>
+  );
 };

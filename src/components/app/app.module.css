@@ -2,3 +2,12 @@
   color: red;
   font-size: 80px;
 }
+
+.warn {
+  border-color: gray;
+  border-width: 10px;
+  border-style: solid;
+  box-sizing: border-box;
+  position: absolute;
+  inset: 0;
+}

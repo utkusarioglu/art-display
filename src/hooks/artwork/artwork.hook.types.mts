@@ -5,6 +5,7 @@ interface ArtworkLoading {
 interface ArtworkLoaded {
   type: "resolved";
   artwork: ArtworkDetails;
+  timeWarning: boolean;
 }
 
 interface ArtworkFailed {
