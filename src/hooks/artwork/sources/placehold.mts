@@ -17,6 +17,7 @@ export function placehold(): Promise<ArtworkDetails> {
           end: 1901,
         },
         request: {
+          params: null,
           url: new URL(url),
           response: {} as Response,
         },

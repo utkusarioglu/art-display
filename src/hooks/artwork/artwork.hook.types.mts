@@ -25,6 +25,7 @@ export interface ArtworkDetails {
     end: number;
   };
   request: {
+    params: Record<string, any> | null;
     url: URL;
     response: Response;
   };
@@ -32,4 +33,4 @@ export interface ArtworkDetails {
 
 export type ArtworkFetcher = () => Promise<ArtworkDetails>;
 
-export type ArtworkSource = "placehold";
+export type ArtworkSource = "placehold" | "picsum" | "art-search";
