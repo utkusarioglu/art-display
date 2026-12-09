@@ -1,0 +1,31 @@
+services:
+  dev:
+    container_name: art-display
+    # image: utkusarioglu/node-devcontainer:23-ubuntu-test-24
+    # image: utkusarioglu/react-native-android-devcontainer:35-23-ubuntu-test-24
+    image: utkusarioglu/react-native-android-devcontainer:36-24-ubuntu-test-27
+    stdin_open: true
+    init: true
+    ports:
+      - 3000:3000/tcp
+    volumes:
+      - type: bind
+        source: ..
+        target: /workdir
+      - type: bind
+        source: /home/utkusarioglu/.config/gh
+        target: /home/dev/.config/gh
+      - type: volume
+        source: pnpm-store
+        target: /workdir/node_modules/.pnpm-store/v11
+    networks:
+      - telemetry
+
+volumes:
+  pnpm-store:
+    name: art-display-pnpm-store
+
+networks:
+  telemetry:
+    name: telemetry
+    driver: bridge
