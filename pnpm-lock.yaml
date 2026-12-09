@@ -201,6 +201,9 @@ importers:
       vite:
         specifier: ^8.4.0
         version: 8.4.2(@types/node@26.6.11)
+      vite-plugin-singlefile:
+        specifier: ^2.3.4
+        version: 2.3.4(vite@8.4.2(@types/node@26.6.11))
 
 packages:
 
@@ -862,6 +865,16 @@ packages:
     peerDependencies:
       browserslist: '>= 4.21.0'
 
+  vite-plugin-singlefile@2.3.4:
+    resolution: {integrity: sha512-1FAhlTCL6KJDpSUudrVU+gspapvS+tmKCg70vwNaAU6tyXn3E/C6+NnwQIze06byhBRv7VggZ78K0h+J/Rsdrg==}
+    engines: {node: '>18.0.0'}
+    peerDependencies:
+      rollup: ^4.59.0
+      vite: ^5.4.21 || ^6.0.0 || ^7.0.0 || ^8.0.0
+    peerDependenciesMeta:
+      rollup:
+        optional: true
+
   vite-prerender-plugin@0.5.15:
     resolution: {integrity: sha512-PpYg+jr4MRFD3SEcY5ei7HFPsLscwoEuR10kg8VBuJzUlVidPY53GINlc5erPukI7+cE4QL6RcT6Z9kSGS8t3w==}
     peerDependencies:
@@ -1477,6 +1490,11 @@ snapshots:
       browserslist: 4.29.6
       escalade: 3.2.0
       picocolors: 1.1.1
+
+  vite-plugin-singlefile@2.3.4(vite@8.4.2(@types/node@26.6.11)):
+    dependencies:
+      picomatch: 4.0.7
+      vite: 8.4.2(@types/node@26.6.11)
 
   vite-prerender-plugin@0.5.15(vite@8.4.2(@types/node@26.6.11)):
     dependencies:
