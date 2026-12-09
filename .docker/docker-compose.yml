@@ -1,6 +1,19 @@
 services:
+  init:
+    container_name: art-display-init
+    image: busybox:latest
+    restart: no
+    user: 0:0
+    volumes:
+      - type: volume
+        source: pnpm-store
+        target: /data
+    command: ["sh", "-c", "chown -R 1000:1000 /data && chmod -R 775 /data"]
   dev:
     container_name: art-display
+    depends_on:
+      init:
+        condition: service_completed_successfully
     # image: utkusarioglu/node-devcontainer:23-ubuntu-test-24
     # image: utkusarioglu/react-native-android-devcontainer:35-23-ubuntu-test-24
     image: utkusarioglu/react-native-android-devcontainer:36-24-ubuntu-test-27
