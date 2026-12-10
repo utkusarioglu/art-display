@@ -1,25 +1,25 @@
 import type { FC } from "preact/compat";
-import type { ArtworkDetails } from "../../hooks/artwork/artwork.hook.types.mts";
+import type { ArtworkDetailsEnriched } from "../../hooks/artwork/manager/manager.types.mts";
 import style from "./artwork-display.module.css";
 
 interface ArtworkDisplayProps {
-  artwork: ArtworkDetails & { dateString: string };
+  artwork: ArtworkDetailsEnriched & { dateString: string };
 }
 
 export const ArtworkDisplay: FC<ArtworkDisplayProps> = ({
-  artwork: { url, title, artist, dateString },
+  artwork: { title, artist, dateString, img, qrCode },
 }) => (
   <>
     <div
       className={style.background}
       style={{
-        backgroundImage: `url(${url})`,
+        backgroundImage: `url(${img.src})`,
       }}
     ></div>
     <div
       className={style.foreground}
       style={{
-        backgroundImage: `url(${url})`,
+        backgroundImage: `url(${img.src})`,
       }}
     ></div>
     <div className={[style.contentContainer, style.topContainer].join(" ")}>
@@ -28,6 +28,6 @@ export const ArtworkDisplay: FC<ArtworkDisplayProps> = ({
     <div className={[style.contentContainer, style.bottomContainer].join(" ")}>
       <h1 class="artist">{artist}</h1>
     </div>
-    <div className={style.hideCursor}></div>
+    <img className={style.qrCode} src={qrCode} />
   </>
 );

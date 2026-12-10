@@ -1,4 +1,4 @@
-import type { ArtworkDetails } from "../artwork.hook.types.mts";
+import type { ArtworkDetails } from "../manager/manager.types.mts";
 
 export async function picsum(): Promise<ArtworkDetails> {
   const url = new URL("https://picsum.photos/v2/list");

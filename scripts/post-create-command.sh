@@ -1,3 +1,7 @@
 #!/usr/bin/env bash
 
-curl -fsSL https://get.pnpm.io | sh -
+if [ -z $(which pnpm) ]; then
+  curl -fsSL https://get.pnpm.io | sh -
+fi
+
+export alias yarn=pnpm

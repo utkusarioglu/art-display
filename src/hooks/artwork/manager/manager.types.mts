@@ -4,7 +4,7 @@ interface ArtworkLoading {
 
 interface ArtworkLoaded {
   type: "resolved";
-  artwork: ArtworkDetails;
+  artwork: ArtworkDetailsEnriched;
   timeWarning: boolean;
 }
 
@@ -32,6 +32,15 @@ export interface ArtworkDetails {
   };
 }
 
+export type ArtworkDetailsEnriched = ArtworkDetails & {
+  img: HTMLImageElement;
+  qrCode: string;
+  naturalWidth: number;
+  naturalHeight: number;
+};
+
 export type ArtworkFetcher = () => Promise<ArtworkDetails>;
+
+export type ArtworkFetcherEnriched = () => Promise<ArtworkDetailsEnriched>;
 
 export type ArtworkSource = "placehold" | "picsum" | "art-search";

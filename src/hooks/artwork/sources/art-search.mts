@@ -1,4 +1,4 @@
-import type { ArtworkDetails } from "../artwork.hook.types.mts";
+import type { ArtworkDetails } from "../manager/manager.types.mts";
 
 const ART_TYPES = [
   "photograph",

@@ -1,0 +1,27 @@
+.frameBorder {
+  border-width: 15px;
+  border-style: solid;
+  box-sizing: border-box;
+  position: absolute;
+  inset: 0;
+}
+
+.frameText {
+  color: black;
+  position: absolute;
+  top: 2px;
+  left: 15px;
+  font-weight: 900;
+}
+
+.loading {
+  border-color: gray;
+}
+
+.warn {
+  border-color: orange;
+}
+
+.error {
+  border-color: red;
+}

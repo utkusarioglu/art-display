@@ -1,4 +1,4 @@
-import type { ArtworkDetails } from "../artwork.hook.types.mts";
+import type { ArtworkDetails } from "../manager/manager.types.mts";
 
 export function placehold(): Promise<ArtworkDetails> {
   const resolution = "1920x1080";

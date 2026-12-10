@@ -1,13 +1,3 @@
-.hideCursor {
-  position: absolute;
-  z-index: 100;
-  right: 0;
-  bottom: 0;
-  width: 100px;
-  height: 100px;
-  cursor: none;
-}
-
 .foreground {
   position: absolute;
   inset: var(--img-padding);
@@ -48,4 +38,10 @@
 
 .dates {
   opacity: 0.5;
+}
+
+.qrCode {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
 }
