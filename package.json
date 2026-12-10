@@ -1,23 +1,5 @@
 {
-  "name": "workdir",
-  "private": true,
-  "version": "0.0.0",
-  "type": "module",
-  "scripts": {
-    "dev": "vite",
-    "build": "tsc -b && vite build",
-    "preview": "vite preview"
-  },
-  "dependencies": {
-    "@types/qrcode": "^1.5.6",
-    "preact": "^11.2.0",
-    "qrcode": "^1.5.4"
-  },
-  "devDependencies": {
-    "@preact/preset-vite": "^2.10.6",
-    "@types/node": "^26.6.6",
-    "typescript": "~7.0.2",
-    "vite": "^8.4.0",
-    "vite-plugin-singlefile": "^2.3.4"
-  }
+  "workspaces": [
+    "src/apps/*"
+  ]
 }
