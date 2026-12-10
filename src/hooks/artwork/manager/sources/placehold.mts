@@ -4,6 +4,12 @@ export function placehold(): Promise<ArtworkDetails> {
   const resolution = "1920x1080";
   const url = `https://placehold.co/${resolution}`;
 
+  const infoUrl = new URL("https://google.com/search");
+  infoUrl.searchParams.set(
+    "q",
+    "what is the best way to tell a goat that I'm not a good bunny but I could in fact cosplay as a wool covered sparrow",
+  );
+
   return new Promise<ArtworkDetails>((resolve) => {
     setTimeout(() => {
       return resolve({
@@ -12,7 +18,7 @@ export function placehold(): Promise<ArtworkDetails> {
         title: resolution,
         origin: "somewhere",
         description: "none",
-        infoUrl: "https://fdff.com",
+        infoUrl: infoUrl.toString(),
         dates: {
           start: 1900,
           end: 1901,

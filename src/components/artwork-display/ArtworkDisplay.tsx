@@ -1,4 +1,4 @@
-import { useEffect, useState, type FC } from "preact/compat";
+import { type FC } from "preact/compat";
 import type { ArtworkDetailsEnriched } from "../../hooks/artwork/manager/manager.types.mts";
 import style from "./artwork-display.module.css";
 
@@ -9,14 +9,6 @@ interface ArtworkDisplayProps {
 export const ArtworkDisplay: FC<ArtworkDisplayProps> = ({
   artwork: { title, artist, dateString, preloaded, qrCode },
 }) => {
-  // const [dataUrl, setDataUrl] = useState("");
-
-  // useEffect(() => {
-  //   console.log(blob);
-  //   setDataUrl(URL.createObjectURL(blob));
-  //   return () => URL.revokeObjectURL(dataUrl);
-  // }, [blob]);
-
   const imgStyle = {
     backgroundImage: `url(${preloaded.src})`,
   };
@@ -41,7 +33,7 @@ const ArtworkDisplayTop: FC<ArtworkDisplayTopProps> = ({
   title,
   dateString,
 }) =>
-  title !== undefined && dateString !== undefined ? (
+  title !== undefined || dateString !== undefined ? (
     <div className={[style.contentContainer, style.topContainer].join(" ")}>
       {title !== undefined ? <h1>{title}</h1> : null}{" "}
       {dateString !== undefined ? <h2>{dateString}</h2> : null}

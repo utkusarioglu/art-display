@@ -15,7 +15,7 @@ export class Timer {
     }
     return new Promise<void>((resolve) => {
       const dur = this.params.act.duration - this.params.warn.duration;
-      this.warnId = setTimeout(() => {
+      this.warnId = window.setTimeout(() => {
         this.runWarn();
         resolve();
       }, dur);
@@ -31,7 +31,7 @@ export class Timer {
       clearTimeout(this.actId);
     }
     return new Promise<void>((resolve, reject) => {
-      this.actId = setTimeout(() => {
+      this.actId = window.setTimeout(() => {
         this.runAct().then(resolve).catch(reject);
       }, this.params.warn.duration);
     });

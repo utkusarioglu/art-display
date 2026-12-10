@@ -12,8 +12,8 @@ export function useRandomArtwork() {
       source,
       qrCode: {
         enabled: true,
-        size: 60,
-        margin: 1,
+        scale: 1,
+        margin: 4,
       },
     });
     return fetcher()

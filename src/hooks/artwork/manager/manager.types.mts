@@ -37,6 +37,6 @@ export interface ArtworkFetchParams {
 
 export interface ArtworkFetchQrCodeParams {
   enabled: boolean;
-  size: number;
+  scale: number;
   margin: number;
 }

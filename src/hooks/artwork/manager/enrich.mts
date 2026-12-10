@@ -23,15 +23,6 @@ export class SourceEnricher {
     return img;
   }
 
-  private static async preloadBlob(src: string): Promise<Blob> {
-    const response = await fetch(src, {});
-    const blob = await response.blob();
-
-    // Store `blob` in IndexedDB
-
-    return blob;
-  }
-
   private static async generateQrCode(
     url: string | undefined,
     params: ArtworkFetchQrCodeParams,
@@ -41,9 +32,9 @@ export class SourceEnricher {
     }
 
     const dataUrl = await QRCode.toDataURL(url, {
-      width: params.size,
+      scale: params.scale,
       margin: params.margin,
-      errorCorrectionLevel: "M",
+      errorCorrectionLevel: "H",
     });
 
     return dataUrl;
@@ -63,7 +54,6 @@ export class SourceEnricher {
     return async () => {
       const fetched = await fetcher();
       const [preloaded, qrCode] = await Promise.all([
-        // this.preloadBlob(fetched.url),
         this.preloadImage(fetched.url),
         this.generateQrCode(fetched.infoUrl, params.qrCode),
       ]);
