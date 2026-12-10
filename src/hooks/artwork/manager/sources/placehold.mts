@@ -12,7 +12,7 @@ export function placehold(): Promise<ArtworkDetails> {
         title: resolution,
         origin: "somewhere",
         description: "none",
-        infoUrl: undefined,
+        infoUrl: "https://fdff.com",
         dates: {
           start: 1900,
           end: 1901,

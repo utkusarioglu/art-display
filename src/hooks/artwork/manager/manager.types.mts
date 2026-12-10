@@ -18,11 +18,10 @@ interface ArtworkFailed {
 export type Artwork = ArtworkLoaded | ArtworkLoading | ArtworkFailed;
 
 export type ArtworkDetailsEnriched = ArtworkDetails & {
-  img: HTMLImageElement;
   qrCode: string | null;
-  naturalWidth: number;
-  naturalHeight: number;
   dateString: string | undefined;
+  // blob: Blob;
+  preloaded: HTMLImageElement;
 };
 
 export type ArtworkFetcher = () => Promise<ArtworkDetails>;

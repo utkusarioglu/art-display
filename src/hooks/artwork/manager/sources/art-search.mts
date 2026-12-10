@@ -20,6 +20,7 @@ export async function artSearch(): Promise<ArtworkDetails> {
   url.searchParams.append("type", params.type);
   url.searchParams.append("offset", params.offset);
   url.searchParams.append("number", "1");
+  console.log(API_KEYS);
 
   const response = await fetch(url, {
     method: "GET",
@@ -35,27 +36,33 @@ export async function artSearch(): Promise<ArtworkDetails> {
     .catch((error) => {
       console.error("Fetch error", error);
     });
-  try {
-    const artwork = response.artworks[0];
-    return {
-      request: {
-        params,
-        url,
-        response,
-      },
-      infoUrl: "https://artsearch.io",
-      title: artwork.title,
-      artist: artwork.author,
-      origin: artwork.origin,
-      description: artwork.description,
-      dates: {
-        start: artwork.start_date,
-        end: artwork.end_date,
-      },
-      url: artwork.image,
-    };
-  } catch (e) {
-    throw new Error("failed");
-    // console.log(e, { params, url, response });
-  }
+
+  // try {
+  const artwork = response.artworks[0];
+
+  const infoUrl = new URL("https://google.com/search");
+  infoUrl.searchParams.set("q", artwork.title);
+
+  return {
+    request: {
+      params,
+      url,
+      response,
+    },
+    infoUrl: infoUrl.toString(),
+    // infoUrl: undefined,
+    title: artwork.title,
+    artist: artwork.author,
+    origin: artwork.origin,
+    description: artwork.description,
+    dates: {
+      start: artwork.start_date,
+      end: artwork.end_date,
+    },
+    url: artwork.image,
+  };
+  // } catch (e) {
+  //   throw new Error("failed");
+  //   // console.log(e, { params, url, response });
+  // }
 }

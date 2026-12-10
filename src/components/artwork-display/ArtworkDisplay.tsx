@@ -1,4 +1,4 @@
-import type { FC } from "preact/compat";
+import { useEffect, useState, type FC } from "preact/compat";
 import type { ArtworkDetailsEnriched } from "../../hooks/artwork/manager/manager.types.mts";
 import style from "./artwork-display.module.css";
 
@@ -7,26 +7,30 @@ interface ArtworkDisplayProps {
 }
 
 export const ArtworkDisplay: FC<ArtworkDisplayProps> = ({
-  artwork: { title, artist, dateString, img, qrCode },
-}) => (
-  <>
-    <div
-      className={style.background}
-      style={{
-        backgroundImage: `url(${img.src})`,
-      }}
-    ></div>
-    <div
-      className={style.foreground}
-      style={{
-        backgroundImage: `url(${img.src})`,
-      }}
-    ></div>
-    <ArtworkDisplayTop title={title} dateString={dateString} />
-    <ArtworkDisplayBottom artist={artist} />
-    <ArtworkDisplayQr qrCode={qrCode} />
-  </>
-);
+  artwork: { title, artist, dateString, preloaded, qrCode },
+}) => {
+  // const [dataUrl, setDataUrl] = useState("");
+
+  // useEffect(() => {
+  //   console.log(blob);
+  //   setDataUrl(URL.createObjectURL(blob));
+  //   return () => URL.revokeObjectURL(dataUrl);
+  // }, [blob]);
+
+  const imgStyle = {
+    backgroundImage: `url(${preloaded.src})`,
+  };
+
+  return (
+    <>
+      <div className={style.background} style={imgStyle} />
+      <div className={style.foreground} style={imgStyle} />
+      <ArtworkDisplayTop title={title} dateString={dateString} />
+      <ArtworkDisplayBottom artist={artist} />
+      <ArtworkDisplayQr qrCode={qrCode} />
+    </>
+  );
+};
 
 type ArtworkDisplayTopProps = Pick<
   ArtworkDisplayProps["artwork"],
