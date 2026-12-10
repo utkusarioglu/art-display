@@ -1,4 +1,4 @@
-import type { ArtworkDetails } from "../manager/manager.types.mts";
+import type { ArtworkDetails } from "../source.types.mts";
 
 const ART_TYPES = [
   "photograph",
@@ -8,7 +8,8 @@ const ART_TYPES = [
   "drawing",
   "miniature",
 ];
-const API_KEY = "d9168e0e57694e459c92207c7a63fb78";
+
+const API_KEYS = import.meta.env.VITE_ART_SEARCH_API_KEYS_CSV.split(",");
 
 export async function artSearch(): Promise<ArtworkDetails> {
   const params = {
@@ -23,7 +24,7 @@ export async function artSearch(): Promise<ArtworkDetails> {
   const response = await fetch(url, {
     method: "GET",
     headers: {
-      "x-api-key": API_KEY,
+      "x-api-key": API_KEYS[0], // TODO shall rotate api keys
     },
   })
     .then((response) => {
@@ -42,10 +43,11 @@ export async function artSearch(): Promise<ArtworkDetails> {
         url,
         response,
       },
-      title: artwork.title || "untitled",
-      artist: artwork.author || "unknown",
-      origin: artwork.origin || "unknown",
-      description: artwork.description || "none",
+      infoUrl: "https://artsearch.io",
+      title: artwork.title,
+      artist: artwork.author,
+      origin: artwork.origin,
+      description: artwork.description,
       dates: {
         start: artwork.start_date,
         end: artwork.end_date,

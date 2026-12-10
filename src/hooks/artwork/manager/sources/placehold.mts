@@ -1,4 +1,4 @@
-import type { ArtworkDetails } from "../manager/manager.types.mts";
+import type { ArtworkDetails } from "../source.types.mts";
 
 export function placehold(): Promise<ArtworkDetails> {
   const resolution = "1920x1080";
@@ -12,12 +12,13 @@ export function placehold(): Promise<ArtworkDetails> {
         title: resolution,
         origin: "somewhere",
         description: "none",
+        infoUrl: undefined,
         dates: {
           start: 1900,
           end: 1901,
         },
         request: {
-          params: null,
+          params: undefined,
           url: new URL(url),
           response: {} as Response,
         },

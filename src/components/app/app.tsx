@@ -11,21 +11,13 @@ export const App = () => {
   }
 
   if (req.type === "failed") {
+    console.log(req);
     return <Frame type="error" />;
   }
 
-  const { dates } = req.artwork;
-
-  const dateString = [
-    dates.start,
-    dates.end && dates.end !== dates.start && dates.end,
-  ]
-    .filter((v) => !!v)
-    .join("-");
-
   return (
     <>
-      <ArtworkDisplay artwork={{ ...req.artwork, dateString }} />;
+      <ArtworkDisplay artwork={{ ...req.artwork }} />;
       {req.timeWarning ? <Frame type="warn" /> : null}
       <div className={style.hideCursor}></div>
     </>

@@ -8,7 +8,14 @@ export function useRandomArtwork() {
   const [artwork, setArtwork] = useState<Artwork>({ type: "loading" });
 
   const fetchArt = async (source: ArtworkSource) => {
-    const fetcher = ArtworkManager.get(source);
+    const fetcher = ArtworkManager.get({
+      source,
+      qrCode: {
+        enabled: true,
+        size: 60,
+        margin: 1,
+      },
+    });
     return fetcher()
       .then((artwork) =>
         setArtwork({

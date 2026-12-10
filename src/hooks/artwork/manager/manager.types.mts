@@ -1,3 +1,5 @@
+import type { ArtworkDetails } from "./source.types.mts";
+
 interface ArtworkLoading {
   type: "loading";
 }
@@ -15,32 +17,27 @@ interface ArtworkFailed {
 
 export type Artwork = ArtworkLoaded | ArtworkLoading | ArtworkFailed;
 
-export interface ArtworkDetails {
-  url: string;
-  artist: string;
-  title: string;
-  origin: string;
-  description: string;
-  dates: {
-    start: number;
-    end: number;
-  };
-  request: {
-    params: Record<string, any> | null;
-    url: URL;
-    response: Response;
-  };
-}
-
 export type ArtworkDetailsEnriched = ArtworkDetails & {
   img: HTMLImageElement;
-  qrCode: string;
+  qrCode: string | null;
   naturalWidth: number;
   naturalHeight: number;
+  dateString: string | undefined;
 };
 
 export type ArtworkFetcher = () => Promise<ArtworkDetails>;
 
 export type ArtworkFetcherEnriched = () => Promise<ArtworkDetailsEnriched>;
 
-export type ArtworkSource = "placehold" | "picsum" | "art-search";
+export type ArtworkSource = "placehold" | "picsum" | "artSearch";
+
+export interface ArtworkFetchParams {
+  source: ArtworkSource;
+  qrCode: ArtworkFetchQrCodeParams;
+}
+
+export interface ArtworkFetchQrCodeParams {
+  enabled: boolean;
+  size: number;
+  margin: number;
+}

@@ -1,4 +1,4 @@
-import type { ArtworkDetails } from "../manager/manager.types.mts";
+import type { ArtworkDetails } from "../source.types.mts";
 
 export async function picsum(): Promise<ArtworkDetails> {
   const url = new URL("https://picsum.photos/v2/list");
@@ -24,14 +24,15 @@ export async function picsum(): Promise<ArtworkDetails> {
   try {
     return {
       request: {
-        params: null,
+        params: undefined,
         url,
         response,
       },
-      title: "Untitled",
-      artist: artwork.author || "unknown",
-      origin: "unknown",
-      description: "none",
+      title: undefined,
+      artist: artwork.author,
+      origin: undefined,
+      description: undefined,
+      infoUrl: "www.picsum.photos/catdog",
       dates: {
         start: 1900,
         end: 1901,
