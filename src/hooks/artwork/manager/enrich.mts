@@ -2,7 +2,7 @@ import QRCode from "qrcode";
 import type {
   ArtworkFetcher,
   ArtworkFetcherEnriched,
-  ArtworkFetchParams,
+  ArtworkManagerDefaults,
   ArtworkFetchQrCodeParams,
 } from "./manager.types.mts";
 import type { ArtworkDetails } from "./source.types.mts";
@@ -49,7 +49,7 @@ export class SourceEnricher {
 
   static enrichCallback(
     fetcher: ArtworkFetcher,
-    params: ArtworkFetchParams,
+    params: ArtworkManagerDefaults,
   ): ArtworkFetcherEnriched {
     return async () => {
       const fetched = await fetcher();

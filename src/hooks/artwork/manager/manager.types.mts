@@ -28,9 +28,14 @@ export type ArtworkFetcher = () => Promise<ArtworkDetails>;
 
 export type ArtworkFetcherEnriched = () => Promise<ArtworkDetailsEnriched>;
 
-export type ArtworkSource = "placehold" | "picsum" | "artSearch";
+export type ArtworkSource =
+  | "placehold"
+  | "picsum"
+  | "artSearch"
+  | "canvas"
+  | "wikiart";
 
-export interface ArtworkFetchParams {
+export interface ArtworkManagerDefaults {
   source: ArtworkSource;
   qrCode: ArtworkFetchQrCodeParams;
 }
@@ -39,4 +44,8 @@ export interface ArtworkFetchQrCodeParams {
   enabled: boolean;
   scale: number;
   margin: number;
+}
+
+export interface ArtworkManagerFetchParams {
+  source?: ArtworkSource;
 }

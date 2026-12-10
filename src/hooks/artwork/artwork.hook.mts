@@ -4,19 +4,14 @@ import { ArtworkManager } from "./manager/manager.mts";
 import { Timer } from "./timer/timer.mts";
 import { UrlParams } from "./url-params/url-params.mts";
 
+const DEFAULT_REFRESH_DURATION = 20 * 60 * 1000;
+const DEFAULT_WARN_DURATION = 2 * 60 * 1000;
+
 export function useRandomArtwork() {
   const [artwork, setArtwork] = useState<Artwork>({ type: "loading" });
 
-  const fetchArt = async (source: ArtworkSource) => {
-    const fetcher = ArtworkManager.get({
-      source,
-      qrCode: {
-        enabled: true,
-        scale: 1,
-        margin: 4,
-      },
-    });
-    return fetcher()
+  const fetchArt = async (source: ArtworkSource | undefined) => {
+    return ArtworkManager.fetch({ source })
       .then((artwork) =>
         setArtwork({
           type: "resolved",
@@ -47,13 +42,21 @@ export function useRandomArtwork() {
 
   useEffect(() => {
     const params = UrlParams.parse();
+    ArtworkManager.setDefaults({
+      source: "placehold",
+      qrCode: {
+        enabled: true,
+        scale: 1,
+        margin: 10,
+      },
+    });
     const timer = new Timer({
       act: {
-        duration: params.refreshDuration,
+        duration: params.refreshDuration ?? DEFAULT_REFRESH_DURATION,
         callback: () => fetchArt(params.source),
       },
       warn: {
-        duration: params.warnDuration,
+        duration: params.warnDuration ?? DEFAULT_WARN_DURATION,
         callback: setWarn,
       },
     });
