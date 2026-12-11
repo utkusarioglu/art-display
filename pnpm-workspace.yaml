@@ -1,2 +1,6 @@
 packages:
   - src/apps/*
+allowBuilds:
+  esbuild: true
+publicHoistPattern:
+  - typescript

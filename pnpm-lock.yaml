@@ -8,7 +8,7 @@ importers:
 
   .: {}
 
-  src/apps/page:
+  src/apps/spa:
     dependencies:
       '@types/qrcode':
         specifier: ^1.5.6
