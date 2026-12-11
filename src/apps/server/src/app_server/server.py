@@ -8,4 +8,7 @@ def serve_forever(config: ConfigReader):
     server = ThreadingHTTPServer(host_port, Handler)
 
     print(f"Starting on {host_port}")
-    server.serve_forever()
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        print("Closing.")
