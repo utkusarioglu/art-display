@@ -3,7 +3,8 @@ from app_types.http import RouteSpecDict
 from app_storage.storage import storage
 from importlib.resources import files
 
-static = files("server").joinpath("static")
+# static = files("src").joinpath("static")
+static = files("static")
 
 
 def get_index():
