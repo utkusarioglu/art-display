@@ -8,17 +8,22 @@ from routes.registry import ROUTES
 
 class Handler(BaseHTTPRequestHandler):
     def make_response(self, response: HtmlResponse):
-        if not isinstance(response.payload, str):
-            payload = json.dumps(response.payload)
-            content_type = "application/json"
-        else:
-            payload = response.payload
-            content_type = "text/plain"
+        match response.payload:
+            case bytes():
+                payload = response.payload
+                content_type = "text/html"
+            case str():
+                payload = json.dumps(response.payload).encode("utf-8")
+                content_type = "application/json"
+            case _:
+                payload = json.dumps(response.payload).encode("utf-8")
+                content_type = "application/json"
 
+        print(content_type, payload)
         self.send_response(response.status)
         self.send_header("Content-Type", content_type)
         self.end_headers()
-        self.wfile.write(payload.encode("utf-8"))
+        self.wfile.write(payload)
 
     def parse_url(self):
         url = urlparse(self.path)

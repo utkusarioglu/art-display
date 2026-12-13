@@ -12,7 +12,8 @@ def get_index():
 
 
 def get_spa(query):
-    return HtmlResponse(static.joinpath("index.html").read_text(encoding="utf-8"), 200)
+    return HtmlResponse(static.joinpath("index.html").read_bytes(), 200)
+    # return HtmlResponse(static.joinpath("index.html").read_text(encoding="utf-8"), 200)
 
 
 def get_status(query) -> HtmlResponse:

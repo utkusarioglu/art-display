@@ -4,7 +4,7 @@ from app_types.storage import JSONValue
 
 @dataclass
 class HtmlResponse:
-    payload: JSONValue
+    payload: JSONValue | bytes
     status: int
 
 
