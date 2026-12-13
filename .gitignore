@@ -248,4 +248,4 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
-.dist
+dist

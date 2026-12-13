@@ -19,7 +19,6 @@ class Handler(BaseHTTPRequestHandler):
                 payload = json.dumps(response.payload).encode("utf-8")
                 content_type = "application/json"
 
-        print(content_type, payload)
         self.send_response(response.status)
         self.send_header("Content-Type", content_type)
         self.end_headers()
