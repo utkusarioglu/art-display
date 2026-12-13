@@ -1,7 +1,7 @@
 from pathlib import Path
 import sqlite3
 from dataclasses import dataclass
-from config import config, ConfigReader
+from app_config.config import config, AppConfig
 from app_types.storage import JSONValue
 from dataclasses import asdict
 import os
@@ -25,7 +25,7 @@ class Storage:
     path: Path
     db: str
 
-    def __init__(self, config: ConfigReader) -> None:
+    def __init__(self, config: AppConfig) -> None:
         self.path = config.get_storage_path()
         self.db = config.get_sql_db_basename()
 

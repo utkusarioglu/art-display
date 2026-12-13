@@ -2,7 +2,7 @@ from configparser import ConfigParser
 from pathlib import Path
 
 
-class ConfigReader:
+class AppConfig:
     def __init__(self) -> None:
         self.config = ConfigParser()
         self.config.read("./config.toml")
@@ -20,4 +20,4 @@ class ConfigReader:
         return storage["db"]
 
 
-config = ConfigReader()
+config = AppConfig()
