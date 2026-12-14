@@ -10,7 +10,9 @@ static = files("static")
 
 def get_spa(handler: RequestHandlerInterface, query):
     handler.send_response(200)
+    handler.add_cors_headers()
     handler.send_header("Content-Type", "text/html")
+    handler.end_headers()
     handler.wfile.write(static.joinpath("index.html").read_bytes())
 
 
