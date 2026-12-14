@@ -28,12 +28,8 @@ export type ArtworkFetcher = () => Promise<ArtworkDetails>;
 
 export type ArtworkFetcherEnriched = () => Promise<ArtworkDetailsEnriched>;
 
-export type ArtworkSource =
-  | "placehold"
-  | "picsum"
-  | "artSearch"
-  | "canvas"
-  | "wikiart";
+export type ArtworkSource = "placehold" | "picsum" | "artSearch" | "canvas";
+// | "wikiart";
 
 export interface ArtworkManagerDefaults {
   source: ArtworkSource;

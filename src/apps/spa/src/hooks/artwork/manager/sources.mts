@@ -2,12 +2,12 @@ import { artSearch } from "./sources/art-search.mts";
 import { picsum } from "./sources/picsum.mts";
 import { placehold } from "./sources/placehold.mts";
 import { canvas } from "./sources/canvas.mts";
-import { wikiart } from "./sources/wikiart.mts";
+// import { wikiart } from "./sources/wikiart.mts";
 
 export const SOURCES = {
   artSearch,
   picsum,
   placehold,
   canvas,
-  wikiart,
+  // wikiart,
 };
