@@ -1,36 +1,11 @@
 import preact from "@preact/preset-vite";
-import type { PathLike } from "node:fs";
-import { defineConfig, type Plugin } from "vite";
+import { defineConfig } from "vite";
 import { viteSingleFile } from "vite-plugin-singlefile";
-import fs from "node:fs/promises";
+import { copyDistToTargets } from "./scripts/vite/copyDistToTargets.mts";
 
-interface CopyFile {
-  source: PathLike;
-  target: PathLike;
-}
-
-export function copyDistToTarget(files: CopyFile[]): Plugin {
-  return {
-    name: "post-build",
-
-    apply: "build",
-
-    async closeBundle() {
-      console.log("Build is over.");
-
-      await Promise.all(
-        files.map(({ source, target }) => {
-          console.log(`${source} => ${target}`);
-          return fs.copyFile(source, target);
-        }),
-      ).then(() => console.log("done"));
-    },
-  };
-}
-
-const TARGET_PATH = "/workdir/src/apps/server/src/server/static";
-const OUTPUT_FILENAME =
-  "art-display-" + new Date().toISOString().replace(/[:.]/g, "-") + ".html";
+const TARGET_PATH = "/workdir/src/apps/server/src/server/static/index.html";
+const dateString = new Date().toISOString().replace(/[:.]/g, "-");
+const OUTPUT_FILENAME = "art-display-spa-" + dateString + ".html";
 
 export default defineConfig({
   plugins: [
@@ -38,7 +13,7 @@ export default defineConfig({
     viteSingleFile({
       outputFileName: OUTPUT_FILENAME,
     }),
-    copyDistToTarget([
+    copyDistToTargets([
       {
         source: OUTPUT_FILENAME,
         target: TARGET_PATH,

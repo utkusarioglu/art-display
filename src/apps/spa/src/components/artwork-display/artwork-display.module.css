@@ -42,6 +42,6 @@
 
 .qrCode {
   position: absolute;
-  bottom: 15px;
+  top: 15px;
   right: 15px;
 }
