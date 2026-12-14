@@ -1,8 +1,8 @@
-import { useRandomArtwork } from "../../hooks/artwork/artwork.hook.mts";
-import { ArtworkDisplay } from "../artwork-display/ArtworkDisplay";
-import { Frame } from "../frame/Frame";
+import { useRandomArtwork } from "../../../hooks/artwork/artwork.hook.mts";
+import { ArtworkDisplay } from "./artwork-display/ArtworkDisplay";
+import { Frame } from "../../views/frame/Frame";
 
-export const MainUi = () => {
+export const Artwork = () => {
   const req = useRandomArtwork();
 
   if (req.type === "loading") {

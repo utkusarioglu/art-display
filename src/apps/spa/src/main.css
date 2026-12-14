@@ -13,6 +13,7 @@
 body {
   font-family: monospace;
   background-color: black;
+  color: #ccc;
   height: 100vh;
   font-size: 10px;
 }

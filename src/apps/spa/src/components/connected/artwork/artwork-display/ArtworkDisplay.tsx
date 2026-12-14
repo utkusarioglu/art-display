@@ -1,5 +1,5 @@
 import { type FC } from "preact/compat";
-import type { ArtworkDetailsEnriched } from "../../hooks/artwork/manager/manager.types.mts";
+import type { ArtworkDetailsEnriched } from "../../../../hooks/artwork/manager/manager.types.mts";
 import style from "./artwork-display.module.css";
 
 interface ArtworkDisplayProps {

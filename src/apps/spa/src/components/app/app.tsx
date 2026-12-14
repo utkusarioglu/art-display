@@ -1,11 +1,18 @@
-import { MainUi } from "../main-ui/MainUi";
-import style from "./app.module.css";
+import { Route, Switch } from "wouter-preact";
+import { ArtworkRoute } from "../routes/artwork/Artwork";
+import { DetailsRoute } from "../routes/details/Details";
 
 export const App = () => {
   return (
     <>
-      <MainUi />
-      <div className={style.hideCursor}></div>
+      <Switch>
+        <Route path="/">
+          <ArtworkRoute />
+        </Route>
+        <Route path="/details/:id">
+          <DetailsRoute />
+        </Route>
+      </Switch>
     </>
   );
 };
