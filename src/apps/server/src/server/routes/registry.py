@@ -24,6 +24,7 @@ def get_status(handler: RequestHandlerInterface, query):
 
 
 def get_details(handler: RequestHandlerInterface, query):
+    print("get details", query)
     payload = {
         "id": query.get("id", "no-id"),
         "infoUrl": "https://www.utkusarioglu.com",
@@ -31,7 +32,7 @@ def get_details(handler: RequestHandlerInterface, query):
     payload = json.dumps(payload).encode("utf-8")
     handler.send_response(200)
     handler.add_cors_headers()
-    handler.send_header("Content-Type", "text/html")
+    handler.send_header("Content-Type", "application/json")
     handler.end_headers()
     handler.wfile.write(payload)
 

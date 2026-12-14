@@ -11,7 +11,9 @@ class HttpHandler(RequestHandlerInterface):
 
         origin = self.headers.get("Origin")
 
-        if origin in config.get_allowed_origins():
+        allowed_origins = config.get_allowed_origins()
+        print("a", allowed_origins)
+        if origin in allowed_origins:
             self.send_header("Access-Control-Allow-Origin", origin)
             self.send_header("Vary", "Origin")
 

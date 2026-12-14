@@ -15,6 +15,10 @@ class AppConfig:
         server = self.config["server"]
         return (server["host"], int(server["port"]))
 
+    def get_server_port(self) -> int:
+        server = self.config["server"]
+        return int(server["port"])
+
     def get_storage_path(self) -> Path:
         storage = self.config["storage"]
         return Path(storage["data_dir"])
@@ -29,10 +33,13 @@ class AppConfig:
 
     def get_allowed_origins(self) -> list[str]:
         server = self.config["server"]
-        return server.get("allowed_origins", [])
+        return [*server.get("allowed_origins", []), self.get_host_ip_port()]
 
     def get_host_ip(self) -> str:
         return self.ip
+
+    def get_host_ip_port(self) -> str:
+        return f"http://{self.get_host_ip()}:{self.get_server_port()}"
 
 
 config = AppConfig()

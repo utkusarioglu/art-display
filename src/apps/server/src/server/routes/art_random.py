@@ -34,29 +34,20 @@ def picsum():
     index = random.randint(0, len(data))
     artwork = data[index]
     id = artwork.get("author", "---").replace(" ", "-")
-    ip = config.get_host_ip()
+    host = config.get_host_ip_port()
     return ArtworkDetailsSchema(
         url=artwork.get("download_url", "fff"),
         artist=artwork.get("author"),
         title="None",
         origin="None",
         description="None",
-        detailsUrl=f"http://{ip}/details/{id}",
+        detailsUrl=f"{host}/details/{id}",
         id=id,
     )
 
 
 def get_art_random(handler: RequestHandlerInterface, query):
     resolution = "x".join(query.get("screen-size", ["100", "101"]))
-    # url = f"https://placehold.co/{resolution}"
-    # artwork = ArtworkDetailsSchema(
-    #     url=url,
-    #     artist="None",
-    #     title="None2",
-    #     origin="yea",
-    #     description="more yea",
-    #     infoUrl=f"{detail_domain}/api/art/description?id={resolution}",
-    # )
     artwork = picsum()
     payload = json.dumps(artwork).encode("utf-8")
     handler.send_response(200)
