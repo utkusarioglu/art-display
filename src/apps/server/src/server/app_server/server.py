@@ -1,11 +1,11 @@
 from http.server import ThreadingHTTPServer
-from app_config.config import AppConfig
-from app_server.handler import Handler
+from app_config.config import AppConfig, config
+from app_server.handler import HttpHandler
 
 
 def serve_forever(config: AppConfig):
     host_port = config.get_server_host_port()
-    server = ThreadingHTTPServer(host_port, Handler)
+    server = ThreadingHTTPServer(host_port, HttpHandler)
 
     print(f"Starting on {host_port}")
     try:

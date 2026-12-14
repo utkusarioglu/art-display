@@ -1,28 +1,19 @@
-from http.server import BaseHTTPRequestHandler
 from urllib.parse import urlparse, parse_qs
-import json
-from app_types.dataclasses import HtmlResponse, ParsedUrl
-from app_types.http import QueryParams, SupportedVerbs
+from app_config.config import config
+from app_types.dataclasses import ParsedUrl
+from app_types.http import QueryParams, SupportedVerbs, RequestHandlerInterface
 from routes.registry import ROUTES
 
 
-class Handler(BaseHTTPRequestHandler):
-    def make_response(self, response: HtmlResponse):
-        match response.payload:
-            case bytes():
-                payload = response.payload
-                content_type = "text/html"
-            case str():
-                payload = json.dumps(response.payload).encode("utf-8")
-                content_type = "application/json"
-            case _:
-                payload = json.dumps(response.payload).encode("utf-8")
-                content_type = "application/json"
+class HttpHandler(RequestHandlerInterface):
+    def add_cors_headers(self):
+        self.send_header("Access-Control-Allow-Headers", "Content-Type, Authorization")
 
-        self.send_response(response.status)
-        self.send_header("Content-Type", content_type)
-        self.end_headers()
-        self.wfile.write(payload)
+        origin = self.headers.get("Origin")
+
+        if origin in config.get_allowed_origins():
+            self.send_header("Access-Control-Allow-Origin", origin)
+            self.send_header("Vary", "Origin")
 
     def parse_url(self):
         url = urlparse(self.path)
@@ -34,17 +25,27 @@ class Handler(BaseHTTPRequestHandler):
         url = self.parse_url()
         route = ROUTES.get(url.path)
         if not route:
-            self.make_response(HtmlResponse("UNDEFINED ROUTE", 404))
+            print("404", verb)
+            self.send_response(404)
             return
         handler = route.get(verb, None)
         if not handler:
-            self.make_response(HtmlResponse("ROUTE DEF ERROR", 500))
+            print("500", verb)
+            self.send_response(500)
             return
-        response = handler(url.query)
-        self.make_response(response)
+        handler(self, url.query)
 
     def do_GET(self):
         self.do_route("GET")
 
     def do_POST(self):
         self.do_route("POST")
+
+    def do_OPTIONS(self):
+        self.send_response(204)
+        self.send_header(
+            "Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS"
+        )
+        self.send_header("Access-Control-Max-Age", "86400")
+        self.add_cors_headers()
+        self.end_headers()

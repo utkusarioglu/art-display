@@ -1,11 +1,11 @@
-from configparser import ConfigParser
 from pathlib import Path
+import tomllib
 
 
 class AppConfig:
     def __init__(self) -> None:
-        self.config = ConfigParser()
-        self.config.read("./config.toml")
+        with open("config.toml", "rb") as f:
+            self.config = tomllib.load(f)
 
     def get_server_host_port(self):
         server = self.config["server"]
@@ -18,6 +18,14 @@ class AppConfig:
     def get_sql_db_basename(self) -> str:
         storage = self.config["storage"]
         return storage["db"]
+
+    def get_detail_domain(self) -> str:
+        art = self.config["art"]
+        return art["detail_domain"]
+
+    def get_allowed_origins(self) -> list[str]:
+        server = self.config["server"]
+        return server.get("allowed_origins", [])
 
 
 config = AppConfig()

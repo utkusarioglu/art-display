@@ -1,9 +1,17 @@
+from http.server import BaseHTTPRequestHandler
 from collections.abc import Callable
 from typing import Literal
-from app_types.dataclasses import HtmlResponse
+from abc import ABC, abstractmethod
+
+
+class RequestHandlerInterface(BaseHTTPRequestHandler, ABC):
+    @abstractmethod
+    def add_cors_headers(self) -> None:
+        pass
+
 
 QueryParams = dict[str, list[str]]
-RouteHandler = Callable[[QueryParams], HtmlResponse]
+RouteHandler = Callable[[RequestHandlerInterface, QueryParams], None]
 SupportedVerbs = Literal["GET", "POST"]
 RouteSpec = dict[SupportedVerbs, RouteHandler]
 RouteSpecDict = dict[str, RouteSpec]
