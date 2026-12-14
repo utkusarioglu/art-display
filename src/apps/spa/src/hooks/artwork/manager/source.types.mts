@@ -8,16 +8,11 @@ export interface ArtworkDetailsSchema {
     start: number;
     end: number;
   };
-  infoUrl: string;
-  id: number;
-  request: {
-    params: Record<string, any> | undefined;
-    url: URL;
-    response: Response;
-  };
+  id: string;
+  detailsUrl: string;
 }
 
-type ArtworkDetailsSchemaRequired = "url";
+type ArtworkDetailsSchemaRequired = "url" | "id" | "detailsUrl";
 
 export type ArtworkDetails = Partial<
   Omit<ArtworkDetailsSchema, ArtworkDetailsSchemaRequired>

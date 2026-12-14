@@ -4,15 +4,9 @@ import { DetailsRoute } from "../routes/details/Details";
 
 export const App = () => {
   return (
-    <>
-      <Switch>
-        <Route path="/">
-          <ArtworkRoute />
-        </Route>
-        <Route path="/details/:id">
-          <DetailsRoute />
-        </Route>
-      </Switch>
-    </>
+    <Switch>
+      <Route path="/" component={ArtworkRoute} />
+      <Route path="/details/:id?" component={DetailsRoute} />
+    </Switch>
   );
 };

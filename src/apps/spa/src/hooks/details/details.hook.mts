@@ -4,6 +4,7 @@ export interface ArtworkDetails {
   id: string;
   title: string;
   url: string;
+  infoUrl: string;
   artist: string;
   dates: {
     start: number;
@@ -23,7 +24,7 @@ export interface UseArtworkDetailsFail {
   code: "noId";
 }
 
-type UseArtworkDetailsReturn =
+export type UseArtworkDetailsReturn =
   | UseArtworkDetailsResolved
   | UseArtworkDetailsFail;
 

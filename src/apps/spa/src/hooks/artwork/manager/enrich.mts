@@ -24,13 +24,9 @@ export class SourceEnricher {
   }
 
   private static async generateQrCode(
-    url: string | undefined,
+    url: string,
     params: ArtworkFetchQrCodeParams,
   ): Promise<string | null> {
-    if (url === undefined || !params.enabled) {
-      return Promise.resolve(null);
-    }
-
     const dataUrl = await QRCode.toDataURL(url, {
       scale: params.scale,
       margin: params.margin,
@@ -55,7 +51,7 @@ export class SourceEnricher {
       const fetched = await fetcher();
       const [preloaded, qrCode] = await Promise.all([
         this.preloadImage(fetched.url),
-        this.generateQrCode(fetched.infoUrl, params.qrCode),
+        this.generateQrCode(fetched.detailsUrl, params.qrCode),
       ]);
       const dateString = this.makeDateString(fetched.dates);
 

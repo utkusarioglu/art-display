@@ -3,7 +3,9 @@ import {
   useArtworkDetails,
   type UseArtworkDetailsFail,
   type UseArtworkDetailsResolved,
+  type UseArtworkDetailsReturn,
 } from "../../../hooks/details/details.hook.mts";
+import style from "./details.module.css";
 
 interface DetailsProps {
   id: string | undefined;
@@ -12,6 +14,18 @@ interface DetailsProps {
 export const Details: FC<DetailsProps> = ({ id }) => {
   const details = useArtworkDetails(id);
 
+  return (
+    <div className={style.container}>
+      <DetailsContent details={details} />
+    </div>
+  );
+};
+
+interface DetailsContentProps {
+  details: UseArtworkDetailsReturn | null;
+}
+
+const DetailsContent: FC<DetailsContentProps> = ({ details }) => {
   if (!details) return null;
 
   switch (details.type) {
@@ -20,7 +34,7 @@ export const Details: FC<DetailsProps> = ({ id }) => {
     case "artwork":
       return <DetailsArtwork {...details} />;
     default:
-      return <div>wrong</div>;
+      return <div>Loading...</div>;
   }
 };
 
@@ -29,5 +43,12 @@ const DetailsFail: FC<UseArtworkDetailsFail> = ({ code }) => {
 };
 
 const DetailsArtwork: FC<UseArtworkDetailsResolved> = ({ artwork }) => {
-  return <div>{artwork.id}</div>;
+  return (
+    <pre>
+      <a href={artwork.infoUrl} target="_blank">
+        Info
+      </a>
+      {JSON.stringify(artwork, null, 2)}
+    </pre>
+  );
 };

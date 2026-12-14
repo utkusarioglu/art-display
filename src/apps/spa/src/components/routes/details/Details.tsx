@@ -1,7 +1,8 @@
-import { useParams } from "wouter-preact";
+import { useDetailsRouteParams } from "../../../hooks/details-route/details-route-params.mts";
 import { Details } from "../../connected/details/Details";
 
 export const DetailsRoute = () => {
-  const params = useParams();
-  return <Details id={params.id} />;
+  const { id } = useDetailsRouteParams();
+
+  return <Details id={id} />;
 };

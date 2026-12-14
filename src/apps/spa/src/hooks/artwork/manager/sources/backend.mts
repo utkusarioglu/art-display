@@ -25,18 +25,13 @@ export async function backend(): Promise<ArtworkDetails> {
   console.log({ artwork });
 
   return {
-    request: {
-      params: undefined,
-      url,
-      response,
-    },
     title: undefined,
     artist: artwork.artist,
     origin: undefined,
     description: undefined,
     id: artwork.id,
-    infoUrl: artwork.infoUrl,
     dates: undefined,
     url: artwork.url,
+    detailsUrl: artwork.detailsUrl,
   };
 }
