@@ -1,11 +1,15 @@
 from pathlib import Path
 import tomllib
+import socket
 
 
 class AppConfig:
     def __init__(self) -> None:
         with open("config.toml", "rb") as f:
             self.config = tomllib.load(f)
+        with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as s:
+            s.connect(("8.8.8.8", 80))
+            self.ip = s.getsockname()[0]
 
     def get_server_host_port(self):
         server = self.config["server"]
@@ -26,6 +30,9 @@ class AppConfig:
     def get_allowed_origins(self) -> list[str]:
         server = self.config["server"]
         return server.get("allowed_origins", [])
+
+    def get_host_ip(self) -> str:
+        return self.ip
 
 
 config = AppConfig()

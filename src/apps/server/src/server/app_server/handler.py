@@ -23,7 +23,7 @@ class HttpHandler(RequestHandlerInterface):
 
     def do_route(self, verb: SupportedVerbs):
         url = self.parse_url()
-        route = ROUTES.get(url.path)
+        route = ROUTES.get(url.path, ROUTES.get("*"))
         if not route:
             print("404", verb)
             self.send_response(404)

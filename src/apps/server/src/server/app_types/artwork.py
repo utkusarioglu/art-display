@@ -25,7 +25,7 @@ class ArtworkDetailsSchema(TypedDict):
     title: str
     origin: str
     description: str
-    infoUrl: str
+    detailsUrl: str
     id: str
 
 

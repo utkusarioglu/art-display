@@ -23,10 +23,12 @@ def get_status(handler: RequestHandlerInterface, query):
     handler.wfile.write(json.dumps(d).encode("utf-8"))
 
 
-def get_description(handler: RequestHandlerInterface, query):
-    payload = ",".join(query.get("id", "no-id"))
-    payload = f"<h1>{payload}</h1>"
-    payload = payload.encode("utf-8")
+def get_details(handler: RequestHandlerInterface, query):
+    payload = {
+        "id": query.get("id", "no-id"),
+        "infoUrl": "https://www.utkusarioglu.com",
+    }
+    payload = json.dumps(payload).encode("utf-8")
     handler.send_response(200)
     handler.add_cors_headers()
     handler.send_header("Content-Type", "text/html")
@@ -35,7 +37,7 @@ def get_description(handler: RequestHandlerInterface, query):
 
 
 ROUTES: RouteSpecDict = {
-    "/": {
+    "*": {
         "GET": get_spa,
     },
     "/image": {
@@ -44,14 +46,14 @@ ROUTES: RouteSpecDict = {
     "/api/art/random": {
         "GET": get_art_random,
     },
-    "/api/art/description": {
-        "GET": get_description,
+    "/api/art/details": {
+        "GET": get_details,
     },
-    "/dummy": {
-        "GET": get_status,
-    },
-    "/single": {
-        "GET": get_status,
-        "POST": get_status,
-    },
+    # "/dummy": {
+    #     "GET": get_status,
+    # },
+    # "/single": {
+    #     "GET": get_status,
+    #     "POST": get_status,
+    # },
 }
