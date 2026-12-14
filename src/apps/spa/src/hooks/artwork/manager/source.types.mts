@@ -4,11 +4,12 @@ export interface ArtworkDetailsSchema {
   title: string;
   origin: string;
   description: string;
-  infoUrl: string;
   dates: {
     start: number;
     end: number;
   };
+  infoUrl: string;
+  id: number;
   request: {
     params: Record<string, any> | undefined;
     url: URL;

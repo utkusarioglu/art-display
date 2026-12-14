@@ -43,7 +43,7 @@ export function useRandomArtwork() {
   useEffect(() => {
     const params = UrlParams.parse();
     ArtworkManager.setDefaults({
-      source: "placehold",
+      source: "backend",
       qrCode: {
         enabled: true,
         scale: 1,
