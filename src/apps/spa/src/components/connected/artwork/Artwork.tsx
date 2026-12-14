@@ -1,8 +1,12 @@
 import { useRandomArtwork } from "../../../hooks/artwork/artwork.hook.mts";
 import { ArtworkDisplay } from "./artwork-display/ArtworkDisplay";
 import { Frame } from "../../views/frame/Frame";
+import type { FC } from "preact/compat";
+import type { ArtworkRouteParams } from "../../../hooks/artwork-route-params/artwork-route-params.types.mts";
 
-export const Artwork = () => {
+interface ArtworkProps extends ArtworkRouteParams {}
+
+export const Artwork: FC<ArtworkProps> = ({ display }) => {
   const req = useRandomArtwork();
 
   if (req.type === "loading") {
@@ -16,7 +20,7 @@ export const Artwork = () => {
 
   return (
     <>
-      <ArtworkDisplay artwork={{ ...req.artwork }} />;
+      <ArtworkDisplay artwork={req.artwork} display={display} />
       {req.timeWarning ? <Frame type="warn" /> : null}
     </>
   );

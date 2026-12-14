@@ -1,13 +1,15 @@
 import { type FC } from "preact/compat";
 import type { ArtworkDetailsEnriched } from "../../../../hooks/artwork/manager/manager.types.mts";
 import style from "./artwork-display.module.css";
+import type { ArtworkRouteParams } from "../../../../hooks/artwork-route-params/artwork-route-params.types.mts";
 
-interface ArtworkDisplayProps {
+interface ArtworkDisplayProps extends ArtworkRouteParams {
   artwork: ArtworkDetailsEnriched;
 }
 
 export const ArtworkDisplay: FC<ArtworkDisplayProps> = ({
   artwork: { title, artist, dateString, preloaded, qrCode },
+  display: { details, qr, background },
 }) => {
   const imgStyle = {
     backgroundImage: `url(${preloaded.src})`,
@@ -15,11 +17,17 @@ export const ArtworkDisplay: FC<ArtworkDisplayProps> = ({
 
   return (
     <>
-      <div className={style.background} style={imgStyle} />
+      {background ? (
+        <div className={style.background} style={imgStyle} />
+      ) : null}
       <div className={style.foreground} style={imgStyle} />
-      <ArtworkDisplayTop title={title} dateString={dateString} />
-      <ArtworkDisplayBottom artist={artist} />
-      <ArtworkDisplayQr qrCode={qrCode} />
+      {details ? (
+        <>
+          <ArtworkDisplayTop title={title} dateString={dateString} />
+          <ArtworkDisplayBottom artist={artist} />
+        </>
+      ) : null}
+      {qr ? <ArtworkDisplayQr qrCode={qrCode} /> : null}
     </>
   );
 };
