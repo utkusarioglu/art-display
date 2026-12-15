@@ -25,3 +25,8 @@
 .error {
   border-color: red;
 }
+
+.detail {
+  padding: 2em;
+  color: #ccc;
+}

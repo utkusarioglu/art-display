@@ -15,7 +15,12 @@ export const Artwork: FC<ArtworkProps> = ({ display }) => {
 
   if (req.type === "failed") {
     console.log(req);
-    return <Frame type="error" />;
+    return (
+      <Frame
+        type="error"
+        detail={(req.error.stack ?? req.error.toString()).split("\n")}
+      />
+    );
   }
 
   return (

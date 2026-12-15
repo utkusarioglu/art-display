@@ -11,17 +11,15 @@ export async function backend(): Promise<ArtworkDetails> {
     headers: {
       "Content-Type": "application/json",
     },
-  })
-    .then((response) => {
-      if (!response.ok) {
-        throw new Error(`HTTP error! Status: ${response.status}`);
-      }
-      return response.json();
-    })
-    .catch((error) => {
-      console.error("Fetch error", error);
-    });
-  const artwork = response;
+  });
+  const json = await response.json();
+  //   .then((response) => {
+  //   if (!response.ok) {
+  //     throw new Error(`HTTP error! Status: ${response.status}`);
+  //   }
+  //   return response.json();
+  // });
+  const artwork = json;
   console.log({ artwork });
 
   return {
