@@ -1,8 +1,11 @@
 import type { ArtworkDetails } from "../source.types.mts";
 
+const SERVER_URL = import.meta.env.PROD
+  ? window.location.origin
+  : "http://localhost:5000";
+
 export async function backend(): Promise<ArtworkDetails> {
-  // const url = new URL(window.location.origin);
-  const url = new URL("http://192.168.1.151:5000");
+  const url = new URL(SERVER_URL);
   url.pathname = "api/art/random";
   url.searchParams.append("screen-size", window.innerWidth + "");
   url.searchParams.append("screen-size", window.innerHeight + "");
@@ -13,12 +16,6 @@ export async function backend(): Promise<ArtworkDetails> {
     },
   });
   const json = await response.json();
-  //   .then((response) => {
-  //   if (!response.ok) {
-  //     throw new Error(`HTTP error! Status: ${response.status}`);
-  //   }
-  //   return response.json();
-  // });
   const artwork = json;
   console.log({ artwork });
 
