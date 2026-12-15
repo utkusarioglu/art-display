@@ -1,0 +1,23 @@
+.image {
+  height: 50vh;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.heading {
+  display: block;
+  padding-inline: 1rem;
+  margin-block: 0.4rem;
+  font-weight: 900;
+}
+
+.description {
+  margin-block: 1rem;
+  padding-inline: 1rem;
+}
+
+.sourceLink {
+  display: block;
+  padding-inline: 1rem;
+}

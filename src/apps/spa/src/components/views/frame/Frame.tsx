@@ -15,9 +15,7 @@ export const Frame: FC<FrameProps> = ({ type, detail }) => {
           .join(" ")}
       ></div>
       <span className={style.frameText}>{type}</span>
-      {detail ? (
-        <pre className={style.detail}>{JSON.stringify(detail, null, 2)}</pre>
-      ) : null}
+      {detail ? <pre className={style.detail}>{detail}</pre> : null}
     </>
   );
 };

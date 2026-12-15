@@ -1,8 +1,5 @@
+import { SERVER_URL } from "../../../../constants.mts";
 import type { ArtworkDetails } from "../source.types.mts";
-
-const SERVER_URL = import.meta.env.PROD
-  ? window.location.origin
-  : "http://localhost:5000";
 
 export async function backend(): Promise<ArtworkDetails> {
   const url = new URL(SERVER_URL);
@@ -17,7 +14,6 @@ export async function backend(): Promise<ArtworkDetails> {
   });
   const json = await response.json();
   const artwork = json;
-  console.log({ artwork });
 
   return {
     title: undefined,

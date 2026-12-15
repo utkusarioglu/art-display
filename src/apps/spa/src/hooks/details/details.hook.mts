@@ -1,10 +1,11 @@
 import { useState, useEffect } from "preact/hooks";
+import { SERVER_URL } from "../../constants.mts";
 
 export interface ArtworkDetails {
   id: string;
   title: string;
   url: string;
-  infoUrl: string;
+  sourceUrl: string;
   artist: string;
   dates: {
     start: number;
@@ -19,16 +20,16 @@ export interface UseArtworkDetailsResolved {
   artwork: ArtworkDetails;
 }
 
-export interface UseArtworkDetailsFail {
-  type: "fail";
-  code: "noId";
+export interface UseArtworkDetailsError {
+  type: "error";
+  error: any;
 }
 
 export type UseArtworkDetailsReturn =
   | UseArtworkDetailsResolved
-  | UseArtworkDetailsFail;
+  | UseArtworkDetailsError;
 
-const FETCH_URL = "http://localhost:5000/api/art/details";
+// const SERVER_URL = "http://localhost:5000/api/art/details";
 
 export function useArtworkDetails(id: string | undefined) {
   const [details, setDetails] = useState<UseArtworkDetailsReturn | null>(null);
@@ -36,12 +37,13 @@ export function useArtworkDetails(id: string | undefined) {
   useEffect(() => {
     if (!id) {
       setDetails({
-        type: "fail",
-        code: "noId",
+        type: "error",
+        error: new Error("No Image id"),
       });
       return;
     }
-    const url = new URL(FETCH_URL);
+    const url = new URL(SERVER_URL);
+    url.pathname = "/api/art/details";
     url.searchParams.append("id", id);
     fetch(url)
       .then((d) => d.json())
@@ -51,7 +53,12 @@ export function useArtworkDetails(id: string | undefined) {
           artwork,
         }),
       )
-      .catch(console.log);
+      .catch((error) => {
+        setDetails({
+          type: "error",
+          error,
+        });
+      });
   }, [id]);
 
   return details;

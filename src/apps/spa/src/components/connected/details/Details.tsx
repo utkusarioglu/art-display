@@ -1,11 +1,11 @@
 import type { FC } from "preact/compat";
 import {
   useArtworkDetails,
-  type UseArtworkDetailsFail,
   type UseArtworkDetailsResolved,
   type UseArtworkDetailsReturn,
 } from "../../../hooks/details/details.hook.mts";
 import style from "./details.module.css";
+import { Frame } from "../../views/frame/Frame";
 
 interface DetailsProps {
   id: string | undefined;
@@ -29,8 +29,13 @@ const DetailsContent: FC<DetailsContentProps> = ({ details }) => {
   if (!details) return null;
 
   switch (details.type) {
-    case "fail":
-      return <DetailsFail {...details} />;
+    case "error":
+      return (
+        <Frame
+          type="error"
+          detail={details.error.stack ?? details.error.toString()}
+        />
+      );
     case "artwork":
       return <DetailsArtwork {...details} />;
     default:
@@ -38,17 +43,23 @@ const DetailsContent: FC<DetailsContentProps> = ({ details }) => {
   }
 };
 
-const DetailsFail: FC<UseArtworkDetailsFail> = ({ code }) => {
-  return <div>{code}</div>;
-};
-
 const DetailsArtwork: FC<UseArtworkDetailsResolved> = ({ artwork }) => {
   return (
-    <pre>
-      <a href={artwork.infoUrl} target="_blank">
-        Info
+    <>
+      <div
+        className={style.image}
+        style={{ backgroundImage: `url(${artwork.url})` }}
+      />
+      <h1 class={style.heading}>{artwork.title}</h1>
+      <h2 class={style.heading}>{artwork.artist}</h2>
+      <span class={style.heading}>
+        {artwork.dates.start}-{artwork.dates.end}
+      </span>
+      <p className={style.description}>{artwork.description}</p>
+      <a class={style.sourceLink} href={artwork.sourceUrl} target="_blank">
+        Source ↗
       </a>
-      {JSON.stringify(artwork, null, 2)}
-    </pre>
+      {/* <pre>{JSON.stringify(artwork, null, 2)}</pre> */}
+    </>
   );
 };
