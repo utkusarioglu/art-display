@@ -15,7 +15,9 @@ def get_art_details(handler: RequestHandlerInterface, query):
     assert len(rows) == 1, "Only one image detail should return"
 
     payload = rows[0]
-    object_key = f"{payload["object_id"]}{payload["extname"]}"
+    hash = payload["hash"]
+    extname = payload["extname"]
+    object_key = f"{hash}{extname}"
     payload = {
         **payload,
         "image_id": image_id,

@@ -1,5 +1,5 @@
 SELECT 
-  o."object_id"
+  o."hash"
   , o."extname" 
   , i."source_url"
   , i."artist"

@@ -4,5 +4,6 @@ CREATE TABLE "object" (
   , "content_type" TEXT NOT NULL
   , "extname" TEXT
   , "size" INTEGER NOT NULL
+  , "hash" TEXT NOT NULL UNIQUE
 )
 ;

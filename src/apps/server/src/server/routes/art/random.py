@@ -51,11 +51,13 @@ def get_art_random(handler: RequestHandlerInterface, query):
     saved = storage.save_image(artwork, image)
     storage.log_entry("art/random", saved)
 
+    image_id = saved["image_id"]
+    object_key = saved["object_key"]
     full_artwork = {
         **artwork,
-        "details_url": f"{host}/details/{saved["image_id"]}",
+        "details_url": f"{host}/details/{image_id}",
         "image_id": saved["image_id"],
-        "image_url": f"{host}/object?key={saved["object_key"]}",
+        "image_url": f"{host}/object?key={object_key}",
     }
     payload = json.dumps(full_artwork).encode("utf-8")
     handler.send_response(200)

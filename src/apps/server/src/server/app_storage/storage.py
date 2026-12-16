@@ -38,6 +38,8 @@ class Storage:
         extname = mimetypes.guess_extension(image["content_type"])
         assert extname, "Extname shall be determined"
 
+        hash = self.store.object_hash(image["content"])
+
         o = self.db.execute(
             "object/insert",
             [
@@ -45,6 +47,7 @@ class Storage:
                     "content_type": image["content_type"],
                     "size": len(image["content"]),
                     "extname": extname,
+                    "hash": hash,
                 }
             ],
             True,
@@ -78,7 +81,7 @@ class Storage:
         assert len(i) == 1, "Image creation shall return only one record"
         image_id = i[0]["image_id"]
 
-        object_key = f"{object_id}{extname}"
+        object_key = f"{hash}{extname}"
         self.store.save(object_key, image["content"])
         return {"object_key": object_key, "image_id": image_id}
 
