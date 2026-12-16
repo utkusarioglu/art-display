@@ -16,13 +16,15 @@ export async function backend(): Promise<ArtworkDetails> {
   const artwork = json;
 
   return {
-    title: undefined,
+    title: artwork.title,
     artist: artwork.artist,
-    origin: undefined,
-    description: undefined,
-    id: artwork.id,
-    dates: undefined,
-    url: artwork.url,
-    detailsUrl: artwork.detailsUrl,
+    origin: artwork.origin,
+    description: artwork.description,
+    imageId: artwork.image_id,
+    imageUrl: artwork.url,
+    startDate: artwork.start_date,
+    completionDate: artwork.completion_date,
+    currentLocation: artwork.currentLocation,
+    detailsUrl: artwork.details_url,
   };
 }

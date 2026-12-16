@@ -36,11 +36,11 @@ export class SourceEnricher {
     return dataUrl;
   }
 
-  private static makeDateString(dates: ArtworkDetails["dates"]) {
-    if (dates === undefined) return;
-    return [dates.start, dates.end && dates.end !== dates.start && dates.end]
-      .filter((v) => !!v)
-      .join("-");
+  private static makeDateString({
+    startDate: start,
+    completionDate: end,
+  }: ArtworkDetails) {
+    return [start, end && end !== start && end].filter((v) => !!v).join("-");
   }
 
   static enrichCallback(
@@ -50,10 +50,10 @@ export class SourceEnricher {
     return async () => {
       const fetched = await fetcher();
       const [preloaded, qrCode] = await Promise.all([
-        this.preloadImage(fetched.url),
+        this.preloadImage(fetched.imageUrl),
         this.generateQrCode(fetched.detailsUrl, params.qrCode),
       ]);
-      const dateString = this.makeDateString(fetched.dates);
+      const dateString = this.makeDateString(fetched);
 
       return {
         ...fetched,

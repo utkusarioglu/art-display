@@ -1,18 +1,17 @@
 export interface ArtworkDetailsSchema {
-  url: string;
+  imageUrl: string;
   artist: string;
   title: string;
   origin: string;
+  currentLocation: string;
   description: string;
-  dates: {
-    start: number;
-    end: number;
-  };
-  id: string;
+  startDate: number;
+  completionDate: number;
+  imageId: string;
   detailsUrl: string;
 }
 
-type ArtworkDetailsSchemaRequired = "url" | "id" | "detailsUrl";
+type ArtworkDetailsSchemaRequired = "imageUrl" | "imageId" | "detailsUrl";
 
 export type ArtworkDetails = Partial<
   Omit<ArtworkDetailsSchema, ArtworkDetailsSchemaRequired>

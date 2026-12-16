@@ -3,7 +3,7 @@ import { defineConfig } from "vite";
 import { viteSingleFile } from "vite-plugin-singlefile";
 import { copyDistToTargets } from "./scripts/vite/copyDistToTargets.mts";
 
-const TARGET_PATH = "/workdir/src/apps/server/src/server/static/index.html";
+const TARGET_PATH = "/workdir/src/apps/server/src/server/spa/index.html";
 const dateString = new Date().toISOString().replace(/[:.]/g, "-");
 const OUTPUT_FILENAME = "art-display-spa-" + dateString + ".html";
 
