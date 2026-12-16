@@ -2,7 +2,7 @@ import { useDetailsRouteParams } from "../../../hooks/details-route/details-rout
 import { Details } from "../../connected/details/Details";
 
 export const DetailsRoute = () => {
-  const { id } = useDetailsRouteParams();
+  const { imageId } = useDetailsRouteParams();
 
-  return <Details id={id} />;
+  return <Details imageId={imageId} />;
 };

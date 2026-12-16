@@ -1,13 +1,13 @@
 import { useParams } from "wouter-preact";
 
 interface DetailsRouteParams {
-  id: string | undefined;
+  imageId: string | undefined;
 }
 
 export function useDetailsRouteParams(): DetailsRouteParams {
   const params = useParams();
 
   return {
-    id: params.id,
+    imageId: params.imageId,
   };
 }

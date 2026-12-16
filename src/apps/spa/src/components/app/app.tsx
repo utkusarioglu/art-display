@@ -6,7 +6,7 @@ export const App = () => {
   return (
     <Switch>
       <Route path="/" component={ArtworkRoute} />
-      <Route path="/details/:id?" component={DetailsRoute} />
+      <Route path="/details/:imageId?" component={DetailsRoute} />
     </Switch>
   );
 };

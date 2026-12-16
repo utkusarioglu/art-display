@@ -8,11 +8,11 @@ import style from "./details.module.css";
 import { Frame } from "../../views/frame/Frame";
 
 interface DetailsProps {
-  id: string | undefined;
+  imageId: string | undefined;
 }
 
-export const Details: FC<DetailsProps> = ({ id }) => {
-  const details = useArtworkDetails(id);
+export const Details: FC<DetailsProps> = ({ imageId }) => {
+  const details = useArtworkDetails(imageId);
 
   return (
     <div className={style.container}>
@@ -48,18 +48,20 @@ const DetailsArtwork: FC<UseArtworkDetailsResolved> = ({ artwork }) => {
     <>
       <div
         className={style.image}
-        style={{ backgroundImage: `url(${artwork.url})` }}
+        style={{ backgroundImage: `url(${artwork.imageUrl})` }}
       />
       <h1 class={style.heading}>{artwork.title}</h1>
       <h2 class={style.heading}>{artwork.artist}</h2>
       <span class={style.heading}>
-        {artwork.dates.start}-{artwork.dates.end}
+        {artwork.startDate}-{artwork.completionDate}
       </span>
+      <span class={style.heading}>{artwork.origin}</span>
+      <span class={style.heading}>{artwork.currentLocation}</span>
       <p className={style.description}>{artwork.description}</p>
       <a class={style.sourceLink} href={artwork.sourceUrl} target="_blank">
         Source ↗
       </a>
-      {/* <pre>{JSON.stringify(artwork, null, 2)}</pre> */}
+      <pre className={style.pre}>{JSON.stringify(artwork, null, 2)}</pre>
     </>
   );
 };

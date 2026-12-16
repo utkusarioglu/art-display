@@ -1,23 +1,39 @@
 import { useState, useEffect } from "preact/hooks";
 import { SERVER_URL } from "../../constants.mts";
 
-export interface ArtworkDetails {
-  id: string;
-  title: string;
-  url: string;
-  sourceUrl: string;
+export interface ArtworkDetailsSchema {
+  // id: string;
+  // title: string;
+  // url: string;
+  // artist: string;
+  // dates: {
+  //   start: number;
+  //   end: number;
+  // };
+  // origin: number;
+  // description: string;
+  imageUrl: string;
   artist: string;
-  dates: {
-    start: number;
-    end: number;
-  };
-  origin: number;
+  title: string;
+  origin: string;
+  currentLocation: string;
   description: string;
+  startDate: number;
+  completionDate: number;
+  imageId: string;
+  // detailsUrl: string;
+
+  extname: string;
+  sourceUrl: string;
+  height: number;
+  width: number;
+  objectId: string;
+  objectKey: string;
 }
 
 export interface UseArtworkDetailsResolved {
   type: "artwork";
-  artwork: ArtworkDetails;
+  artwork: ArtworkDetailsSchema;
 }
 
 export interface UseArtworkDetailsError {
@@ -29,13 +45,11 @@ export type UseArtworkDetailsReturn =
   | UseArtworkDetailsResolved
   | UseArtworkDetailsError;
 
-// const SERVER_URL = "http://localhost:5000/api/art/details";
-
-export function useArtworkDetails(id: string | undefined) {
+export function useArtworkDetails(imageId: string | undefined) {
   const [details, setDetails] = useState<UseArtworkDetailsReturn | null>(null);
 
   useEffect(() => {
-    if (!id) {
+    if (!imageId) {
       setDetails({
         type: "error",
         error: new Error("No Image id"),
@@ -44,13 +58,29 @@ export function useArtworkDetails(id: string | undefined) {
     }
     const url = new URL(SERVER_URL);
     url.pathname = "/api/art/details";
-    url.searchParams.append("id", id);
+    url.searchParams.append("image_id", imageId);
     fetch(url)
       .then((d) => d.json())
-      .then((artwork) =>
+      .then((res) =>
         setDetails({
           type: "artwork",
-          artwork,
+          artwork: {
+            imageUrl: res.image_url,
+            artist: res.artist,
+            title: res.title,
+            origin: res.origin,
+            currentLocation: res.current_location,
+            description: res.description,
+            startDate: res.start_date,
+            completionDate: res.completion_date,
+            imageId: res.image_id,
+            sourceUrl: res.source_url,
+            extname: res.extname,
+            height: +res.height,
+            width: +res.width,
+            objectId: res.object_id,
+            objectKey: res.object_key,
+          },
         }),
       )
       .catch((error) => {
@@ -59,7 +89,7 @@ export function useArtworkDetails(id: string | undefined) {
           error,
         });
       });
-  }, [id]);
+  }, [imageId]);
 
   return details;
 }

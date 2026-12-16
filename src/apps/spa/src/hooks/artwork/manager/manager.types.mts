@@ -1,4 +1,4 @@
-import type { ArtworkDetails } from "./source.types.mts";
+import type { ArtworkRandom } from "./source.types.mts";
 
 interface ArtworkLoading {
   type: "loading";
@@ -17,24 +17,17 @@ interface ArtworkFailed {
 
 export type Artwork = ArtworkLoaded | ArtworkLoading | ArtworkFailed;
 
-export type ArtworkDetailsEnriched = ArtworkDetails & {
+export type ArtworkDetailsEnriched = ArtworkRandom & {
   qrCode: string | null;
   dateString: string | undefined;
-  // blob: Blob;
   preloaded: HTMLImageElement;
 };
 
-export type ArtworkFetcher = () => Promise<ArtworkDetails>;
+export type ArtworkFetcher = () => Promise<ArtworkRandom>;
 
 export type ArtworkFetcherEnriched = () => Promise<ArtworkDetailsEnriched>;
 
-export type ArtworkSource =
-  // | "placehold"
-  // | "picsum"
-  // | "artSearch"
-  // | "canvas"
-  "backend";
-// | "wikiart";
+export type ArtworkSource = "backend";
 
 export interface ArtworkManagerDefaults {
   source: ArtworkSource;

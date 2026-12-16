@@ -1,7 +1,7 @@
 import { SERVER_URL } from "../../../../constants.mts";
-import type { ArtworkDetails } from "../source.types.mts";
+import type { ArtworkRandom } from "../source.types.mts";
 
-export async function backend(): Promise<ArtworkDetails> {
+export async function backend(): Promise<ArtworkRandom> {
   const url = new URL(SERVER_URL);
   url.pathname = "api/art/random";
   url.searchParams.append("screen-size", window.innerWidth + "");
@@ -21,7 +21,7 @@ export async function backend(): Promise<ArtworkDetails> {
     origin: artwork.origin,
     description: artwork.description,
     imageId: artwork.image_id,
-    imageUrl: artwork.url,
+    imageUrl: artwork.image_url,
     startDate: artwork.start_date,
     completionDate: artwork.completion_date,
     currentLocation: artwork.currentLocation,

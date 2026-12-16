@@ -1,4 +1,4 @@
-export interface ArtworkDetailsSchema {
+export interface ArtworkRandomSchema {
   imageUrl: string;
   artist: string;
   title: string;
@@ -11,9 +11,9 @@ export interface ArtworkDetailsSchema {
   detailsUrl: string;
 }
 
-type ArtworkDetailsSchemaRequired = "imageUrl" | "imageId" | "detailsUrl";
+type ArtworkRandomSchemaRequired = "imageUrl" | "imageId" | "detailsUrl";
 
-export type ArtworkDetails = Partial<
-  Omit<ArtworkDetailsSchema, ArtworkDetailsSchemaRequired>
+export type ArtworkRandom = Partial<
+  Omit<ArtworkRandomSchema, ArtworkRandomSchemaRequired>
 > &
-  Pick<ArtworkDetailsSchema, ArtworkDetailsSchemaRequired>;
+  Pick<ArtworkRandomSchema, ArtworkRandomSchemaRequired>;

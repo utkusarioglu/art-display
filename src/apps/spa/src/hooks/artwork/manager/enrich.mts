@@ -5,7 +5,7 @@ import type {
   ArtworkManagerDefaults,
   ArtworkFetchQrCodeParams,
 } from "./manager.types.mts";
-import type { ArtworkDetails } from "./source.types.mts";
+import type { ArtworkRandom } from "./source.types.mts";
 
 export class SourceEnricher {
   private static async preloadImage(src: string): Promise<HTMLImageElement> {
@@ -39,7 +39,7 @@ export class SourceEnricher {
   private static makeDateString({
     startDate: start,
     completionDate: end,
-  }: ArtworkDetails) {
+  }: ArtworkRandom) {
     return [start, end && end !== start && end].filter((v) => !!v).join("-");
   }
 
