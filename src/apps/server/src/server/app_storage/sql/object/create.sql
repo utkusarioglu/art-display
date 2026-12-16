@@ -2,6 +2,7 @@ CREATE TABLE "object" (
   "object_id" INTEGER PRIMARY KEY
   ,"record_date" DATE DEFAULT CURRENT_TIMESTAMP
   , "content_type" TEXT NOT NULL
+  , "extname" TEXT
   , "size" INTEGER NOT NULL
 )
 ;

@@ -3,6 +3,7 @@ import json
 from typing import Union
 from app_storage.db import Db
 from app_storage.object_store import ObjectStore
+import mimetypes
 
 
 class Storage:
@@ -10,17 +11,6 @@ class Storage:
         self.images_path = config.get_objects_path()
         self.db = Db()
         self.store = ObjectStore()
-
-    def insert_object(self, content_type: str, size: int):
-        self.db.execute(
-            "object/insert",
-            [
-                {
-                    "content_type": content_type,
-                    "size": size,
-                },
-            ],
-        )
 
     def log_entry(self, event: str, details: Union[str, dict]):
         if isinstance(details, dict):
@@ -40,6 +30,56 @@ class Storage:
 
     def get_all_logs(self):
         return self.db.fetch_all_dict("log/all")
+
+    def save_image(self, artwork, image):
+        extname = mimetypes.guess_extension(image["content_type"])
+        assert extname, "Extname shall be determined"
+
+        o = self.db.execute(
+            "object/insert",
+            [
+                {
+                    "content_type": image["content_type"],
+                    "size": len(image["content"]),
+                    "extname": extname,
+                }
+            ],
+            True,
+        )
+        assert o, "Db call should have returned a fetchall"
+        assert len(o) == 1, "should have returned a single row"
+
+        object_id = o[0]["object_id"]
+        assert object_id, "Object id required"
+
+        i = self.db.execute(
+            "image/insert",
+            [
+                {
+                    "object_id": object_id,
+                    "image_url": artwork["image_url"],
+                    "source_url": artwork["source_url"],
+                    "artist": artwork["artist"],
+                    "title": artwork["title"],
+                    "description": artwork["description"],
+                    "start_date": artwork["start_date"],
+                    "completion_date": artwork["completion_date"],
+                    "width": artwork["width"],
+                    "height": artwork["height"],
+                }
+            ],
+            True,
+        )
+        assert i, "Image db creation required"
+        assert len(i) == 1, "Image creation shall return only one record"
+        id = i[0]["image_id"]
+
+        key = f"{object_id}{extname}"
+        self.store.save(key, image["content"])
+        return {"key": key, "id": id}
+
+    def get_image(self, key: str) -> bytes:
+        return self.store.read(key)
 
 
 storage = Storage(config)

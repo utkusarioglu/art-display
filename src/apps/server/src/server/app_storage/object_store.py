@@ -10,3 +10,11 @@ class ObjectStore:
     def __init__(self) -> None:
         self.objects_path = config.get_objects_path()
         os.makedirs(self.objects_path, exist_ok=True)
+
+    def save(self, key: str, bytes: bytes):
+        with open(self.objects_path / key, "wb") as f:
+            f.write(bytes)
+
+    def read(self, key: str) -> bytes:
+        with open(self.objects_path / key, "rb") as f:
+            return f.read()

@@ -1,17 +1,19 @@
 CREATE TABLE "images" (
   "image_id" INTEGER PRIMARY KEY
+  , "object_id" INTEGER NOT NULL
   , "record_date" DATE DEFAULT CURRENT_TIMESTAMP
+
+  , "image_url" TEXT NOT NULL
+  , "source_url" TEXT NOT NULL
+
   , "artist" TEXT
   , "title" TEXT
   , "description" TEXT
+
   , "start_date" INTEGER
   , "completion_date" INTEGER
-  , "sourceUrl" TEXT NOT NULL
-)
-;
 
-CREATE TABLE "image_object_assoc" (
-  "image_id" INTEGER
-  , "object_id" INTEGER
+  , "width" INTEGER
+  , "height" INTEGER
 )
 ;

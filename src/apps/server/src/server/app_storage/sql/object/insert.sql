@@ -1,7 +1,7 @@
 INSERT INTO "object" 
-  ("content_type", "size")
+  ("content_type", "extname", "size")
 VALUES 
-  (:content_type, :size)
+  (:content_type, :extname, :size)
 RETURNING
-  "object_id", "record_date"
+  "object_id", "key", "record_date"
 ;

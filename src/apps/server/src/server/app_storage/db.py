@@ -32,6 +32,10 @@ class Db:
             self.execute("object/create")
         except:
             pass
+        try:
+            self.execute("image/create")
+        except:
+            pass
 
     @property
     def connection(self):
@@ -39,8 +43,19 @@ class Db:
             self.local.connection = sqlite3.connect(self.db_path, isolation_level=None)
         return self.local.connection
 
-    def execute(self, name: str, params: list[dict] = []):
+    # def execute_cursor(self, cursor, name: str, params: list[dict]):
+    #     sql = self.get_sql(name)
+    #     param_len = len(params)
+    #     if param_len > 1:
+    #         cursor.executemany(sql, params)
+    #     if param_len == 1:
+    #         cursor.execute(sql, params[0])
+    #     else:
+    #         cursor.execute(sql)
+
+    def execute(self, name: str, params: list[dict] = [], fetch_all_dict: bool = False):
         with self.cursor() as cursor:
+            cursor.row_factory = dict_factory
             sql = self.get_sql(name)
             param_len = len(params)
             if param_len > 1:
@@ -49,6 +64,8 @@ class Db:
                 cursor.execute(sql, params[0])
             else:
                 cursor.execute(sql)
+            if fetch_all_dict:
+                return cursor.fetchall()
 
     def get_sql(self, name: str) -> str:
         return sql.joinpath(f"{name}.sql").read_text()
