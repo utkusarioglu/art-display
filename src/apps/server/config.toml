@@ -4,8 +4,5 @@ port = 5000
 allowed_origins = ["http://localhost:3000"]
 
 [storage]
-data_dir = "d:/"
-db = "art-display.sql"
-
-[art]
-detail_domain = "http://192.168.1.160"
+objects_path = "d:/art-display2/objects"
+db_path = "d:/art-display2/art.sql"

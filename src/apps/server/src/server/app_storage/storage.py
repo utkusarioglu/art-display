@@ -1,58 +1,45 @@
-from pathlib import Path
-import sqlite3
-from dataclasses import dataclass
 from app_config.config import config, AppConfig
-from app_types.storage import JSONValue
-from dataclasses import asdict
-import os
-
-
-@dataclass
-class DummyResult:
-    id: int
-    message: str
-
-    def to_dict(self) -> JSONValue:
-        return asdict(self)
-
-
-def dummy_factory(cursor: sqlite3.Cursor, row: tuple) -> DummyResult:
-    fields = [column[0] for column in cursor.description]
-    return DummyResult(**dict(zip(fields, row)))
+import json
+from typing import Union
+from app_storage.db import Db
+from app_storage.object_store import ObjectStore
 
 
 class Storage:
-    path: Path
-    db: str
-
     def __init__(self, config: AppConfig) -> None:
-        self.path = config.get_storage_path()
-        self.db = config.get_sql_db_basename()
+        self.images_path = config.get_objects_path()
+        self.db = Db()
+        self.store = ObjectStore()
 
-    def do_dummy(self) -> list[DummyResult]:
-        db_file = self.path / self.db
+    def insert_object(self, content_type: str, size: int):
+        self.db.execute(
+            "object/insert",
+            [
+                {
+                    "content_type": content_type,
+                    "size": size,
+                },
+            ],
+        )
 
-        if db_file.is_file():
-            os.remove(db_file)
+    def log_entry(self, event: str, details: Union[str, dict]):
+        if isinstance(details, dict):
+            details = json.dumps(details)
+        self.db.execute(
+            "log/insert",
+            [
+                {
+                    "event": event,
+                    "details": details,
+                },
+            ],
+        )
 
-        with sqlite3.connect(db_file) as conn:
-            conn.row_factory = dummy_factory
-            cursor = conn.cursor()
-            cursor.execute("""
-                CREATE TABLE dummy (
-                    id INT
-                    , message INT
-                );
-            """)
-            cursor.executemany(
-                "INSERT INTO dummy (id, message) VALUES (:id, :message)",
-                [
-                    {"id": 1, "message": "hello"},
-                    {"id": 2, "message": "hi"},
-                ],
-            )
-            cursor.execute("SELECT * FROM dummy")
-            return cursor.fetchall()
+    def get_all_object(self):
+        return self.db.fetch_all_dict("object/all")
+
+    def get_all_logs(self):
+        return self.db.fetch_all_dict("log/all")
 
 
 storage = Storage(config)

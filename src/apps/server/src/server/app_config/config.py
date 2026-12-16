@@ -11,6 +11,14 @@ class AppConfig:
             s.connect(("8.8.8.8", 80))
             self.ip = s.getsockname()[0]
 
+    def get_db_path(self):
+        storage = self.config["storage"]
+        return Path(storage["db_path"])
+
+    def get_objects_path(self):
+        storage = self.config["storage"]
+        return Path(storage["objects_path"])
+
     def get_server_host_port(self):
         server = self.config["server"]
         return (server["host"], int(server["port"]))
@@ -18,18 +26,6 @@ class AppConfig:
     def get_server_port(self) -> int:
         server = self.config["server"]
         return int(server["port"])
-
-    def get_storage_path(self) -> Path:
-        storage = self.config["storage"]
-        return Path(storage["data_dir"])
-
-    def get_sql_db_basename(self) -> str:
-        storage = self.config["storage"]
-        return storage["db"]
-
-    def get_detail_domain(self) -> str:
-        art = self.config["art"]
-        return art["detail_domain"]
 
     def get_allowed_origins(self) -> list[str]:
         server = self.config["server"]

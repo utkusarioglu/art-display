@@ -21,5 +21,6 @@
   "[html]": {
     "editor.defaultFormatter": null
   },
-  "workbench.experimental.modernUI": false
+  "workbench.experimental.modernUI": false,
+  "python.defaultInterpreterPath": "../src/apps/server/.venv/scripts/python.exe"
 }
