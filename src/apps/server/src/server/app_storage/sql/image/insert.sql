@@ -1,7 +1,7 @@
 INSERT INTO "images" 
   (
     "object_id"
-    , "image_url"
+    , "download_url"
     , "source_url"
     , "artist"
     , "title"
@@ -15,7 +15,7 @@ INSERT INTO "images"
 VALUES
   (
     :object_id
-    , :image_url
+    , :download_url
     , :source_url
     , :artist
     , :title

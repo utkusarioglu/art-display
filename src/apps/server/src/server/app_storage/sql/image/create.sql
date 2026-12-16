@@ -3,7 +3,7 @@ CREATE TABLE "images" (
   , "object_id" INTEGER NOT NULL
   , "record_date" DATE DEFAULT CURRENT_TIMESTAMP
 
-  , "image_url" TEXT NOT NULL
+  , "download_url" TEXT NOT NULL
   , "source_url" TEXT NOT NULL
 
   , "artist" TEXT

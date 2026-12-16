@@ -31,6 +31,9 @@ class Storage:
     def get_all_logs(self):
         return self.db.fetch_all_dict("log/all")
 
+    def get_image_details(self, image_id: str):
+        return self.db.execute("image/details", [{"image_id": image_id}], True)
+
     def save_image(self, artwork, image):
         extname = mimetypes.guess_extension(image["content_type"])
         assert extname, "Extname shall be determined"
@@ -57,7 +60,7 @@ class Storage:
             [
                 {
                     "object_id": object_id,
-                    "image_url": artwork["image_url"],
+                    "download_url": artwork["download_url"],
                     "source_url": artwork["source_url"],
                     "artist": artwork["artist"],
                     "title": artwork["title"],
@@ -75,9 +78,9 @@ class Storage:
         assert len(i) == 1, "Image creation shall return only one record"
         image_id = i[0]["image_id"]
 
-        key = f"{object_id}{extname}"
-        self.store.save(key, image["content"])
-        return {"key": key, "image_id": image_id}
+        object_key = f"{object_id}{extname}"
+        self.store.save(object_key, image["content"])
+        return {"object_key": object_key, "image_id": image_id}
 
     def get_image(self, key: str) -> bytes:
         return self.store.read(key)
