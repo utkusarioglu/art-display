@@ -5,6 +5,8 @@ import json
 import requests
 import random
 
+host = config.get_host_ip_port()
+
 
 def picsum():
     try:
@@ -16,8 +18,6 @@ def picsum():
 
         download_url = artwork.get("download_url")
         assert download_url, "Source url is required"
-
-        # print("artwork", artwork)
 
         return {
             "download_url": download_url,
@@ -36,20 +36,36 @@ def picsum():
         print(data, len(data), index, artwork)
 
 
-host = config.get_host_ip_port()
-
-
-def get_art_random(handler: RequestHandlerInterface, query):
-    resolution = "x".join(query.get("screen-size", ["100", "101"]))
+def get_new_image():
     artwork = picsum()
     assert artwork, "artwork required"
 
     img = requests.get(artwork["download_url"])
     content_type = img.headers.get("Content-Type")
     assert content_type, "content type required"
-    image = {"content_type": content_type, "content": img.content}
-    saved = storage.save_image(artwork, image)
-    storage.log_entry("art/random", saved)
+    image = {
+        "content_type": content_type,
+        "content": img.content,
+    }
+    return (artwork, image)
+
+
+def get_art_random(handler: RequestHandlerInterface, query):
+    success = False
+    try_no = 1
+    while not success:
+        try:
+            print("try", try_no)
+            try_no += 1
+            (
+                artwork,
+                image,
+            ) = get_new_image()
+            saved = storage.save_image(artwork, image)
+            storage.log_entry("art/random", saved)
+            success = True
+        except:
+            pass
 
     image_id = saved["image_id"]
     object_key = saved["object_key"]
