@@ -4,7 +4,7 @@ import { ArtworkManager } from "./manager/manager.mts";
 import { Timer } from "./timer/timer.mts";
 import { UrlParams } from "./url-params/url-params.mts";
 
-const DEFAULT_REFRESH_DURATION = 20 * 60 * 1000;
+const DEFAULT_REFRESH_DURATION = 10 * 60 * 1000;
 const DEFAULT_WARN_DURATION = 2 * 60 * 1000;
 
 export function useRandomArtwork() {
