@@ -10,6 +10,7 @@ INSERT INTO "images"
     , "completion_date"
     , "width"
     , "height"
+    , "current_location"
   )
 VALUES
   (
@@ -23,6 +24,7 @@ VALUES
     , :completion_date
     , :width
     , :height
+    , :current_location
   )
 RETURNING
   "image_id", "record_date"

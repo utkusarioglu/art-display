@@ -15,5 +15,7 @@ CREATE TABLE "images" (
 
   , "width" INTEGER
   , "height" INTEGER
+
+  , "current_location" TEXT
 )
 ;

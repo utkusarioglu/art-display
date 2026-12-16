@@ -66,17 +66,18 @@ class Storage:
                     "completion_date": artwork["completion_date"],
                     "width": artwork["width"],
                     "height": artwork["height"],
+                    "current_location": artwork["current_location"],
                 }
             ],
             True,
         )
         assert i, "Image db creation required"
         assert len(i) == 1, "Image creation shall return only one record"
-        id = i[0]["image_id"]
+        image_id = i[0]["image_id"]
 
         key = f"{object_id}{extname}"
         self.store.save(key, image["content"])
-        return {"key": key, "id": id}
+        return {"key": key, "image_id": image_id}
 
     def get_image(self, key: str) -> bytes:
         return self.store.read(key)

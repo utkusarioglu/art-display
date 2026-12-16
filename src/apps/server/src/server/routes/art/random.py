@@ -50,6 +50,7 @@ def picsum():
             "completion_date": None,
             "width": artwork.get("width"),
             "height": artwork.get("height"),
+            "current_location": None,
         }
         # return ArtworkDetailsSchema(
         # url=artwork.get("download_url", "fff"),
@@ -81,8 +82,8 @@ def get_art_random(handler: RequestHandlerInterface, query):
 
     full_artwork = {
         **artwork,
-        "details_url": f"{host}/details/{saved["id"]}",
-        "id": saved["id"],
+        "details_url": f"{host}/details/{saved["image_id"]}",
+        "image_id": saved["image_id"],
         "url": f"/object?key={saved["key"]}",
     }
     payload = json.dumps(full_artwork).encode("utf-8")
