@@ -26,5 +26,7 @@ export async function backend(): Promise<ArtworkRandom> {
     completionDate: artwork.completion_date,
     currentLocation: artwork.currentLocation,
     detailsUrl: artwork.details_url,
+    width: artwork.width,
+    height: artwork.height,
   };
 }

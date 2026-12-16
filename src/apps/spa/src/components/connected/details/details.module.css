@@ -22,11 +22,13 @@
   background-color: #095a38;
   color: white;
   padding: 1rem;
-  margin-block: 1rem;
 }
 
 .pre {
-  margin-block: 1rem;
   background-color: #151515;
   padding: 1em;
+}
+
+.shim {
+  height: 2em;
 }

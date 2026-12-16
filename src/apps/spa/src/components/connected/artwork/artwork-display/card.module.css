@@ -1,0 +1,14 @@
+.card {
+  position: absolute;
+  padding: 1em 1.5em;
+  background-color: var(--content-container-bg);
+  color: var(--content-container-text);
+  border-radius: 0.5em;
+  bottom: 1em;
+  left: 1em;
+}
+
+.heading {
+  display: block;
+  margin-bottom: 0.5rem;
+}

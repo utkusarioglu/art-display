@@ -1,0 +1,26 @@
+.imageContainer {
+  position: relative;
+  overflow: hidden;
+  min-height: 100px;
+}
+
+.foreground {
+  position: absolute;
+  inset: var(--img-padding);
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.background {
+  --blur: 30px;
+  position: absolute;
+  top: calc(var(--blur) * -1);
+  left: calc(var(--blur) * -1);
+  width: calc(calc(var(--blur) * 2) + 100%);
+  height: calc(calc(var(--blur) * 2) + 100%);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  filter: blur(var(--blur)) opacity(0.3);
+}

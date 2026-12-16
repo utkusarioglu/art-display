@@ -5,8 +5,6 @@ import style from "./artwork.module.css";
 export const ArtworkRoute = () => {
   const { display } = useArtworkRouteParams();
 
-  console.log({ display });
-
   return (
     <>
       <Artwork display={display} />

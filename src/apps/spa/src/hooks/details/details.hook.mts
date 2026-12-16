@@ -1,49 +1,7 @@
 import { useState, useEffect } from "preact/hooks";
 import { SERVER_URL } from "../../constants.mts";
-
-export interface ArtworkDetailsSchema {
-  // id: string;
-  // title: string;
-  // url: string;
-  // artist: string;
-  // dates: {
-  //   start: number;
-  //   end: number;
-  // };
-  // origin: number;
-  // description: string;
-  imageUrl: string;
-  artist: string;
-  title: string;
-  origin: string;
-  currentLocation: string;
-  description: string;
-  startDate: number;
-  completionDate: number;
-  imageId: string;
-  // detailsUrl: string;
-
-  extname: string;
-  sourceUrl: string;
-  height: number;
-  width: number;
-  objectId: string;
-  objectKey: string;
-}
-
-export interface UseArtworkDetailsResolved {
-  type: "artwork";
-  artwork: ArtworkDetailsSchema;
-}
-
-export interface UseArtworkDetailsError {
-  type: "error";
-  error: any;
-}
-
-export type UseArtworkDetailsReturn =
-  | UseArtworkDetailsResolved
-  | UseArtworkDetailsError;
+import type { UseArtworkDetailsReturn } from "./details.hook.types.mts";
+import { makeDateString } from "../../utility/date.mts";
 
 export function useArtworkDetails(imageId: string | undefined) {
   const [details, setDetails] = useState<UseArtworkDetailsReturn | null>(null);
@@ -80,6 +38,7 @@ export function useArtworkDetails(imageId: string | undefined) {
             width: +res.width,
             objectId: res.object_id,
             objectKey: res.object_key,
+            dateStr: makeDateString(+res.start_date, +res.completion_date),
           },
         }),
       )

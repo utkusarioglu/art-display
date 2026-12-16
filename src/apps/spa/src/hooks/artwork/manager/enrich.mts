@@ -5,7 +5,7 @@ import type {
   ArtworkManagerDefaults,
   ArtworkFetchQrCodeParams,
 } from "./manager.types.mts";
-import type { ArtworkRandom } from "./source.types.mts";
+import { makeDateString } from "../../../utility/date.mts";
 
 export class SourceEnricher {
   private static async preloadImage(src: string): Promise<HTMLImageElement> {
@@ -36,13 +36,6 @@ export class SourceEnricher {
     return dataUrl;
   }
 
-  private static makeDateString({
-    startDate: start,
-    completionDate: end,
-  }: ArtworkRandom) {
-    return [start, end && end !== start && end].filter((v) => !!v).join("-");
-  }
-
   static enrichCallback(
     fetcher: ArtworkFetcher,
     params: ArtworkManagerDefaults,
@@ -53,7 +46,10 @@ export class SourceEnricher {
         this.preloadImage(fetched.imageUrl),
         this.generateQrCode(fetched.detailsUrl, params.qrCode),
       ]);
-      const dateString = this.makeDateString(fetched);
+      const dateString = makeDateString(
+        fetched.startDate,
+        fetched.completionDate,
+      );
 
       return {
         ...fetched,

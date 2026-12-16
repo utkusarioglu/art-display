@@ -9,6 +9,8 @@ export interface ArtworkRandomSchema {
   completionDate: number;
   imageId: string;
   detailsUrl: string;
+  width: number;
+  height: number;
 }
 
 type ArtworkRandomSchemaRequired = "imageUrl" | "imageId" | "detailsUrl";
