@@ -1,15 +1,15 @@
-import importlib.util
-import sys
+# import importlib.util
+# import sys
 
-for name in ("server", "static", "app_server", "routes"):
-    spec = importlib.util.find_spec(name)
+# for name in ("server", "static", "app_server", "routes"):
+#     spec = importlib.util.find_spec(name)
 
-    print(f"\n{name}:")
-    print("  spec:", spec)
+#     print(f"\n{name}:")
+#     print("  spec:", spec)
 
-    if spec:
-        print("  origin:", spec.origin)
-        print("  locations:", spec.submodule_search_locations)
+#     if spec:
+#         print("  origin:", spec.origin)
+#         print("  locations:", spec.submodule_search_locations)
 
-print("\nSYS.PATH:")
-print(*sys.path, sep="\n")
+# print("\nSYS.PATH:")
+# print(*sys.path, sep="\n")

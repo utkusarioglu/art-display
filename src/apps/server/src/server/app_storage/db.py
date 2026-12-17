@@ -14,6 +14,14 @@ def dict_factory(cursor: sqlite3.Cursor, row: tuple) -> dict:
     return dict(zip(fields, row))
 
 
+TABLES = [
+    "log/create",
+    "object/create",
+    "image/create",
+    "view/create",
+]
+
+
 class Db:
     db_path: Path
 
@@ -24,18 +32,8 @@ class Db:
         self.create_tables()
 
     def create_tables(self):
-        try:
-            self.execute("log/create")
-        except:
-            pass
-        try:
-            self.execute("object/create")
-        except:
-            pass
-        try:
-            self.execute("image/create")
-        except:
-            pass
+        for name in TABLES:
+            self.execute(name)
 
     @property
     def connection(self):

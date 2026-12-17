@@ -13,19 +13,6 @@ class Storage:
         self.db = Db()
         self.store = ObjectStore()
 
-    def log_entry(self, event: str, details: Union[str, dict]):
-        if isinstance(details, dict):
-            details = json.dumps(details)
-        self.db.execute(
-            "log/insert",
-            [
-                {
-                    "event": event,
-                    "details": details,
-                },
-            ],
-        )
-
     def get_all_object(self):
         return self.db.fetch_all_dict("object/all")
 
@@ -34,6 +21,9 @@ class Storage:
 
     def get_all_image_details(self):
         return self.db.fetch_all_dict("image/all")
+
+    def get_all_views(self):
+        return self.db.fetch_all_dict("view/all")
 
     def get_image_details(self, image_id: str):
         return self.db.execute("image/details", [{"image_id": image_id}], True)
@@ -69,6 +59,22 @@ class Storage:
             "object_key": artwork.object_key,
             "image_id": image_id,
         }
+
+    def log_entry(self, event: str, details: Union[str, dict]):
+        if isinstance(details, dict):
+            details = json.dumps(details)
+        self.db.execute(
+            "log/insert",
+            [
+                {
+                    "event": event,
+                    "details": details,
+                },
+            ],
+        )
+
+    def log_view(self, image_id: str, client: str):
+        self.db.execute("view/insert", [{"image_id": image_id, "client": client}])
 
     def get_object(self, key: str) -> bytes:
         return self.store.read(key)

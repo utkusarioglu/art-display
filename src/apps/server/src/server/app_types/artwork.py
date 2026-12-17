@@ -55,16 +55,6 @@ class ArtworkSaved(TypedDict):
     object_key: str
 
 
-class IPlugin(ABC):
-    @abstractmethod
-    def get_one(self) -> ArtworkDetails:
-        pass
-
-
-class PluginCommon(IPlugin):
-    pass
-
-
 @dataclass
 class ArtworkDetails:
     download_url: str
@@ -132,3 +122,13 @@ class ArtworkDetails:
             "extname": self.extname,
             "hash": self.hash,
         }
+
+
+class IPlugin(ABC):
+    @abstractmethod
+    def get_one(self) -> ArtworkDetails:
+        pass
+
+
+class PluginCommon(IPlugin):
+    pass

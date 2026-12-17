@@ -9,6 +9,10 @@ class RequestHandlerInterface(BaseHTTPRequestHandler, ABC):
     def add_cors_headers(self) -> None:
         pass
 
+    @abstractmethod
+    def get_client(self) -> str:
+        pass
+
 
 QueryParams = dict[str, list[str]]
 RouteHandler = Callable[[RequestHandlerInterface, QueryParams], None]

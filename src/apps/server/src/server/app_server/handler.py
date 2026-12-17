@@ -6,6 +6,9 @@ from routes.registry import ROUTES
 
 
 class HttpHandler(RequestHandlerInterface):
+    def get_client(self) -> str:
+        return f"{self.client_address[0]}:{self.client_address[1]}"
+
     def add_cors_headers(self):
         self.send_header("Access-Control-Allow-Headers", "Content-Type, Authorization")
 

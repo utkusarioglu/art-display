@@ -41,6 +41,7 @@ def get_art_random(handler: RequestHandlerInterface, query):
         "image_url": f"{host}/object?key={object_key}",
     }
     payload = json.dumps(full_artwork).encode("utf-8")
+    storage.log_view(image_id, handler.get_client())
     handler.send_response(200)
     handler.add_cors_headers()
     handler.send_header("Content-Type", "application/json")

@@ -1,4 +1,4 @@
-CREATE TABLE "images" (
+CREATE TABLE IF NOT EXISTS "images" (
   "image_id" INTEGER PRIMARY KEY
   , "object_id" INTEGER NOT NULL
   , "record_date" DATE DEFAULT CURRENT_TIMESTAMP

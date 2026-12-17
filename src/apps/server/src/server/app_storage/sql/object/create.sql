@@ -1,4 +1,4 @@
-CREATE TABLE "object" (
+CREATE TABLE IF NOT EXISTS "object" (
   "object_id" INTEGER PRIMARY KEY
   ,"record_date" DATE DEFAULT CURRENT_TIMESTAMP
   , "content_type" TEXT NOT NULL
