@@ -17,11 +17,28 @@
   padding-inline: 1rem;
 }
 
-.sourceLink {
+.button {
+  cursor: pointer;
+  box-sizing: border-box;
+  text-decoration: none;
+  font-size: medium;
+  text-align: left;
+  font-family: monospace;
+  font-weight: 100;
+  margin-bottom: 1em;
+  border: none;
   display: block;
-  background-color: #095a38;
+  width: 100%;
   color: white;
   padding: 1rem;
+}
+
+.buttonPrimary {
+  background-color: #095a38;
+}
+
+.buttonSecondary {
+  background-color: #151515;
 }
 
 .pre {

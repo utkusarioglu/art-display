@@ -1,4 +1,4 @@
-import type { FC } from "preact/compat";
+import { useState, type FC } from "preact/compat";
 import { useArtworkDetails } from "../../../hooks/details/details.hook.mts";
 import {
   type UseArtworkDetailsResolved,
@@ -7,6 +7,19 @@ import {
 import style from "./details.module.css";
 import { Frame } from "../../views/frame/Frame";
 import { ImageDisplay } from "../../views/image-display/ImageDisplay";
+
+const ankiFront = (val: string) =>
+  `
+:::image
+- url: ${val}
+`.trim();
+
+const ankiBack = (val: string) =>
+  `
+:::artwork
+# title
+${val}
+`.trim();
 
 interface DetailsProps {
   imageId: string | undefined;
@@ -45,6 +58,7 @@ const DetailsContent: FC<DetailsContentProps> = ({ details }) => {
 };
 
 const DetailsArtwork: FC<UseArtworkDetailsResolved> = ({ artwork }) => {
+  const [dataOpen, setDataOpen] = useState(false);
   return (
     <>
       <ImageDisplay
@@ -56,14 +70,40 @@ const DetailsArtwork: FC<UseArtworkDetailsResolved> = ({ artwork }) => {
       <h1 class={style.heading}>{artwork.title}</h1>
       <h2 class={style.heading}>{artwork.artist}</h2>
       <span class={style.heading}>{artwork.dateStr}</span>
+      <span class={style.heading}>{artwork.artType}</span>
+      <span class={style.heading}>
+        {artwork.width}×{artwork.height} ({artwork.aspectRatio})
+      </span>
       <span class={style.heading}>{artwork.origin}</span>
       <span class={style.heading}>{artwork.currentLocation}</span>
       <p className={style.description}>{artwork.description}</p>
-      <a class={style.sourceLink} href={artwork.sourceUrl} target="_blank">
+      <a
+        class={[style.button, style.buttonPrimary].join(" ")}
+        href={artwork.sourceUrl}
+        target="_blank"
+      >
         Source ↗
       </a>
-      <div className={style.shim} />
-      <pre className={style.pre}>{JSON.stringify(artwork, null, 2)}</pre>
+      <button
+        className={[style.button, style.buttonSecondary].join(" ")}
+        onClick={() => {
+          navigator.share({
+            title: ankiFront(artwork.imageUrl),
+            text: ankiBack(artwork.title),
+          });
+        }}
+      >
+        Anki ↗
+      </button>
+      <button
+        className={[style.button, style.buttonSecondary].join(" ")}
+        onClick={() => setDataOpen((v) => !v)}
+      >
+        Data
+      </button>
+      {dataOpen ? (
+        <pre className={style.pre}>{JSON.stringify(artwork, null, 2)}</pre>
+      ) : null}
     </>
   );
 };

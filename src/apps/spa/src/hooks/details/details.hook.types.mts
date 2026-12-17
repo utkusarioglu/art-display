@@ -14,10 +14,13 @@ export interface ArtworkDetailsSchema {
   width: number;
   objectId: string;
   objectKey: string;
+  artType: string;
+  raw: any;
 }
 
 export interface ArtworkDetailsDerived {
   dateStr: string;
+  aspectRatio: number;
 }
 
 export interface UseArtworkDetailsResolved {
