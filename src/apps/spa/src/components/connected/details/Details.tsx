@@ -76,6 +76,7 @@ const DetailsArtwork: FC<UseArtworkDetailsResolved> = ({ artwork }) => {
       </span>
       <span class={style.heading}>{artwork.origin}</span>
       <span class={style.heading}>{artwork.currentLocation}</span>
+      <span class={style.heading}>{artwork.sourceCode}</span>
       <p className={style.description}>{artwork.description}</p>
       <a
         class={[style.button, style.buttonPrimary].join(" ")}

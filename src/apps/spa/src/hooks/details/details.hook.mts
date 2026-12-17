@@ -39,6 +39,7 @@ export function useArtworkDetails(imageId: string | undefined) {
             objectId: res.object_id,
             objectKey: res.object_key,
             artType: res.art_type,
+            sourceCode: res.source_code,
             dateStr: makeDateString(+res.start_date, +res.completion_date),
             aspectRatio: Math.round((res.width / res.height) * 100) / 100,
             raw: res,

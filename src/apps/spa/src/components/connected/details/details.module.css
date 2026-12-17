@@ -35,10 +35,18 @@
 
 .buttonPrimary {
   background-color: #095a38;
+
+  &:hover {
+    background-color: #196a38;
+  }
 }
 
 .buttonSecondary {
   background-color: #151515;
+
+  &:hover {
+    background-color: #252525;
+  }
 }
 
 .pre {

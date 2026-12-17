@@ -22,5 +22,5 @@
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
-  filter: blur(var(--blur)) opacity(0.3);
+  filter: blur(var(--blur)) opacity(0.4);
 }

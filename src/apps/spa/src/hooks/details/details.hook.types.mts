@@ -15,6 +15,7 @@ export interface ArtworkDetailsSchema {
   objectId: string;
   objectKey: string;
   artType: string;
+  sourceCode: string;
   raw: any;
 }
 
