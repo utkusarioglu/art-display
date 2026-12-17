@@ -26,6 +26,7 @@ class ArtworkTable(TypedDict):
 class ArtworkClient(TypedDict):
     download_url: str
     source_url: Union[str, None]
+    source_code: str
     artist: Union[str, None]
     title: Union[str, None]
     origin: Union[str, None]
@@ -124,6 +125,7 @@ class ArtworkDetails:
             "current_location": self.current_location,
             "origin": self.origin,
             "art_type": self.art_type,
+            "source_code": self.source_code,
         }
 
     def to_object_store(self) -> ArtworkObject:
