@@ -13,7 +13,7 @@ class Picsum(PluginCommon, IPlugin):
 
     def get_one(self):
         try:
-            page = random.randint(0, 11)
+            page = random.randrange(0, 11)
             response = requests.get(
                 BASE_URL,
                 params={
@@ -22,7 +22,7 @@ class Picsum(PluginCommon, IPlugin):
                 },
             )
             data = response.json()
-            index = random.randint(0, len(data))
+            index = random.randrange(0, len(data))
             artwork = data[index]
 
             download_url = artwork.get("download_url")
@@ -41,12 +41,11 @@ class Picsum(PluginCommon, IPlugin):
                 description=None,
                 start_date=None,
                 completion_date=None,
-                width=artwork.get("width"),
-                height=artwork.get("height"),
                 current_location=None,
                 image=img.content,
                 content_type=content_type,
                 source_code="picsum",
+                art_type=None,
             )
         except Exception as e:
-            print("fetch failed", e, len(data), index, artwork)
+            print("fetch failed", e)

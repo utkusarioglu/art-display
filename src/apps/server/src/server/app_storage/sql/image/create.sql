@@ -19,6 +19,7 @@ CREATE TABLE IF NOT EXISTS "images" (
   , "origin" TEXT
 
   , "source_code" TEXT
-  , "source_url" TEXT NOT NULL
+  , "source_url" TEXT 
+  , "art_type" TEXT
 )
 ;

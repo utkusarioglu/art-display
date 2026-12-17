@@ -10,6 +10,7 @@ SELECT
   , i."width"
   , i."height"
   , i."current_location"
+  , i."art_type"
 FROM "images" as i
 INNER JOIN "object" AS o ON o.object_id = i.object_id
 WHERE i.image_id = :image_id

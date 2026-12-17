@@ -37,5 +37,9 @@ class AppConfig:
     def get_host_ip_port(self) -> str:
         return f"http://{self.get_host_ip()}:{self.get_server_port()}"
 
+    def get_art_sources(self) -> list[str]:
+        art = self.config["art"]
+        return art["sources"]
+
 
 config = AppConfig()

@@ -5,14 +5,22 @@ from app_config.config import config
 from dataclasses import asdict
 import json
 from routes.art.sources.picsum import Picsum
+from routes.art.sources.art_search import ArtSearch
+import time
+import random
 
 host = config.get_host_ip_port()
+art_sources = config.get_art_sources()
 
 
-def get_new_image(source: str):
+def get_new_image():
+    source_index = random.randrange(0, len(art_sources))
+    source = art_sources[source_index]
     match source:
         case "picsum":
             artwork = Picsum().get_one()
+        case "art_search":
+            artwork = ArtSearch().get_one()
         case _:
             raise RuntimeError(f"No such source: {source}")
     assert artwork, "artwork required"
@@ -24,13 +32,14 @@ def get_art_random(handler: RequestHandlerInterface, query):
     try_no = 1
     while not success:
         try:
+            time.sleep(1)
             try_no += 1
-            artwork = get_new_image("picsum")
+            artwork = get_new_image()
             saved = storage.save_image(artwork)
             storage.log_entry("art/random", dict(saved))
             success = True
         except Exception as e:
-            print(try_no, e)
+            print("Fail:", try_no, e)
 
     image_id = saved["image_id"]
     object_key = saved["object_key"]

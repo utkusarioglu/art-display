@@ -3,6 +3,8 @@ from typing import Any, Union, TypedDict
 from abc import abstractmethod, ABC
 from dataclasses import dataclass, field
 import hashlib
+from PIL import Image
+from io import BytesIO
 
 
 class ArtworkTable(TypedDict):
@@ -12,11 +14,12 @@ class ArtworkTable(TypedDict):
     artist: Union[str, None]
     title: Union[str, None]
     origin: Union[str, None]
+    art_type: Union[str, None]
     description: Union[str, None]
     start_date: Union[int, None]
     completion_date: Union[int, None]
-    width: None
-    height: None
+    width: int
+    height: int
     current_location: Union[str, None]
 
 
@@ -26,11 +29,12 @@ class ArtworkClient(TypedDict):
     artist: Union[str, None]
     title: Union[str, None]
     origin: Union[str, None]
+    art_type: Union[str, None]
     description: Union[str, None]
     start_date: Union[int, None]
     completion_date: Union[int, None]
-    width: None
-    height: None
+    width: int
+    height: int
     current_location: Union[str, None]
 
 
@@ -66,8 +70,7 @@ class ArtworkDetails:
     description: Union[str, None]
     start_date: Union[int, None]
     completion_date: Union[int, None]
-    width: None
-    height: None
+    art_type: Union[str, None]
     current_location: Union[str, None]
     content_type: str
     image: bytes
@@ -75,6 +78,8 @@ class ArtworkDetails:
     extname: str = field(init=False)
     size: int = field(init=False)
     object_key: str = field(init=False)
+    width: int = field(init=False)
+    height: int = field(init=False)
 
     def __post_init__(self):
         self.size = len(self.image)
@@ -83,6 +88,10 @@ class ArtworkDetails:
         assert extname, "Extname shall be determined"
         self.extname = extname
         self.object_key = f"{self.hash}{self.extname}"
+        with Image.open(BytesIO(self.image)) as image:
+            width, height = image.size
+            self.width = width
+            self.height = height
 
     def to_image_table(self) -> ArtworkTable:
         return {
@@ -98,6 +107,7 @@ class ArtworkDetails:
             "height": self.height,
             "current_location": self.current_location,
             "origin": self.origin,
+            "art_type": self.art_type,
         }
 
     def to_client(self) -> ArtworkClient:
@@ -113,6 +123,7 @@ class ArtworkDetails:
             "height": self.height,
             "current_location": self.current_location,
             "origin": self.origin,
+            "art_type": self.art_type,
         }
 
     def to_object_store(self) -> ArtworkObject:

@@ -6,3 +6,6 @@ allowed_origins = ["http://localhost:3000"]
 [storage]
 objects_path = "d:/art-display2/objects"
 db_path = "d:/art-display2/art.sql"
+
+[art]
+sources = ["picsum", "art_search"]
