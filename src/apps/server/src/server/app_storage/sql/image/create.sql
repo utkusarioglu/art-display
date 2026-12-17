@@ -4,7 +4,6 @@ CREATE TABLE "images" (
   , "record_date" DATE DEFAULT CURRENT_TIMESTAMP
 
   , "download_url" TEXT NOT NULL
-  , "source_url" TEXT NOT NULL
 
   , "artist" TEXT
   , "title" TEXT
@@ -17,5 +16,9 @@ CREATE TABLE "images" (
   , "height" INTEGER
 
   , "current_location" TEXT
+  , "origin" TEXT
+
+  , "source_code" TEXT
+  , "source_url" TEXT NOT NULL
 )
 ;

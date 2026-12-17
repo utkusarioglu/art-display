@@ -6,7 +6,7 @@ from app_storage.storage import storage
 def get_object(handler: RequestHandlerInterface, query):
     try:
         key = query["key"][0]
-        img = storage.get_image(key)
+        img = storage.get_object(key)
     except FileNotFoundError:
         handler.send_response(404)
         handler.end_headers()

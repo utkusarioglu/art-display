@@ -11,6 +11,7 @@ INSERT INTO "images"
     , "width"
     , "height"
     , "current_location"
+    , "source_code"
   )
 VALUES
   (
@@ -25,6 +26,7 @@ VALUES
     , :width
     , :height
     , :current_location
+    , :source_code
   )
 RETURNING
   "image_id", "record_date"

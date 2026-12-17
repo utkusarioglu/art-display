@@ -1,3 +1,4 @@
+from app_types.artwork import ArtworkDetails, ArtworkSaved
 from app_config.config import config, AppConfig
 import json
 from typing import Union
@@ -31,25 +32,16 @@ class Storage:
     def get_all_logs(self):
         return self.db.fetch_all_dict("log/all")
 
+    def get_all_image_details(self):
+        return self.db.fetch_all_dict("image/all")
+
     def get_image_details(self, image_id: str):
         return self.db.execute("image/details", [{"image_id": image_id}], True)
 
-    def save_image(self, artwork, image):
-        extname = mimetypes.guess_extension(image["content_type"])
-        assert extname, "Extname shall be determined"
-
-        hash = self.store.object_hash(image["content"])
-
+    def save_image(self, artwork: ArtworkDetails) -> ArtworkSaved:
         o = self.db.execute(
             "object/insert",
-            [
-                {
-                    "content_type": image["content_type"],
-                    "size": len(image["content"]),
-                    "extname": extname,
-                    "hash": hash,
-                }
-            ],
+            [dict(artwork.to_object_store())],
             True,
         )
         assert o, "Db call should have returned a fetchall"
@@ -63,16 +55,7 @@ class Storage:
             [
                 {
                     "object_id": object_id,
-                    "download_url": artwork["download_url"],
-                    "source_url": artwork["source_url"],
-                    "artist": artwork["artist"],
-                    "title": artwork["title"],
-                    "description": artwork["description"],
-                    "start_date": artwork["start_date"],
-                    "completion_date": artwork["completion_date"],
-                    "width": artwork["width"],
-                    "height": artwork["height"],
-                    "current_location": artwork["current_location"],
+                    **artwork.to_image_table(),
                 }
             ],
             True,
@@ -81,11 +64,13 @@ class Storage:
         assert len(i) == 1, "Image creation shall return only one record"
         image_id = i[0]["image_id"]
 
-        object_key = f"{hash}{extname}"
-        self.store.save(object_key, image["content"])
-        return {"object_key": object_key, "image_id": image_id}
+        self.store.save(artwork.object_key, artwork.image)
+        return {
+            "object_key": artwork.object_key,
+            "image_id": image_id,
+        }
 
-    def get_image(self, key: str) -> bytes:
+    def get_object(self, key: str) -> bytes:
         return self.store.read(key)
 
 
