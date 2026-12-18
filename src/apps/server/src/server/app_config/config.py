@@ -41,5 +41,14 @@ class AppConfig:
         art = self.config["art"]
         return art["sources"]
 
+    def get_art_source_weights(self) -> list[int]:
+        art = self.config["art"]
+        sources = art["sources"]
+        weights = art.get(
+            "source_weights",
+            [1 for _ in range(len(art["sources"]))],
+        )
+        return weights
+
 
 config = AppConfig()

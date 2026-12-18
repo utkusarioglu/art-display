@@ -40,10 +40,9 @@ class Picsum(PluginCommon, IPlugin):
                 start_date=None,
                 completion_date=None,
                 current_location=None,
-                image=img["content"],
-                content_type=img["content_type"],
                 source_code="picsum",
                 art_type=None,
+                **img
             )
         except Exception as e:
             print("fetch failed", e)

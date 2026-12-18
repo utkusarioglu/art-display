@@ -8,6 +8,6 @@ objects_path = "d:/art-display2/objects"
 db_path = "d:/art-display2/art.sql"
 
 [art]
-# sources = ["picsum", "art_search"]
+# sources = ["picsum", "art_search", "wikiart"]
+# source_weights = [1, 1, 10]
 sources = ["wikiart"]
-# source_weights = [1, 1]

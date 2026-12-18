@@ -45,9 +45,7 @@ class ArtSearch(PluginCommon, IPlugin):
             download_url = artwork["image"]
             assert download_url, "Source url is required"
 
-            img = requests.get(download_url)
-            content_type = img.headers.get("Content-Type")
-            assert content_type, "Content type is required"
+            img = self._get_img(download_url)
 
             return ArtworkDetails(
                 download_url=download_url,
@@ -59,10 +57,9 @@ class ArtSearch(PluginCommon, IPlugin):
                 start_date=artwork.get("start_date"),
                 completion_date=artwork.get("end_date"),
                 current_location=None,
-                image=img.content,
-                content_type=content_type,
                 art_type=art_type,
                 source_code="art_search",
+                **img
             )
         except Exception as e:
             print("fetch failed", e)

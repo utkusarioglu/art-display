@@ -1,7 +1,7 @@
 from app_types.artwork import PluginCommon, IPlugin, ArtworkDetails
 from typing import TypedDict
 import requests
-from lib import ArtLibrary
+from art_library.library import ArtLibrary
 import json
 
 ACCESS_KEY = "7723b7cb53744442"
@@ -14,11 +14,10 @@ class WikiArtSession(TypedDict):
     SessionKey: str
     MaxRequestsPerHour: int
     MaxSessionsPerHour: int
-    # {"SessionKey": "48d75b0ecf81", "MaxRequestsPerHour": 400, "MaxSessionsPerHour": 10}
 
 
 class WikiArt(PluginCommon, IPlugin):
-    library = ArtLibrary()
+    library: ArtLibrary
 
     def __new__(cls):
         if not hasattr(cls, "instance"):
@@ -26,8 +25,13 @@ class WikiArt(PluginCommon, IPlugin):
         return cls.instance
 
     def __init__(self):
+        if hasattr(self, "init"):
+            return
+        self.init = True
+        self.library = ArtLibrary(self.get_artist_works)
+        self.login()
         self.get_updated_artists()
-        self.get_artist_works("57726d7aedc2cb3880b478b9")
+        # self.get_artist_works("57726d7aedc2cb3880b478b9")
 
     def login(self):
         response = requests.get(
@@ -59,8 +63,9 @@ class WikiArt(PluginCommon, IPlugin):
 
     def get_updated_artists(self):
         try:
-            data = self._read_from_disk("artists.json")
-            # data = self._fetch_updated_artists()
+            # data = self._read_from_disk("artists.json")
+            data = self._fetch_updated_artists()
+            assert data, "Artist fetch needs to succeed"
             paginationToken: str = data["paginationToken"]
             artists: list[dict] = data["data"]
             hasMore: bool = data["hasMore"]
@@ -69,7 +74,7 @@ class WikiArt(PluginCommon, IPlugin):
         except Exception as e:
             print("get_updated", e)
 
-    def _fetch_artist_works(self, artist_id: str):
+    def _fetch_artist_works(self, artist_id: str) -> None | dict:
         try:
             # https://www.wikiart.org/en/api/2/PaintingsByArtist?id=57726d7aedc2cb3880b478b9&imageFormat=HD
             response = requests.get(
@@ -86,8 +91,9 @@ class WikiArt(PluginCommon, IPlugin):
 
     def get_artist_works(self, artist_id: str):
         try:
-            # data = self._fetch_artist_works(artist_id)
-            data = self._read_from_disk("works.json")
+            data = self._fetch_artist_works(artist_id)
+            assert data
+            # data = self._read_from_disk("works.json")
             for work in data["data"]:
                 self.library.add_work(work)
         except Exception as e:
@@ -100,21 +106,22 @@ class WikiArt(PluginCommon, IPlugin):
         print("must be written", s[0:100])
 
     def get_one(self) -> ArtworkDetails:
-        artist, artwork = self.library.get_random_artist()
-        source_url = f"source:{artwork.url}"
+        artist, artwork = self.library.get_random_artwork()
+
+        source_url = f"https://www.wikiart.org/en/{artist.url}/{artwork.url}"
+
         img = self._get_img(artwork.image)
         return ArtworkDetails(
             download_url=artwork.image,
             source_url=source_url,
             artist=artist.artistName,
             title=artwork.title,
-            origin=None,
-            description=None,
+            origin=artwork.location,
+            description=artwork.description,
             start_date=None,
             completion_date=artwork.completitionYear,
             current_location=None,
-            image=img["content"],
-            content_type=img["content_type"],
             source_code="wikiart",
             art_type=None,
+            **img,
         )

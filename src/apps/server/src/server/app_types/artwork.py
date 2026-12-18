@@ -150,6 +150,6 @@ class PluginCommon(IPlugin):
         content_type = img.headers.get("Content-Type")
         assert content_type, "Content type is required"
         return {
-            "content": img.content,
+            "image": img.content,
             "content_type": content_type,
         }

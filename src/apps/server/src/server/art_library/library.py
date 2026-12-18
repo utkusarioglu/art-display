@@ -1,54 +1,8 @@
-from dataclasses import dataclass, asdict
-from typing import TypedDict
+from typing import Callable, Union
+from dataclasses import asdict
 import json
 import random
-
-
-class WikiArtArtistPeriod(TypedDict):
-    id: str
-    title: str
-
-
-class WikiArtArtistSeries(TypedDict):
-    id: str
-    title: str
-
-
-@dataclass
-class WikiArtUpdatedArtist:
-    id: str
-    artistName: str
-    url: str
-    lastNameFirst: str
-    birthDay: str  # "/Date(-1828051200000)/",
-    deathDay: str
-    birthDayAsString: str  # "January 28, 1912"
-    deathDayAsString: str  # "January 28, 1912"
-    image: str
-    wikipediaUrl: str
-    dictionaries: list[str]
-    periods: list[WikiArtArtistPeriod]
-    series: list[WikiArtArtistSeries]  # This one may be incomplete
-    activeYearsStart: int
-    activeYearsCompletion: int
-    biography: str
-    gender: str
-    originalArtistName: str
-    relatedArtists: list[str]
-
-
-@dataclass
-class WikiArtArtistWork:
-    id: str
-    title: str
-    url: str
-    artistUrl: str
-    artistName: str
-    artistId: str
-    completitionYear: int  # Dudes have a typo in their api...
-    width: int
-    image: str
-    height: int
+from art_library.types import WikiArtUpdatedArtist, WikiArtArtistWork
 
 
 class ArtistAndWorks:
@@ -68,6 +22,12 @@ class ArtistAndWorks:
             return
         self.works[id] = WikiArtArtistWork(**work)
 
+    def has_works(self):
+        return len(self.works.values()) > 0
+
+    def get_random_work(self):
+        return random.choice(list(self.works.values()))
+
     def __repr__(self) -> str:
         obj = {
             **asdict(self.artist),
@@ -76,14 +36,22 @@ class ArtistAndWorks:
         return json.dumps(obj)
 
 
+Fetch_Art_Cb = Callable[[str], Union[dict, None]]
+
+
 class ArtLibrary:
     library: dict[str, ArtistAndWorks] = dict()
+    fetch_art: Fetch_Art_Cb
 
-    def get_random_artist(self):
-        # random_artist = random.choice(list(self.library.values()))
-        random_artist = self.get_artist("57726d7aedc2cb3880b478b9")
+    def __init__(self, fetch_art: Fetch_Art_Cb) -> None:
+        self.fetch_art = fetch_art
+
+    def get_random_artwork(self):
+        random_artist = random.choice(list(self.library.values()))
         assert random_artist, "artist needs to exist"
-        random_artwork = random.choice(list(random_artist.works.values()))
+        if not random_artist.has_works():
+            self.fetch_art(random_artist.artist.id)
+        random_artwork = random_artist.get_random_work()
         return (
             random_artist.artist,
             random_artwork,
@@ -93,8 +61,6 @@ class ArtLibrary:
         artist_id = artist["id"]
         listed = self.library.get(artist_id)
         if listed:
-            # artist_name = artist["artistName"]
-            # print(f"Artist {artist_name} already exists")
             return
         self.library[artist_id] = ArtistAndWorks(artist)
 

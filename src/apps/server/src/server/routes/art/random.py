@@ -18,11 +18,11 @@ import random
 
 host = config.get_host_ip_port()
 art_sources = config.get_art_sources()
+art_source_weights = config.get_art_source_weights()
 
 
 def get_new_image():
-    source_index = random.randrange(0, len(art_sources))
-    source = art_sources[source_index]
+    source = random.choices(art_sources, art_source_weights)[0]
     match source:
         case "picsum":
             artwork = Picsum().get_one()
