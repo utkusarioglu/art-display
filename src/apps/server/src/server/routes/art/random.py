@@ -10,19 +10,13 @@ from routes.art.sources.wikiart import WikiArt
 import time
 import random
 
-# wiki = WikiArt()
-# wiki.get_updated_artists()
-# wiki.get_artist_works("57726d7aedc2cb3880b478b9")
-# wiki.print()
-
-
-host = config.get_host_ip_port()
-art_sources = config.get_art_sources()
-art_source_weights = config.get_art_source_weights()
+HOST = config.get_host_ip_port()
+ART_SOURCES = config.get_art_library_sources()
+ART_SOURCE_WEIGHTS = config.get_art_library_source_weights()
 
 
 def get_new_image():
-    source = random.choices(art_sources, art_source_weights)[0]
+    source = random.choices(ART_SOURCES, ART_SOURCE_WEIGHTS)[0]
     match source:
         case "picsum":
             artwork = Picsum().get_one()
@@ -36,7 +30,17 @@ def get_new_image():
     return artwork
 
 
+def parse_screen_size(query):
+    return [int(c) for c in query.get("screen-size", ["0", "0"])]
+
+
+def is_artwork_small(screen_size, artwork):
+    return artwork.width < screen_size[0] and artwork.height < screen_size[1]
+
+
 def get_art_random(handler: RequestHandlerInterface, query):
+    screen_size = parse_screen_size(query)
+    print("q", query)
     success = False
     try_no = 1
     while not success:
@@ -45,6 +49,10 @@ def get_art_random(handler: RequestHandlerInterface, query):
             try_no += 1
             artwork = get_new_image()
             saved = storage.save_image(artwork)
+            if is_artwork_small(screen_size, artwork):
+                raise ValueError(
+                    f"Image too small for current screen ({screen_size}) => {[artwork.width, artwork.height]}"
+                )
             storage.log_entry("art/random", dict(saved))
             success = True
         except Exception as e:
@@ -55,8 +63,8 @@ def get_art_random(handler: RequestHandlerInterface, query):
     full_artwork: ArtworkRandomToClient = {
         **artwork.to_client(),
         "image_id": image_id,
-        "details_url": f"{host}/details/{image_id}",
-        "image_url": f"{host}/object?key={object_key}",
+        "details_url": f"{HOST}/details/{image_id}",
+        "image_url": f"{HOST}/object?key={object_key}",
     }
     payload = json.dumps(full_artwork).encode("utf-8")
     storage.log_view(image_id, handler.get_client())

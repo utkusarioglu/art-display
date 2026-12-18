@@ -7,7 +7,6 @@ allowed_origins = ["http://localhost:3000"]
 objects_path = "d:/art-display2/objects"
 db_path = "d:/art-display2/art.sql"
 
-[art]
-# sources = ["picsum", "art_search", "wikiart"]
-# source_weights = [1, 1, 10]
-sources = ["wikiart"]
+[art_library]
+sources = ["wikiart", "picsum", "art_search"]
+source_weights = [10, 1, 1]

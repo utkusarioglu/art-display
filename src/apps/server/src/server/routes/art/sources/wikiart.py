@@ -31,7 +31,6 @@ class WikiArt(PluginCommon, IPlugin):
         self.library = ArtLibrary(self.get_artist_works)
         self.login()
         self.get_updated_artists()
-        # self.get_artist_works("57726d7aedc2cb3880b478b9")
 
     def login(self):
         response = requests.get(
@@ -50,9 +49,9 @@ class WikiArt(PluginCommon, IPlugin):
                 f"{BASE_URL}/UpdatedArtists", params={"fromDate": 0}
             )
             data = response.json()
-            with open("artists.json", "w", encoding="utf-8") as f:
-                f.write(json.dumps(data))
-            print("artists written")
+            # with open("artists.json", "w", encoding="utf-8") as f:
+            #     f.write(json.dumps(data))
+            # print("artists written")
             return data
         except Exception as e:
             print("_fetch_artists failed:", e)
@@ -82,9 +81,9 @@ class WikiArt(PluginCommon, IPlugin):
                 params={"id": artist_id, "imageFormat": "HD"},
             )
             data = response.json()
-            with open("works.json", "w") as f:
-                f.write(response.text)
-            print("works written")
+            # with open("works.json", "w") as f:
+            #     f.write(response.text)
+            # print("works written")
             return data
         except Exception as e:
             print("artist_works", e)

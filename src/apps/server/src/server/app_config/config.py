@@ -37,12 +37,12 @@ class AppConfig:
     def get_host_ip_port(self) -> str:
         return f"http://{self.get_host_ip()}:{self.get_server_port()}"
 
-    def get_art_sources(self) -> list[str]:
-        art = self.config["art"]
+    def get_art_library_sources(self) -> list[str]:
+        art = self.config["art_library"]
         return art["sources"]
 
-    def get_art_source_weights(self) -> list[int]:
-        art = self.config["art"]
+    def get_art_library_source_weights(self) -> list[int]:
+        art = self.config["art_library"]
         sources = art["sources"]
         weights = art.get(
             "source_weights",
