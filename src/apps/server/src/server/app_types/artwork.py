@@ -1,3 +1,4 @@
+import requests
 import mimetypes
 from typing import Any, Union, TypedDict
 from abc import abstractmethod, ABC
@@ -144,4 +145,11 @@ class IPlugin(ABC):
 
 
 class PluginCommon(IPlugin):
-    pass
+    def _get_img(self, download_url: str):
+        img = requests.get(download_url)
+        content_type = img.headers.get("Content-Type")
+        assert content_type, "Content type is required"
+        return {
+            "content": img.content,
+            "content_type": content_type,
+        }

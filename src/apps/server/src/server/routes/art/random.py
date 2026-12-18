@@ -6,8 +6,15 @@ from dataclasses import asdict
 import json
 from routes.art.sources.picsum import Picsum
 from routes.art.sources.art_search import ArtSearch
+from routes.art.sources.wikiart import WikiArt
 import time
 import random
+
+# wiki = WikiArt()
+# wiki.get_updated_artists()
+# wiki.get_artist_works("57726d7aedc2cb3880b478b9")
+# wiki.print()
+
 
 host = config.get_host_ip_port()
 art_sources = config.get_art_sources()
@@ -21,6 +28,8 @@ def get_new_image():
             artwork = Picsum().get_one()
         case "art_search":
             artwork = ArtSearch().get_one()
+        case "wikiart":
+            artwork = WikiArt().get_one()
         case _:
             raise RuntimeError(f"No such source: {source}")
     assert artwork, "artwork required"

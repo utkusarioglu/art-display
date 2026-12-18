@@ -28,9 +28,7 @@ class Picsum(PluginCommon, IPlugin):
             download_url = artwork.get("download_url")
             assert download_url, "Source url is required"
 
-            img = requests.get(download_url)
-            content_type = img.headers.get("Content-Type")
-            assert content_type, "Content type is required"
+            img = self._get_img(download_url)
 
             return ArtworkDetails(
                 download_url=download_url,
@@ -42,8 +40,8 @@ class Picsum(PluginCommon, IPlugin):
                 start_date=None,
                 completion_date=None,
                 current_location=None,
-                image=img.content,
-                content_type=content_type,
+                image=img["content"],
+                content_type=img["content_type"],
                 source_code="picsum",
                 art_type=None,
             )
