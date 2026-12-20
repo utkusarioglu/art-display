@@ -1,5 +1,3 @@
-from dataclasses import dataclass
-from typing import TypedDict
 from app_config.config import config
 from app_types.artwork import ArtworkDetails
 import random
@@ -7,40 +5,10 @@ from art_library.sources.picsum import Picsum
 from art_library.sources.art_search import ArtSearch
 from art_library.sources.wikiart.wikiart import WikiArt
 from app_storage.storage import storage
-from app_types.artwork import ArtworkRandomToClient
+from art_library.types import ScreenSize, LibraryArtwork, ArtworkSelectionFilters
 
 ART_SOURCES = config.get_art_library_sources()
 ART_SOURCE_WEIGHTS = config.get_art_library_source_weights()
-
-
-# def get_new_image():
-
-
-def is_artwork_small(screen_size, artwork):
-    return artwork.width < screen_size[0] and artwork.height < screen_size[1]
-
-
-@dataclass
-class LibraryArtwork:
-    artwork_client: ArtworkDetails
-    image_id: str
-    details_url_pathname: str
-    image_url_pathname: str
-
-    def to_client(self, host: str) -> ArtworkRandomToClient:
-        return {
-            **self.artwork_client.to_client(),
-            "image_id": self.image_id,
-            "details_url": f"{host}{self.details_url_pathname}",
-            "image_url": f"{host}{self.image_url_pathname}",
-        }
-
-
-class ArtworkSelectionFilters(TypedDict):
-    screen_size: ScreenSize
-
-
-ScreenSize = tuple[int, int]
 
 
 class ArtLibrary:
@@ -58,7 +26,7 @@ class ArtLibrary:
         assert artwork, "artwork required"
         return artwork
 
-    def is_artwork_small(self, screen_size: ScreenSize, artwork: ArtworkDetails):
+    def __is_artwork_small(self, screen_size: ScreenSize, artwork: ArtworkDetails):
         return artwork.width < screen_size[0] and artwork.height < screen_size[1]
 
     def __fetch_new_work(self):
@@ -75,7 +43,7 @@ class ArtLibrary:
             image_id,
             object_key,
         ) = self.__fetch_new_work()
-        if is_artwork_small(screen_size, artwork):
+        if self.__is_artwork_small(screen_size, artwork):
             raise ValueError(
                 f"Image too small for current screen ({screen_size}) => {[artwork.width, artwork.height]}"
             )

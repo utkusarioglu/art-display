@@ -1,14 +1,14 @@
 from app_types.http import RouteSpecDict
-from routes.object.object import get_object
-from routes.art.random import get_art_random
-from routes.art.details import get_art_details
-from routes.sql.sql import (
+from app_server.routes.object.object import get_object
+from app_server.routes.art.random import get_art_random
+from app_server.routes.art.details import get_art_details
+from app_server.routes.sql.sql import (
     get_sql_all_object,
     get_sql_all_logs,
     get_sql_all_image,
     get_sql_all_view,
 )
-from routes.spa.spa import get_spa
+from app_server.routes.spa.spa import get_spa
 
 ROUTES: RouteSpecDict = {
     "*": {

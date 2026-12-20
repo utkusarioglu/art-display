@@ -2,7 +2,7 @@ from urllib.parse import urlparse, parse_qs
 from app_config.config import config
 from app_types.dataclasses import ParsedUrl
 from app_types.http import QueryParams, SupportedVerbs, RequestHandlerInterface
-from routes.registry import ROUTES
+from app_server.routes.registry import ROUTES
 
 
 class HttpHandler(RequestHandlerInterface):
