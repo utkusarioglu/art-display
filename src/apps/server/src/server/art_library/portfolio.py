@@ -2,7 +2,10 @@ from typing import Callable, Union
 from dataclasses import asdict
 import json
 import random
-from art_library.types import WikiArtArtist, WikiArtArtwork
+from art_library.sources.wikiart.wikiart_types import (
+    WikiArtArtist,
+    WikiArtArtwork,
+)
 
 
 class ArtistPortfolio:

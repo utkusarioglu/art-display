@@ -1,7 +1,7 @@
 from app_types.artwork import PluginCommon, IPlugin, ArtworkDetails
 from typing import TypedDict
 import requests
-from art_library.wikiart_library import WikiArtLibrary
+from art_library.sources.wikiart.wikiart_library import WikiArtLibrary
 import json
 
 ACCESS_KEY = "7723b7cb53744442"
