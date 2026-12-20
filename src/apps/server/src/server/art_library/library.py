@@ -5,7 +5,12 @@ from art_library.sources.picsum import Picsum
 from art_library.sources.art_search import ArtSearch
 from art_library.sources.wikiart.wikiart import WikiArt
 from app_storage.storage import storage
-from art_library.types import ScreenSize, LibraryArtwork, ArtworkSelectionFilters
+from art_library.types import (
+    ScreenSize,
+    LibraryArtwork,
+    ArtworkSelectionFilters,
+    LibraryArtworkDetails,
+)
 
 ART_SOURCES = config.get_art_library_sources()
 ART_SOURCE_WEIGHTS = config.get_art_library_source_weights()
@@ -55,3 +60,9 @@ class ArtLibrary:
             image_url_pathname=f"/object?key={object_key}",
         )
         return artwork
+
+    def get_artwork_details(self, image_id: str) -> LibraryArtworkDetails:
+        rows = storage.get_image_details(image_id)
+        assert rows, "Image details must exist"
+        assert len(rows) == 1, "Only one image detail should return"
+        return LibraryArtworkDetails(rows[0], image_id=image_id)

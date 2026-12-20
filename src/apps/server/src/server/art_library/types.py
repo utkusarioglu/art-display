@@ -19,6 +19,22 @@ class LibraryArtwork:
         }
 
 
+@dataclass
+class LibraryArtworkDetails:
+    payload: dict
+    image_id: str
+
+    def to_client(self, host: str) -> dict:
+        hash = self.payload["hash"]
+        extname = self.payload["extname"]
+        object_key = f"{hash}{extname}"
+        return {
+            **self.payload,
+            "image_id": self.image_id,
+            "image_url": f"{host}/object?key={object_key}",
+        }
+
+
 class ArtworkSelectionFilters(TypedDict):
     screen_size: ScreenSize
 
