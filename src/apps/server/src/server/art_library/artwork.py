@@ -36,6 +36,7 @@ class ArtworkClient(TypedDict):
     width: int
     height: int
     current_location: Union[str, None]
+    brightness: float
 
 
 class ArtworkObject(TypedDict):
@@ -43,6 +44,7 @@ class ArtworkObject(TypedDict):
     size: int
     extname: str
     hash: str
+    brightness: float
 
 
 class ArtworkRandomToClient(
@@ -80,7 +82,7 @@ class ArtworkNew:
     object_key: str = field(init=False)
     width: int = field(init=False)
     height: int = field(init=False)
-    # brightness: float = field(init=False)
+    brightness: float = field(init=False)
 
     def __post_init__(self):
         self.size = len(self.image)
@@ -93,7 +95,7 @@ class ArtworkNew:
             width, height = image.size
             self.width = width
             self.height = height
-            # self.brightness = ImageStat.Stat(image.convert("L")).mean[0]
+            self.brightness = ImageStat.Stat(image.convert("L")).mean[0]
 
     def to_image_table(self) -> ArtworkTable:
         return {
@@ -127,6 +129,7 @@ class ArtworkNew:
             "origin": self.origin,
             "art_type": self.art_type,
             "source_code": self.source_code,
+            "brightness": self.brightness,
         }
 
     def to_object_store(self) -> ArtworkObject:
@@ -135,4 +138,5 @@ class ArtworkNew:
             "size": self.size,
             "extname": self.extname,
             "hash": self.hash,
+            "brightness": self.brightness,
         }

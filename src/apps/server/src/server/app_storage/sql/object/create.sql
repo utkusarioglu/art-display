@@ -5,5 +5,6 @@ CREATE TABLE IF NOT EXISTS "object" (
   , "extname" TEXT
   , "size" INTEGER NOT NULL
   , "hash" TEXT NOT NULL UNIQUE
+  , "brightness" FLOAT
 )
 ;
