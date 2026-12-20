@@ -2,13 +2,13 @@ from typing import TypedDict, Union
 from dataclasses import dataclass, field
 
 
-class WikiArtArtistDict(TypedDict):
+class WikiArtDict(TypedDict):
     id: str
     title: str
 
 
 @dataclass
-class WikiArtUpdatedArtist:
+class WikiArtArtist:
     id: str  # wikiart id
     artistName: str
     url: str
@@ -21,8 +21,8 @@ class WikiArtUpdatedArtist:
     wikipediaUrl: str
     gender: str
     dictionaries: list[str]
-    periods: list[WikiArtArtistDict]
-    series: list[WikiArtArtistDict]  # This one may be incomplete
+    periods: list[WikiArtDict]
+    series: list[WikiArtDict]  # This one may be incomplete
     activeYearsStart: int
     activeYearsCompletion: int
     biography: str
@@ -32,7 +32,7 @@ class WikiArtUpdatedArtist:
 
 
 @dataclass
-class WikiArtArtistWork:
+class WikiArtArtwork:
     id: str
     title: str
     url: str
@@ -44,8 +44,8 @@ class WikiArtArtistWork:
     height: int
     description: Union[str, None] = None
     location: Union[str, None] = None  # where the work was made
-    period: Union[WikiArtArtistDict, None] = None
-    serie: Union[WikiArtArtistDict, None] = None
+    period: Union[WikiArtDict, None] = None
+    serie: Union[WikiArtDict, None] = None
     sizeX: Union[float, None] = None
     sizeY: Union[float, None] = None
     diameter: Union[float, None] = None

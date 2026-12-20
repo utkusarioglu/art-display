@@ -40,7 +40,6 @@ def is_artwork_small(screen_size, artwork):
 
 def get_art_random(handler: RequestHandlerInterface, query):
     screen_size = parse_screen_size(query)
-    print("q", query)
     success = False
     try_no = 1
     while not success:

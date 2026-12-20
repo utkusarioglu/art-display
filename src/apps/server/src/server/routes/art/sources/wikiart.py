@@ -1,7 +1,7 @@
 from app_types.artwork import PluginCommon, IPlugin, ArtworkDetails
 from typing import TypedDict
 import requests
-from art_library.library import ArtLibrary
+from art_library.wikiart_library import WikiArtLibrary
 import json
 
 ACCESS_KEY = "7723b7cb53744442"
@@ -17,7 +17,7 @@ class WikiArtSession(TypedDict):
 
 
 class WikiArt(PluginCommon, IPlugin):
-    library: ArtLibrary
+    library: WikiArtLibrary
 
     def __new__(cls):
         if not hasattr(cls, "instance"):
@@ -28,7 +28,7 @@ class WikiArt(PluginCommon, IPlugin):
         if hasattr(self, "init"):
             return
         self.init = True
-        self.library = ArtLibrary(self.get_artist_works)
+        self.library = WikiArtLibrary(self.get_artist_works)
         self.login()
         self.get_updated_artists()
 

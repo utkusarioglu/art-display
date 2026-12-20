@@ -2,45 +2,14 @@ from typing import Callable, Union
 from dataclasses import asdict
 import json
 import random
-from art_library.types import WikiArtUpdatedArtist, WikiArtArtistWork
-
-
-class ArtistAndWorks:
-    artist: WikiArtUpdatedArtist
-    works: dict[str, WikiArtArtistWork]
-
-    def __init__(self, artist: dict) -> None:
-        self.artist = WikiArtUpdatedArtist(**artist)
-        self.works = dict()
-
-    def add_work(self, work: dict):
-        id = work["id"]
-        listed = self.works.get(id)
-        if listed:
-            # title = work["title"]
-            # print(f"Work {title} already listed")
-            return
-        self.works[id] = WikiArtArtistWork(**work)
-
-    def has_works(self):
-        return len(self.works.values()) > 0
-
-    def get_random_work(self):
-        return random.choice(list(self.works.values()))
-
-    def __repr__(self) -> str:
-        obj = {
-            **asdict(self.artist),
-            "works": [asdict(w) for w in self.works.values()],
-        }
-        return json.dumps(obj)
-
+from art_library.types import WikiArtArtist, WikiArtArtwork
+from art_library.portfolio import ArtistPortfolio
 
 Fetch_Art_Cb = Callable[[str], Union[dict, None]]
 
 
-class ArtLibrary:
-    library: dict[str, ArtistAndWorks] = dict()
+class WikiArtLibrary:
+    library: dict[str, ArtistPortfolio] = dict()
     fetch_art: Fetch_Art_Cb
 
     def __init__(self, fetch_art: Fetch_Art_Cb) -> None:
@@ -62,7 +31,7 @@ class ArtLibrary:
         listed = self.library.get(artist_id)
         if listed:
             return
-        self.library[artist_id] = ArtistAndWorks(artist)
+        self.library[artist_id] = ArtistPortfolio(artist)
 
     def get_artist(self, artist_id: str):
         return self.library.get(artist_id)
