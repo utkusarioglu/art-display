@@ -1,4 +1,4 @@
-from art_library.artwork import ArtworkNew
+from art_library.artwork import ArtworkNew, ArtworkSaved
 from art_library.plugin import PluginCommon, IPlugin
 import random
 import requests
@@ -18,6 +18,10 @@ BASE_URL = "https://api.artsearch.io/artworks"
 
 
 class ArtSearch(PluginCommon, IPlugin):
+    @property
+    def SOURCE_CODE(self):
+        return "art_search"
+
     def __new__(cls):
         if not hasattr(cls, "instance"):
             cls.instance = super().__new__(cls)
@@ -46,9 +50,9 @@ class ArtSearch(PluginCommon, IPlugin):
             download_url = artwork["image"]
             assert download_url, "Source url is required"
 
-            img = self._get_img(download_url)
+            img = self._get_image(download_url)
 
-            return ArtworkNew(
+            artwork = ArtworkNew(
                 download_url=download_url,
                 source_url=artwork.get("url"),
                 artist=artwork.get("author"),
@@ -60,7 +64,9 @@ class ArtSearch(PluginCommon, IPlugin):
                 current_location=None,
                 art_type=art_type,
                 source_code="art_search",
-                **img
+                image=img["image"],
+                content_type=img["content_type"],
             )
+            return self._save_new_artwork(artwork)
         except Exception as e:
             print("fetch failed", e)

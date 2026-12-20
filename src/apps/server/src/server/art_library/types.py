@@ -1,20 +1,18 @@
 from dataclasses import dataclass
-from art_library.artwork import ArtworkNew, ArtworkRandomToClient
+from art_library.artwork import ArtworkSaved, ArtworkRandomToClient
 
 from typing import TypedDict
 
 
 @dataclass
 class LibraryArtwork:
-    artwork_client: ArtworkNew
-    image_id: str
+    artwork_client: ArtworkSaved
     details_url_pathname: str
     image_url_pathname: str
 
     def to_client(self, host: str) -> ArtworkRandomToClient:
         return {
             **self.artwork_client.to_client(),
-            "image_id": self.image_id,
             "details_url": f"{host}{self.details_url_pathname}",
             "image_url": f"{host}{self.image_url_pathname}",
         }

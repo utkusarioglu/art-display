@@ -1,4 +1,4 @@
-from art_library.artwork import ArtworkNew
+from art_library.artwork import ArtworkNew, ArtworkSaved
 from art_library.plugin import PluginCommon, IPlugin
 import random
 import requests
@@ -7,6 +7,10 @@ BASE_URL = "https://picsum.photos/v2/list"
 
 
 class Picsum(PluginCommon, IPlugin):
+    @property
+    def SOURCE_CODE(self):
+        return "picsum"
+
     def __new__(cls):
         if not hasattr(cls, "instance"):
             cls.instance = super().__new__(cls)
@@ -29,9 +33,9 @@ class Picsum(PluginCommon, IPlugin):
             download_url = artwork.get("download_url")
             assert download_url, "Source url is required"
 
-            img = self._get_img(download_url)
+            img = self._get_image(download_url)
 
-            return ArtworkNew(
+            artwork = ArtworkNew(
                 download_url=download_url,
                 source_url=artwork.get("url"),
                 artist=artwork.get("author"),
@@ -43,7 +47,9 @@ class Picsum(PluginCommon, IPlugin):
                 current_location=None,
                 source_code="picsum",
                 art_type=None,
-                **img
+                image=img["image"],
+                content_type=img["content_type"],
             )
+            return self._save_new_artwork(artwork)
         except Exception as e:
             print("fetch failed", e)

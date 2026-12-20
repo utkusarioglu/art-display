@@ -1,5 +1,6 @@
 from app_config.config import config
-from art_library.artwork import ArtworkNew
+from art_library.plugin import IPlugin
+from art_library.artwork import ArtworkNew, ArtworkSaved
 import random
 from art_library.sources.picsum.picsum import Picsum
 from art_library.sources.art_search.art_search import ArtSearch
@@ -15,53 +16,55 @@ from art_library.types import (
 ART_SOURCES = config.get_art_library_sources()
 ART_SOURCE_WEIGHTS = config.get_art_library_source_weights()
 
+PLUGINS = [Picsum, ArtSearch, WikiArt]
+
 
 class ArtLibrary:
-    def __get_new_image(self):
-        source = random.choices(ART_SOURCES, ART_SOURCE_WEIGHTS)[0]
-        match source:
-            case "picsum":
-                artwork = Picsum().get_new()
-            case "art_search":
-                artwork = ArtSearch().get_new()
-            case "wikiart":
-                artwork = WikiArt().get_new()
+    sources: dict[str, IPlugin] = {}
+
+    def __init__(self) -> None:
+        for c in PLUGINS:
+            i = c()
+            self.sources[i.SOURCE_CODE] = i
+
+    def __get_new_image(self) -> ArtworkSaved:
+        source_desc = random.choices(ART_SOURCES, ART_SOURCE_WEIGHTS)[0].split(":")
+        source_name = source_desc[0]
+        source_type = (
+            source_desc[1] if len(source_desc) > 1 else random.choice(["new", "prev"])
+        )
+        source = self.sources.get(source_name)
+        if not source:
+            raise RuntimeError(f"No such source: {source_name}")
+        match source_type:
+            case "new":
+                artwork = source.get_new()
+            case "prev":
+                artwork = source.get_prev()
             case _:
-                raise RuntimeError(f"No such source: {source}")
+                raise RuntimeError(f"Unknown source description: {source_desc}")
         assert artwork, "artwork required"
         return artwork
 
     def __is_artwork_small(
         self,
         screen_size: ScreenSize,
-        artwork: ArtworkNew,
+        artwork: ArtworkSaved,
     ):
         return artwork.width < screen_size[0] and artwork.height < screen_size[1]
 
-    def __fetch_new_work(self):
-        artwork = self.__get_new_image()
-        saved = storage.save_image(artwork)
-        image_id = saved["image_id"]
-        object_key = saved["object_key"]
-        return (artwork, image_id, object_key)
-
     def get_random_work(self, filters: ArtworkSelectionFilters) -> LibraryArtwork:
         screen_size = filters["screen_size"]
-        (
-            artwork,
-            image_id,
-            object_key,
-        ) = self.__fetch_new_work()
+        artwork = self.__get_new_image()
         if self.__is_artwork_small(screen_size, artwork):
             raise ValueError(
                 f"Image too small for current screen ({screen_size}) => {[artwork.width, artwork.height]}"
             )
-        storage.log_entry("art/random", image_id)
+        storage.log_entry("art/random", artwork.image_id)
         artwork = LibraryArtwork(
             artwork_client=artwork,
-            image_id=image_id,
-            details_url_pathname=f"/details/{image_id}",
-            image_url_pathname=f"/object?key={object_key}",
+            details_url_pathname=f"/details/{artwork.image_id}",
+            image_url_pathname=f"/object?key={artwork.object_key}",
         )
         return artwork
 

@@ -1,5 +1,6 @@
-from art_library.artwork import ArtworkNew
+from art_library.artwork import ArtworkNew, ArtworkSaved
 from art_library.plugin import PluginCommon, IPlugin
+from app_storage.storage import storage
 from typing import TypedDict
 import requests
 from art_library.sources.wikiart.wikiart_library import WikiArtLibrary
@@ -9,6 +10,7 @@ ACCESS_KEY = "7723b7cb53744442"
 SECRET_KEY = "9044c5a8e5bce55b"
 
 BASE_URL = "https://www.wikiart.org/en/Api/2"
+SOURCE_BASE_URL = "https://www.wikiart.org/en"
 
 
 class WikiArtSession(TypedDict):
@@ -18,7 +20,13 @@ class WikiArtSession(TypedDict):
 
 
 class WikiArt(PluginCommon, IPlugin):
+
     library: WikiArtLibrary
+    is_connected = False
+
+    @property
+    def SOURCE_CODE(self):
+        return "wikiart"
 
     def __new__(cls):
         if not hasattr(cls, "instance"):
@@ -30,13 +38,20 @@ class WikiArt(PluginCommon, IPlugin):
             return
         self.init = True
         self.library = WikiArtLibrary(self.get_artist_works)
+
+    def connect(self):
+        print("connect")
         self.login()
         self.get_updated_artists()
+        self.is_connected = True
 
     def login(self):
         response = requests.get(
             f"{BASE_URL}/login",
-            params={"accessCode": ACCESS_KEY, "secretCode": SECRET_KEY},
+            params={
+                "accessCode": ACCESS_KEY,
+                "secretCode": SECRET_KEY,
+            },
         )
         if response.status_code != 200:
             raise RuntimeError("Cannot login to wikiart")
@@ -105,13 +120,15 @@ class WikiArt(PluginCommon, IPlugin):
             f.write(s)
         print("must be written", s[0:100])
 
-    def get_new(self) -> ArtworkNew:
+    def get_new(self) -> ArtworkSaved:
+        if not self.is_connected:
+            self.connect()
         artist, artwork = self.library.get_random_artwork()
 
-        source_url = f"https://www.wikiart.org/en/{artist.url}/{artwork.url}"
+        source_url = f"{SOURCE_BASE_URL}/{artist.url}/{artwork.url}"
 
-        img = self._get_img(artwork.image)
-        return ArtworkNew(
+        img = self._get_image(artwork.image)
+        artwork = ArtworkNew(
             download_url=artwork.image,
             source_url=source_url,
             artist=artist.artistName,
@@ -123,5 +140,7 @@ class WikiArt(PluginCommon, IPlugin):
             current_location=None,
             source_code="wikiart",
             art_type=None,
-            **img,
+            image=img["image"],
+            content_type=img["content_type"],
         )
+        return self._save_new_artwork(artwork)

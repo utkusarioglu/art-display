@@ -1,5 +1,4 @@
-from art_library.types import ArtworkNew
-from art_library.artwork import ArtworkSaved
+from art_library.artwork import ArtworkNew
 from app_config.config import config, AppConfig
 import json
 from typing import Union
@@ -29,7 +28,10 @@ class Storage:
     def get_image_details(self, image_id: str):
         return self.db.execute("image/details", [{"image_id": image_id}], True)
 
-    def save_image(self, artwork: ArtworkNew) -> ArtworkSaved:
+    def get_image_of_source(self, source_code: str):
+        return self.db.execute("image/of_source", [{"source_code": source_code}], True)
+
+    def save_image(self, artwork: ArtworkNew) -> str:
         o = self.db.execute(
             "object/insert",
             [dict(artwork.to_object_store())],
@@ -56,10 +58,13 @@ class Storage:
         image_id = i[0]["image_id"]
 
         self.store.save(artwork.object_key, artwork.image)
-        return {
-            "object_key": artwork.object_key,
-            "image_id": image_id,
-        }
+        return image_id
+        # return ArtworkSaved(object_key=artwork.object_key)
+        # return {
+        #     "artwork": artwork,
+        #     "object_key": artwork.object_key,
+        #     "image_id": image_id,
+        # }
 
     def log_entry(self, event: str, details: Union[str, dict]):
         if isinstance(details, dict):

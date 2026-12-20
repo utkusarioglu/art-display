@@ -23,7 +23,8 @@ class ArtworkTable(TypedDict):
 
 
 class ArtworkClient(TypedDict):
-    download_url: str
+    # download_url: str
+    image_id: str
     source_url: Union[str, None]
     source_code: str
     artist: Union[str, None]
@@ -56,9 +57,47 @@ class ArtworkRandomToClient(
     image_url: str
 
 
-class ArtworkSaved(TypedDict):
+@dataclass
+class ArtworkSaved:
     image_id: str
+    source_url: Union[str, None]
+    source_code: str
+    artist: Union[str, None]
+    title: Union[str, None]
+    origin: Union[str, None]
+    description: Union[str, None]
+    start_date: Union[int, None]
+    completion_date: Union[int, None]
+    art_type: Union[str, None]
+    current_location: Union[str, None]
+    content_type: str
+    image: bytes
+    hash: str
+    extname: str
+    size: int
     object_key: str
+    width: int
+    height: int
+    brightness: float
+
+    def to_client(self) -> ArtworkClient:
+        return {
+            # "download_url": self.download_url,
+            "image_id": self.image_id,
+            "source_url": self.source_url,
+            "artist": self.artist,
+            "title": self.title,
+            "description": self.description,
+            "start_date": self.start_date,
+            "completion_date": self.completion_date,
+            "width": self.width,
+            "height": self.height,
+            "current_location": self.current_location,
+            "origin": self.origin,
+            "art_type": self.art_type,
+            "source_code": self.source_code,
+            "brightness": self.brightness,
+        }
 
 
 @dataclass
@@ -112,24 +151,6 @@ class ArtworkNew:
             "current_location": self.current_location,
             "origin": self.origin,
             "art_type": self.art_type,
-        }
-
-    def to_client(self) -> ArtworkClient:
-        return {
-            "download_url": self.download_url,
-            "source_url": self.source_url,
-            "artist": self.artist,
-            "title": self.title,
-            "description": self.description,
-            "start_date": self.start_date,
-            "completion_date": self.completion_date,
-            "width": self.width,
-            "height": self.height,
-            "current_location": self.current_location,
-            "origin": self.origin,
-            "art_type": self.art_type,
-            "source_code": self.source_code,
-            "brightness": self.brightness,
         }
 
     def to_object_store(self) -> ArtworkObject:

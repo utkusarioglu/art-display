@@ -29,7 +29,7 @@ def get_art_random(handler: RequestHandlerInterface, query):
             print("Fail:", try_no, e)
 
     payload = json.dumps(artwork.to_client(HOST)).encode("utf-8")
-    storage.log_view(artwork.image_id, handler.get_client())
+    storage.log_view(artwork.artwork_client.image_id, handler.get_client())
     handler.send_response(200)
     handler.add_cors_headers()
     handler.send_header("Content-Type", "application/json")
