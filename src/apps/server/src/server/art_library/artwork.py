@@ -1,10 +1,8 @@
-import requests
 import mimetypes
-from typing import Any, Union, TypedDict
-from abc import abstractmethod, ABC
+from typing import Union, TypedDict
 from dataclasses import dataclass, field
 import hashlib
-from PIL import Image
+from PIL import Image, ImageStat
 from io import BytesIO
 
 
@@ -62,7 +60,7 @@ class ArtworkSaved(TypedDict):
 
 
 @dataclass
-class ArtworkDetails:
+class ArtworkNew:
     download_url: str
     source_url: Union[str, None]
     source_code: str
@@ -82,6 +80,7 @@ class ArtworkDetails:
     object_key: str = field(init=False)
     width: int = field(init=False)
     height: int = field(init=False)
+    # brightness: float = field(init=False)
 
     def __post_init__(self):
         self.size = len(self.image)
@@ -94,6 +93,7 @@ class ArtworkDetails:
             width, height = image.size
             self.width = width
             self.height = height
+            # self.brightness = ImageStat.Stat(image.convert("L")).mean[0]
 
     def to_image_table(self) -> ArtworkTable:
         return {
@@ -135,21 +135,4 @@ class ArtworkDetails:
             "size": self.size,
             "extname": self.extname,
             "hash": self.hash,
-        }
-
-
-class IPlugin(ABC):
-    @abstractmethod
-    def get_one(self) -> ArtworkDetails:
-        pass
-
-
-class PluginCommon(IPlugin):
-    def _get_img(self, download_url: str):
-        img = requests.get(download_url)
-        content_type = img.headers.get("Content-Type")
-        assert content_type, "Content type is required"
-        return {
-            "image": img.content,
-            "content_type": content_type,
         }

@@ -1,11 +1,12 @@
 from dataclasses import dataclass
-from app_types.artwork import ArtworkDetails, ArtworkRandomToClient
+from art_library.artwork import ArtworkNew, ArtworkRandomToClient
+
 from typing import TypedDict
 
 
 @dataclass
 class LibraryArtwork:
-    artwork_client: ArtworkDetails
+    artwork_client: ArtworkNew
     image_id: str
     details_url_pathname: str
     image_url_pathname: str

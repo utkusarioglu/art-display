@@ -1,4 +1,4 @@
-from app_types.http import RouteSpecDict
+from app_server.types import RouteSpecDict
 from app_server.routes.object.object import get_object
 from app_server.routes.art.random import get_art_random
 from app_server.routes.art.details import get_art_details

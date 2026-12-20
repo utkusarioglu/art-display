@@ -1,4 +1,4 @@
-from app_types.http import RequestHandlerInterface
+from app_server.types import RequestHandlerInterface
 from app_config.config import config
 from app_storage.storage import storage
 

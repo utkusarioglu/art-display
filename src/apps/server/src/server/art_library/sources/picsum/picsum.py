@@ -1,4 +1,5 @@
-from app_types.artwork import PluginCommon, IPlugin, ArtworkDetails
+from art_library.artwork import ArtworkNew
+from art_library.plugin import PluginCommon, IPlugin
 import random
 import requests
 
@@ -11,7 +12,7 @@ class Picsum(PluginCommon, IPlugin):
             cls.instance = super().__new__(cls)
         return cls.instance
 
-    def get_one(self):
+    def get_new(self):
         try:
             page = random.randrange(0, 11)
             response = requests.get(
@@ -30,7 +31,7 @@ class Picsum(PluginCommon, IPlugin):
 
             img = self._get_img(download_url)
 
-            return ArtworkDetails(
+            return ArtworkNew(
                 download_url=download_url,
                 source_url=artwork.get("url"),
                 artist=artwork.get("author"),

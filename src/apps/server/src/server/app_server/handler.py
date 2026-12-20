@@ -1,7 +1,11 @@
 from urllib.parse import urlparse, parse_qs
 from app_config.config import config
-from app_types.dataclasses import ParsedUrl
-from app_types.http import QueryParams, SupportedVerbs, RequestHandlerInterface
+from app_server.dataclasses import ParsedUrl
+from app_server.types import (
+    QueryParams,
+    SupportedVerbs,
+    RequestHandlerInterface,
+)
 from app_server.routes.registry import ROUTES
 
 

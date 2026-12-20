@@ -1,4 +1,5 @@
-from app_types.artwork import PluginCommon, IPlugin, ArtworkDetails
+from art_library.artwork import ArtworkNew
+from art_library.plugin import PluginCommon, IPlugin
 from typing import TypedDict
 import requests
 from art_library.sources.wikiart.wikiart_library import WikiArtLibrary
@@ -104,13 +105,13 @@ class WikiArt(PluginCommon, IPlugin):
             f.write(s)
         print("must be written", s[0:100])
 
-    def get_one(self) -> ArtworkDetails:
+    def get_new(self) -> ArtworkNew:
         artist, artwork = self.library.get_random_artwork()
 
         source_url = f"https://www.wikiart.org/en/{artist.url}/{artwork.url}"
 
         img = self._get_img(artwork.image)
-        return ArtworkDetails(
+        return ArtworkNew(
             download_url=artwork.image,
             source_url=source_url,
             artist=artist.artistName,

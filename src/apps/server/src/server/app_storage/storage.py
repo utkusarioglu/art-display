@@ -1,4 +1,5 @@
-from app_types.artwork import ArtworkDetails, ArtworkSaved
+from art_library.types import ArtworkNew
+from art_library.artwork import ArtworkSaved
 from app_config.config import config, AppConfig
 import json
 from typing import Union
@@ -28,7 +29,7 @@ class Storage:
     def get_image_details(self, image_id: str):
         return self.db.execute("image/details", [{"image_id": image_id}], True)
 
-    def save_image(self, artwork: ArtworkDetails) -> ArtworkSaved:
+    def save_image(self, artwork: ArtworkNew) -> ArtworkSaved:
         o = self.db.execute(
             "object/insert",
             [dict(artwork.to_object_store())],

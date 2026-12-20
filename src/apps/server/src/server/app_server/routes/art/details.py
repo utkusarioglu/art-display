@@ -1,5 +1,5 @@
 from app_storage.storage import storage
-from app_types.http import RequestHandlerInterface
+from app_server.types import RequestHandlerInterface
 import json
 from app_config.config import config
 from art_library.library import ArtLibrary

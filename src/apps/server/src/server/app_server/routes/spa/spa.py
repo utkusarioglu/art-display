@@ -1,4 +1,4 @@
-from app_types.http import RequestHandlerInterface
+from app_server.types import RequestHandlerInterface
 from importlib.resources import files
 
 spa = files("spa")

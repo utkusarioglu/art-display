@@ -1,8 +1,8 @@
 from app_config.config import config
-from app_types.artwork import ArtworkDetails
+from art_library.artwork import ArtworkNew
 import random
-from art_library.sources.picsum import Picsum
-from art_library.sources.art_search import ArtSearch
+from art_library.sources.picsum.picsum import Picsum
+from art_library.sources.art_search.art_search import ArtSearch
 from art_library.sources.wikiart.wikiart import WikiArt
 from app_storage.storage import storage
 from art_library.types import (
@@ -21,11 +21,11 @@ class ArtLibrary:
         source = random.choices(ART_SOURCES, ART_SOURCE_WEIGHTS)[0]
         match source:
             case "picsum":
-                artwork = Picsum().get_one()
+                artwork = Picsum().get_new()
             case "art_search":
-                artwork = ArtSearch().get_one()
+                artwork = ArtSearch().get_new()
             case "wikiart":
-                artwork = WikiArt().get_one()
+                artwork = WikiArt().get_new()
             case _:
                 raise RuntimeError(f"No such source: {source}")
         assert artwork, "artwork required"
@@ -34,7 +34,7 @@ class ArtLibrary:
     def __is_artwork_small(
         self,
         screen_size: ScreenSize,
-        artwork: ArtworkDetails,
+        artwork: ArtworkNew,
     ):
         return artwork.width < screen_size[0] and artwork.height < screen_size[1]
 
