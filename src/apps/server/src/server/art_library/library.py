@@ -31,7 +31,11 @@ class ArtLibrary:
         assert artwork, "artwork required"
         return artwork
 
-    def __is_artwork_small(self, screen_size: ScreenSize, artwork: ArtworkDetails):
+    def __is_artwork_small(
+        self,
+        screen_size: ScreenSize,
+        artwork: ArtworkDetails,
+    ):
         return artwork.width < screen_size[0] and artwork.height < screen_size[1]
 
     def __fetch_new_work(self):
