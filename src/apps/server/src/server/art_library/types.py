@@ -34,8 +34,8 @@ class LibraryArtworkDetails:
         }
 
 
+ScreenSize = tuple[int, int]
+
+
 class ArtworkSelectionFilters(TypedDict):
     screen_size: ScreenSize
-
-
-ScreenSize = tuple[int, int]
