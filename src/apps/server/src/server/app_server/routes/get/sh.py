@@ -1,0 +1,13 @@
+from app_storage.storage import storage
+from app_server.types import RequestHandlerInterface
+from importlib.resources import files
+
+spa = files("spa")
+
+
+def get_sh(handler: RequestHandlerInterface, query):
+    handler.send_response(200)
+    handler.add_cors_headers()
+    handler.send_header("Content-Type", "application/octet-stream")
+    handler.end_headers()
+    handler.wfile.write(spa.joinpath("art.sh").read_bytes())

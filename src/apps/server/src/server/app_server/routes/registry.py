@@ -9,7 +9,8 @@ from app_server.routes.sql.sql import (
     get_sql_all_view,
 )
 from app_server.routes.spa.spa import get_spa
-from app_server.routes.pyz.pyz import get_pyz
+from app_server.routes.get.pyz import get_pyz
+from app_server.routes.get.sh import get_sh
 
 ROUTES: RouteSpecDict = {
     "*": {
@@ -18,8 +19,11 @@ ROUTES: RouteSpecDict = {
     "/object": {
         "GET": get_object,
     },
-    "/pyz": {
+    "/get/pyz": {
         "GET": get_pyz,
+    },
+    "/get/sh": {
+        "GET": get_sh,
     },
     "/api/art/random": {
         "GET": get_art_random,

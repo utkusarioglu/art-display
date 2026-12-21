@@ -2,9 +2,6 @@ from app_storage.storage import storage
 from app_server.types import RequestHandlerInterface
 import sys
 from pathlib import Path
-
-# import zipapp
-# import io
 import subprocess
 from pathlib import Path
 
@@ -24,17 +21,6 @@ def build_pyz() -> bytes:
     with open(filename, "wb") as f:
         f.write(payload)
     return payload
-
-
-# def build_pyz() -> bytes:
-#     buffer = io.BytesIO()
-#     zipapp.create_archive(Path("src/server"), target=buffer)
-#     payload = buffer.getvalue()
-#     filename = "dist/art.pyz"
-#     print(filename, len(payload))
-#     with open(filename, "wb") as f:
-#         f.write(payload)
-#     return payload
 
 
 def get_pyz(handler: RequestHandlerInterface, query):
