@@ -53,7 +53,6 @@ export class Timer {
   }
 
   async start() {
-    console.log("starting with", this.params);
     await this.runAct();
     while (true) {
       await this.scheduleUnit();

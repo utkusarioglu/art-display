@@ -64,6 +64,7 @@ const DetailsArtwork: FC<UseArtworkDetailsResolved> = ({ artwork }) => {
       <ImageDisplay
         src={artwork.imageUrl}
         backgroundEnabled={true}
+        cursorDisabled={false}
         height="50svh"
       />
       <div className={style.shim} />
