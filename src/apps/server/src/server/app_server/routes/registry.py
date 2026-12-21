@@ -19,11 +19,11 @@ ROUTES: RouteSpecDict = {
     "/object": {
         "GET": get_object,
     },
+    "/get": {
+        "GET": get_sh,
+    },
     "/get/pyz": {
         "GET": get_pyz,
-    },
-    "/get/sh": {
-        "GET": get_sh,
     },
     "/api/art/random": {
         "GET": get_art_random,

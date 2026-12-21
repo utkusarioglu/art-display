@@ -2,7 +2,7 @@ from app_storage.storage import storage
 from app_server.types import RequestHandlerInterface
 from importlib.resources import files
 
-spa = files("spa")
+spa = files("static")
 
 
 def get_sh(handler: RequestHandlerInterface, query):
