@@ -10,4 +10,4 @@ def get_sh(handler: RequestHandlerInterface, query):
     handler.add_cors_headers()
     handler.send_header("Content-Type", "application/octet-stream")
     handler.end_headers()
-    handler.wfile.write(spa.joinpath("art.sh").read_bytes())
+    handler.wfile.write(spa.joinpath("get.sh").read_bytes())

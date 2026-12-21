@@ -10,7 +10,7 @@ from app_server.routes.sql.sql import (
 )
 from app_server.routes.spa.spa import get_spa
 from app_server.routes.get.pyz import get_pyz
-from app_server.routes.get.sh import get_sh
+from app_server.routes.get.get import get_sh
 
 ROUTES: RouteSpecDict = {
     "*": {
