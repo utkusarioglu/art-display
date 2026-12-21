@@ -28,7 +28,7 @@ export const ArtworkDisplayQr: FC<ArtworkDisplayQrProps> = ({
   qrCode,
   detailsUrl,
 }) => {
-  const [posIndex, setPosIndex] = useState(1);
+  const [posIndex, setPosIndex] = useState(-1);
 
   useEffect(() => {
     setPosIndex((i) => (i + 1) % POSITIONS.length);

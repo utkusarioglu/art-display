@@ -25,8 +25,8 @@ export const ArtworkDisplay: FC<ArtworkDisplayProps> = ({
     document.body.dispatchEvent(
       new MouseEvent("mousemove", {
         bubbles: true,
-        clientX: 1000,
-        clientY: 1000,
+        clientX: 0,
+        clientY: 0,
       }),
     );
   }, [imageId]);
