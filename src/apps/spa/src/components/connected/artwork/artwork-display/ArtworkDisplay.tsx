@@ -11,11 +11,15 @@ interface ArtworkDisplayProps extends ArtworkRouteParams {
 
 export const ArtworkDisplay: FC<ArtworkDisplayProps> = ({
   artwork: { title, artist, dateString, preloaded, qrCode, detailsUrl },
-  display: { details, qr, background },
+  display: { details, qr, background, cursor },
 }) => {
   return (
     <>
-      <ImageDisplay src={preloaded.src} backgroundEnabled={background} />
+      <ImageDisplay
+        src={preloaded.src}
+        backgroundEnabled={background}
+        cursorDisabled={!cursor}
+      />
       {details ? (
         <>
           <ArtworkDetailsCard
