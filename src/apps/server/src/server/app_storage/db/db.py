@@ -1,7 +1,7 @@
 from art_library.artwork import ArtworkNew
 import json
 from typing import Any
-from app_storage.db.sql import Sql
+from app_storage.db.sql.sql import Sql
 
 
 class Db:

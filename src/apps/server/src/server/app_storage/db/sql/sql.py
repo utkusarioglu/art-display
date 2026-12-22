@@ -8,7 +8,7 @@ from typing import Any
 from app_storage.db.types import ExecuteManyItem, SqlFetchWith, SqlParams, SqlName
 from app_storage.db.factories import dict_factory
 
-SQL = files("app_storage.db.queries")
+SQL = files("app_storage.db.sql.queries")
 
 INIT_SQL: list[ExecuteManyItem] = [
     ("object/create", None, None),
