@@ -1,0 +1,10 @@
+.container {
+  height: 100svh;
+  display: grid;
+  justify-content: center;
+  align-items: center;
+}
+
+.title {
+  font-size: 40px;
+}
