@@ -19,9 +19,16 @@ move_mouse() {
   done
 }
 
-pkill -x firefox
+echo "Killing firefox kiosk…"
+pkill -SIGTERM -f firefox
+# echo "Sleeping for 10"
 
-move_mouse & 
-bash -c "firefox --kiosk $START" &
+# move_mouse & 
+echo "Scheduling firefox kiosk for 20…"
+bash -c "sleep 20; firefox --kiosk $START" &
 
+echo "Killing server…"
+pkill -SIGINT -f "python3 $FILE"
+sleep 10
+echo "Starting server…"
 python3 $FILE
