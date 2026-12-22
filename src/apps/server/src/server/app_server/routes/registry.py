@@ -5,6 +5,7 @@ from app_server.routes.art.details import get_art_details
 from app_server.routes.sql.sql import get_sql, get_sql_examples
 from app_server.routes.spa.spa import get_spa
 from app_server.routes.get.pyz import get_pyz
+from app_server.routes.get.pull import get_app_pull
 from app_server.routes.get.get import get_sh
 from app_config.config import config
 
@@ -18,11 +19,14 @@ ROUTES: RouteSpecDict = {
     "/object": {
         "GET": get_object,
     },
-    "/get": {
+    "/app": {
         "GET": get_sh,
     },
-    "/get/pyz": {
+    "/app/pyz": {
         "GET": get_pyz,
+    },
+    "/app/pull": {
+        "GET": get_app_pull,
     },
     "/api/art/random": {
         "GET": get_art_random,

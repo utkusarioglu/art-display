@@ -10,8 +10,8 @@ db_path = "d:/art-display5/art.sql"
 
 [art_library]
 sources = [
-  "wikiart:new",
-  # "picsum:new",
+  # "wikiart:new",
+  "picsum:new",
   # "art_search:new",
   # "wikiart:prev",
   # "picsum:prev",
