@@ -1,4 +1,5 @@
 from art_library.artwork import ArtworkNew
+from art_library.artist import ArtistNew
 import json
 from typing import Any
 from app_storage.db.sql.sql import Sql
@@ -22,8 +23,41 @@ class Db:
             [("v2/events/select_type", [{"event_type": event_type}], True)]
         )["v2/events/select_type"][0]
 
+    def save_source(self, metadata: dict) -> None:
+        self.sql.execute_one(
+            "v2/sources/insert",
+            [metadata],
+            None,
+        )
+
     def get_image_details(self, image_id: str) -> list[dict] | None:
         return self.sql.execute_one("image/details", [{"image_id": image_id}], True)
+
+    def save_artist(
+        self,
+        n: ArtistNew,
+        # full_name: str, source_code: str, artist_id_of_source: str | None
+    ):
+        a = self.sql.execute_one(
+            "v2/artists/insert", [{"full_name": n.full_name}], True
+        )
+        assert a
+        a = a[0]
+        assert a
+        artist_id = a["artist_id"]
+        print("ai", artist_id)
+
+        self.sql.execute_one(
+            "v2/artist_source_assoc/insert",
+            [
+                {
+                    "source_code": n.source_code,
+                    "artist_id": artist_id,
+                    "artist_id_of_source": n.artist_id_of_source,
+                }
+            ],
+            None,
+        )
 
     def save_event(self, event_type: str, details: Any):
         details_sanitized = json.dumps(details)

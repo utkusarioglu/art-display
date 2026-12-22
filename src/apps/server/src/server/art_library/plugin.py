@@ -1,14 +1,22 @@
+from typing import TypedDict
 import random
 import requests
 from abc import abstractmethod, ABC
 from art_library.artwork import ArtworkNew, ArtworkSaved
+from art_library.artist import ArtistNew
 from app_storage.storage import storage
+
+
+class SourceMetadata(TypedDict):
+    source_code: str
+    source_full_name: str
+    source_home_url: str
 
 
 class IPlugin(ABC):
     @property
     @abstractmethod
-    def SOURCE_CODE(self) -> str:
+    def SOURCE_METADATA(self) -> SourceMetadata:
         pass
 
     @abstractmethod
@@ -30,6 +38,9 @@ class PluginCommon(IPlugin):
             "image": img.content,
             "content_type": content_type,
         }
+
+    def _save_new_artist(self, n: ArtistNew):
+        storage.save_artist(n)
 
     def _save_new_artwork(self, n: ArtworkNew) -> ArtworkSaved:
         image_id = storage.save_image(n)
@@ -57,7 +68,9 @@ class PluginCommon(IPlugin):
         )
 
     def get_prev(self) -> ArtworkSaved:
-        rows = storage.get_image_of_source(self.SOURCE_CODE)
+        rows = storage.get_image_of_source(
+            self.SOURCE_METADATA["source_code"],
+        )
         assert rows
         assert len(rows) > 0
         rows = random.choice(rows)

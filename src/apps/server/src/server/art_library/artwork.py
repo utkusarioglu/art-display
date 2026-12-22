@@ -23,7 +23,6 @@ class ArtworkTable(TypedDict):
 
 
 class ArtworkClient(TypedDict):
-    # download_url: str
     image_id: str
     source_url: Union[str, None]
     source_code: str

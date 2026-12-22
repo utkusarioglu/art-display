@@ -1,7 +1,7 @@
 CREATE TABLE IF NOT EXISTS "sources" (
   "source_id" INTEGER PRIMARY KEY
   -- wikiart, art_search, picsum etc
-  , "source_code" TEXT NOT NULL
+  , "source_code" TEXT NOT NULL UNIQUE
   -- proper name of the source
   , "source_full_name" TEXT NOT NULL
   -- wikiart.org, artsearch.org

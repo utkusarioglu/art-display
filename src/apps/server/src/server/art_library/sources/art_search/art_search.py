@@ -19,8 +19,12 @@ BASE_URL = "https://api.artsearch.io/artworks"
 
 class ArtSearch(PluginCommon, IPlugin):
     @property
-    def SOURCE_CODE(self):
-        return "art_search"
+    def SOURCE_METADATA(SELF):
+        return {
+            "source_code": "art_search",
+            "source_full_name": "Art Search",
+            "source_home_url": "https://artsearch.io",
+        }
 
     def __new__(cls):
         if not hasattr(cls, "instance"):

@@ -25,8 +25,12 @@ class WikiArt(PluginCommon, IPlugin):
     is_connected = False
 
     @property
-    def SOURCE_CODE(self):
-        return "wikiart"
+    def SOURCE_METADATA(self):
+        return {
+            "source_code": "wikiart",
+            "source_full_name": "WikiArt - Visual Art Encyclopedia",
+            "source_home_url": "https://www.wikiart.org",
+        }
 
     def __new__(cls):
         if not hasattr(cls, "instance"):

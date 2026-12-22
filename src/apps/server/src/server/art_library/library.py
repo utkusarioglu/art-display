@@ -25,7 +25,9 @@ class ArtLibrary:
     def __init__(self) -> None:
         for c in PLUGINS:
             i = c()
-            self.sources[i.SOURCE_CODE] = i
+            metadata = i.SOURCE_METADATA
+            self.sources[metadata["source_code"]] = i
+            storage.save_source(metadata)
 
     def __get_new_image(self) -> ArtworkSaved:
         source_desc = random.choices(ART_SOURCES, ART_SOURCE_WEIGHTS)[0].split(":")
