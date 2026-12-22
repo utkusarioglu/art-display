@@ -45,7 +45,6 @@ class Db:
         a = a[0]
         assert a
         artist_id = a["artist_id"]
-        print("ai", artist_id)
 
         self.sql.execute_one(
             "v2/artist_source_assoc/insert",

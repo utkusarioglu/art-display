@@ -1,4 +1,5 @@
-from art_library.artwork import ArtworkNew, ArtworkSaved
+from art_library.artwork import ArtworkNew
+from art_library.artist import ArtistNew
 from art_library.plugin import PluginCommon, IPlugin
 import random
 import requests
@@ -47,6 +48,7 @@ class ArtSearch(PluginCommon, IPlugin):
                 },
             )
             data = response.json()
+            print("d", data)
             artworks = data["artworks"]
             artwork_index = random.randrange(0, len(artworks))
             artwork = artworks[artwork_index]
@@ -56,10 +58,11 @@ class ArtSearch(PluginCommon, IPlugin):
 
             img = self._get_image(download_url)
 
+            author = artwork.get("author")
             artwork = ArtworkNew(
                 download_url=download_url,
                 source_url=artwork.get("url"),
-                artist=artwork.get("author"),
+                artist=author,
                 title=artwork.get("title"),
                 origin=artwork.get("origin"),
                 description=None,
@@ -71,6 +74,14 @@ class ArtSearch(PluginCommon, IPlugin):
                 image=img["image"],
                 content_type=img["content_type"],
             )
+            if author is not None:
+                self._save_new_artist(
+                    ArtistNew(
+                        full_name=author,
+                        source_code="art_search",
+                        artist_id_of_source=None,
+                    )
+                )
             return self._save_new_artwork(artwork)
         except Exception as e:
             print("fetch failed", e)

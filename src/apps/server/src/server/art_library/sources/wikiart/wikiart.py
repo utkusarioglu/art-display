@@ -1,4 +1,5 @@
 from art_library.artwork import ArtworkNew, ArtworkSaved
+from art_library.artist import ArtistNew
 from art_library.plugin import PluginCommon, IPlugin
 from app_storage.storage import storage
 from typing import TypedDict
@@ -132,6 +133,7 @@ class WikiArt(PluginCommon, IPlugin):
         source_url = f"{SOURCE_BASE_URL}/{artist.url}/{artwork.url}"
 
         img = self._get_image(artwork.image)
+        author = artist.artistName
         artwork = ArtworkNew(
             download_url=artwork.image,
             source_url=source_url,
@@ -147,4 +149,12 @@ class WikiArt(PluginCommon, IPlugin):
             image=img["image"],
             content_type=img["content_type"],
         )
+        if author is not None:
+            self._save_new_artist(
+                ArtistNew(
+                    full_name=author,
+                    source_code="wikiart",
+                    artist_id_of_source=None,
+                )
+            )
         return self._save_new_artwork(artwork)
