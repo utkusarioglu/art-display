@@ -23,6 +23,10 @@ class AppConfig:
         server = self.config["server"]
         return (server["host"], int(server["port"]))
 
+    def get_enable_sql_routes(self):
+        server = self.config["server"]
+        return server.get("enable_sql_routes", False)
+
     def get_server_port(self) -> int:
         server = self.config["server"]
         return int(server["port"])

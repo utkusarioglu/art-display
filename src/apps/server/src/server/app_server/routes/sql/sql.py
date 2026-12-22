@@ -1,11 +1,33 @@
 from app_storage.storage import storage
 from app_server.types import RequestHandlerInterface
 import json
+from html import escape
 
 
-def get_sql_all_object(handler: RequestHandlerInterface, query):
-    images = storage.get_all("objects")
-    payload = json.dumps(images).encode("utf-8")
+def get_sql(handler: RequestHandlerInterface, query):
+    name = query["name"][0]
+    params = query.get("param", None)
+    if params is None:
+        parsed_params = None
+    else:
+        parsed_params = []
+        for param in params:
+            parsed_params.append(json.loads(param))
+    result = storage.db.db.execute_many(
+        [
+            (name, parsed_params, True),
+        ]
+    )
+    storage.save_event(
+        "server/response",
+        path=handler.path,
+        client=handler.get_client(),
+        name=name,
+        params=params,
+        parsed_params=parsed_params,
+        query=query,
+    )
+    payload = json.dumps(result).encode("utf-8")
     handler.send_response(200)
     handler.add_cors_headers()
     handler.send_header("Content-Type", "application/json")
@@ -14,34 +36,42 @@ def get_sql_all_object(handler: RequestHandlerInterface, query):
     handler.wfile.write(payload)
 
 
-def get_sql_all_image(handler: RequestHandlerInterface, query):
-    images = storage.get_all("image/details")
-    payload = json.dumps(images).encode("utf-8")
+EXAMPLES = [
+    (
+        "All Images",
+        "/sql?name=image/all",
+    ),
+    (
+        "Details of image with id <code>1</code>",
+        '/sql?name=image/details&param={"image_id":1}',
+    ),
+    (
+        "All Events",
+        "/sql?name=v2/events/all",
+    ),
+    (
+        "All <code>artwork/random</code> events",
+        '/sql?name=v2/events/select_type&param={"event_type":"artwork/random"}',
+    ),
+]
+
+
+def __create_a(s: tuple[str, str]) -> str:
+    title = s[0]
+    url = escape(s[1])
+    return f"""<a href="{url}" target="_blank">
+        <div style="background-color: #ddd; margin-bottom: 1em;">
+            <h3 style="margin: 0;">{title}</h3>
+            <span>{url}</span>
+        </div>
+    </a>"""
+
+
+def get_sql_examples(handler: RequestHandlerInterface, query):
+    payload = "".join([__create_a(e) for e in EXAMPLES]).encode("utf-8")
     handler.send_response(200)
     handler.add_cors_headers()
-    handler.send_header("Content-Type", "application/json")
-    handler.send_header("Content-Length", str(len(payload)))
-    handler.end_headers()
-    handler.wfile.write(payload)
-
-
-def get_sql_all_events(handler: RequestHandlerInterface, query):
-    logs = storage.get_all("events")
-    payload = json.dumps(logs).encode("utf-8")
-    handler.send_response(200)
-    handler.add_cors_headers()
-    handler.send_header("Content-Type", "application/json")
-    handler.send_header("Content-Length", str(len(payload)))
-    handler.end_headers()
-    handler.wfile.write(payload)
-
-
-def get_sql_all_view(handler: RequestHandlerInterface, query):
-    logs = storage.get_all("views")
-    payload = json.dumps(logs).encode("utf-8")
-    handler.send_response(200)
-    handler.add_cors_headers()
-    handler.send_header("Content-Type", "application/json")
+    handler.send_header("Content-Type", "text/html")
     handler.send_header("Content-Length", str(len(payload)))
     handler.end_headers()
     handler.wfile.write(payload)
