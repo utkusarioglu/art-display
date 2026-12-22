@@ -1,7 +1,7 @@
 import { Route, Switch } from "wouter-preact";
 import { ArtworkRoute } from "../routes/artwork/Artwork";
 import { DetailsRoute } from "../routes/details/Details";
-// import { Route404 } from "../routes/404/404";
+import { Route404 } from "../routes/404/404";
 
 export const App = () => {
   return (
