@@ -4,16 +4,16 @@ port = 5000
 allowed_origins = ["http://localhost:3000"]
 
 [storage]
-objects_path = "d:/art-display2/objects"
-db_path = "d:/art-display2/art.sql"
+objects_path = "d:/art-display5/objects"
+db_path = "d:/art-display5/art.sql"
 
 [art_library]
 sources = [
   # "wikiart:new",
   # "picsum:new",
   # "art_search:new",
-  "wikiart:prev",
+  # "wikiart:prev",
   "picsum:prev",
-  "art_search:prev",
+  # "art_search:prev",
 ]
 # source_weights = [10, 1, 1, 1, 1, 1]

@@ -25,10 +25,17 @@ def build_pyz() -> bytes:
 
 def get_pyz(handler: RequestHandlerInterface, query):
     if sys.argv[0].endswith(".pyz"):
+        pyz_type = "copy"
         payload = Path(sys.argv[0]).read_bytes()
     else:
+        pyz_type = "build"
         payload = build_pyz()
-
+    storage.save_event(
+        "server/response",
+        path=handler.path,
+        pyz_type=pyz_type,
+        client=handler.get_client(),
+    )
     handler.send_response(200)
     handler.add_cors_headers()
     handler.send_header("Content-Type", "application/octet-stream")

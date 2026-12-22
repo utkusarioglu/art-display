@@ -1,6 +1,7 @@
 from http.server import ThreadingHTTPServer
 from app_config.config import AppConfig, config
 from app_server.handler import HttpHandler
+from app_storage.storage import storage
 
 
 def serve_forever(config: AppConfig):
@@ -12,3 +13,5 @@ def serve_forever(config: AppConfig):
         server.serve_forever()
     except KeyboardInterrupt:
         print("Closing…")
+        storage.save_event("runtime/shutdown", host_port=host_port)
+        print("Done.")

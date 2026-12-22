@@ -1,8 +1,6 @@
 from pathlib import Path
 from app_config.config import config
-from app_storage.db import Db
 import os
-import hashlib
 
 
 class ObjectStore:

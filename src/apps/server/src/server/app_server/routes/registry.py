@@ -4,7 +4,7 @@ from app_server.routes.art.random import get_art_random
 from app_server.routes.art.details import get_art_details
 from app_server.routes.sql.sql import (
     get_sql_all_object,
-    get_sql_all_logs,
+    get_sql_all_events,
     get_sql_all_image,
     get_sql_all_view,
 )
@@ -40,7 +40,7 @@ ROUTES: RouteSpecDict = {
     "/api/sql/object/all": {
         "GET": get_sql_all_object,
     },
-    "/api/sql/logs/all": {
-        "GET": get_sql_all_logs,
+    "/api/sql/events/all": {
+        "GET": get_sql_all_events,
     },
 }

@@ -11,13 +11,17 @@ def get_object(handler: RequestHandlerInterface, query):
         handler.send_response(404)
         handler.end_headers()
         return
-
+    storage.save_event(
+        "server/response",
+        path=handler.path,
+        key=key,
+        client=handler.get_client(),
+    )
     handler.send_response(200)
     handler.add_cors_headers()
+    # TODO why image/jpg? this should be read from the db
     handler.send_header("Content-Type", "image/jpg")
     handler.send_header("Content-Length", str(len(img)))
     handler.end_headers()
 
     handler.wfile.write(img)
-    # with storage.get_image(key) as file:
-    #   shutil.copyfileobj(img, handler.wfile, length=64 * 1024)

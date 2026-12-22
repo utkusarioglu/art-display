@@ -19,7 +19,8 @@ def get_art_random(handler: RequestHandlerInterface, query):
     try_no = 1
     while not success:
         try:
-            time.sleep(1)
+            if try_no > 1:
+                time.sleep(1)
             try_no += 1
             artwork = ArtLibrary().get_random_work(
                 {"screen_size": screen_size},
@@ -29,7 +30,13 @@ def get_art_random(handler: RequestHandlerInterface, query):
             print("Fail:", try_no, e)
 
     payload = json.dumps(artwork.to_client(HOST)).encode("utf-8")
-    storage.log_view(artwork.artwork_client.image_id, handler.get_client())
+    storage.save_event(
+        "server/response",
+        path=handler.path,
+        image_id=artwork.artwork_client.image_id,
+        client=handler.get_client(),
+        try_no=try_no,
+    )
     handler.send_response(200)
     handler.add_cors_headers()
     handler.send_header("Content-Type", "application/json")

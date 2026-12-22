@@ -4,7 +4,7 @@ import json
 
 
 def get_sql_all_object(handler: RequestHandlerInterface, query):
-    images = storage.get_all_object()
+    images = storage.get_all("objects")
     payload = json.dumps(images).encode("utf-8")
     handler.send_response(200)
     handler.add_cors_headers()
@@ -15,7 +15,7 @@ def get_sql_all_object(handler: RequestHandlerInterface, query):
 
 
 def get_sql_all_image(handler: RequestHandlerInterface, query):
-    images = storage.get_all_image_details()
+    images = storage.get_all("image/details")
     payload = json.dumps(images).encode("utf-8")
     handler.send_response(200)
     handler.add_cors_headers()
@@ -25,8 +25,8 @@ def get_sql_all_image(handler: RequestHandlerInterface, query):
     handler.wfile.write(payload)
 
 
-def get_sql_all_logs(handler: RequestHandlerInterface, query):
-    logs = storage.get_all_logs()
+def get_sql_all_events(handler: RequestHandlerInterface, query):
+    logs = storage.get_all("events")
     payload = json.dumps(logs).encode("utf-8")
     handler.send_response(200)
     handler.add_cors_headers()
@@ -37,7 +37,7 @@ def get_sql_all_logs(handler: RequestHandlerInterface, query):
 
 
 def get_sql_all_view(handler: RequestHandlerInterface, query):
-    logs = storage.get_all_views()
+    logs = storage.get_all("views")
     payload = json.dumps(logs).encode("utf-8")
     handler.send_response(200)
     handler.add_cors_headers()

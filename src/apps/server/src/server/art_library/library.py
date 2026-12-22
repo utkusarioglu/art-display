@@ -1,6 +1,6 @@
 from app_config.config import config
 from art_library.plugin import IPlugin
-from art_library.artwork import ArtworkNew, ArtworkSaved
+from art_library.artwork import ArtworkSaved
 import random
 from art_library.sources.picsum.picsum import Picsum
 from art_library.sources.art_search.art_search import ArtSearch
@@ -60,7 +60,7 @@ class ArtLibrary:
             raise ValueError(
                 f"Image too small for current screen ({screen_size}) => {[artwork.width, artwork.height]}"
             )
-        storage.log_entry("art/random", artwork.image_id)
+        storage.save_event("artwork/random", image_id=artwork.image_id)
         artwork = LibraryArtwork(
             artwork_client=artwork,
             details_url_pathname=f"/details/{artwork.image_id}",
@@ -69,7 +69,6 @@ class ArtLibrary:
         return artwork
 
     def get_artwork_details(self, image_id: str) -> LibraryArtworkDetails:
-        rows = storage.get_image_details(image_id)
-        assert rows, "Image details must exist"
-        assert len(rows) == 1, "Only one image detail should return"
-        return LibraryArtworkDetails(rows[0], image_id=image_id)
+        details = storage.get_image_details(image_id)
+        assert details, "Image details must exist"
+        return LibraryArtworkDetails(details, image_id=image_id)
