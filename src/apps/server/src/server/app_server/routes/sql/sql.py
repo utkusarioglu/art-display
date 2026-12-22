@@ -5,7 +5,10 @@ from html import escape
 
 
 def get_sql(handler: RequestHandlerInterface, query):
-    name = query["name"][0]
+    name = query.get("name", None)
+    if not name:
+        return get_sql_examples(handler, query)
+    name = name[0]
     params = query.get("param", None)
     if params is None:
         parsed_params = None
@@ -13,7 +16,7 @@ def get_sql(handler: RequestHandlerInterface, query):
         parsed_params = []
         for param in params:
             parsed_params.append(json.loads(param))
-    result = storage.db.db.execute_many(
+    result = storage.db.sql.execute_many(
         [
             (name, parsed_params, True),
         ]

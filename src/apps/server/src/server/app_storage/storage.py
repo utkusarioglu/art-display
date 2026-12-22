@@ -3,6 +3,7 @@ from app_config.config import config, AppConfig
 from app_storage.object.object import ObjectStore
 from app_storage.db.db import Db
 from app_storage.types import EventTypes
+from app_storage.decorators import only_one, at_least_one, not_none
 
 
 class Storage:
@@ -19,6 +20,7 @@ class Storage:
     def get_object(self, key: str) -> bytes:
         return self.store.read(key)
 
+    @not_none
     def get_all(self, type: str):
         match type:
             case "objects":
@@ -35,16 +37,13 @@ class Storage:
     def save_event(self, event_type: EventTypes, **details):
         self.db.save_event(event_type, details)
 
-    def get_image_details(self, image_id: str) -> dict:
-        details = self.db.get_image_details(image_id)
-        assert details
-        assert len(details) == 1
-        return details[0]
+    @only_one
+    def get_image_details(self, image_id: str):
+        return self.db.get_image_details(image_id)
 
+    @at_least_one
     def get_image_of_source(self, source_code: str):
-        image = self.db.get_image_of_source(source_code)
-        assert len(image) > 0
-        return image
+        return self.db.get_image_of_source(source_code)
 
 
 storage = Storage(config)

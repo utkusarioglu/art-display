@@ -13,5 +13,5 @@ def serve_forever(config: AppConfig):
         server.serve_forever()
     except KeyboardInterrupt:
         print("Closing…")
-        storage.save_event("runtime/shutdown", host_port=host_port)
+        storage.save_event("runtime/shutdown")
         print("Done.")
