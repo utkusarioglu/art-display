@@ -8,7 +8,7 @@ export const App = () => {
     <Switch>
       <Route path="/" component={ArtworkRoute} />
       <Route path="/details/:imageId?" component={DetailsRoute} />
-      <Route component={Route404} />
+      {/* <Route component={Route404} /> */}
     </Switch>
   );
 };
