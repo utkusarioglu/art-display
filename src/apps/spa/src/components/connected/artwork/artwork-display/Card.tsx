@@ -11,8 +11,10 @@ export const ArtworkDetailsCard: FC<ArtworkDetailsCardProps> = ({
   artist,
   title,
   dateString,
-}) =>
-  artist !== undefined ? (
+}) => {
+  if (artist === undefined) return null;
+
+  return (
     <div className={style.card}>
       {title !== undefined ? <h1 className={style.heading}>{title}</h1> : null}
       {artist !== undefined ? (
@@ -22,4 +24,5 @@ export const ArtworkDetailsCard: FC<ArtworkDetailsCardProps> = ({
         <h2 className={style.heading}>{dateString}</h2>
       )}
     </div>
-  ) : null;
+  );
+};

@@ -14,12 +14,40 @@ const ankiFront = (val: string) =>
 - url: ${val}
 `.trim();
 
-const ankiBack = (val: string) =>
-  `
-:::artwork
-# title
-${val}
-`.trim();
+type AnkiBack = UseArtworkDetailsResolved["artwork"];
+// {
+//   name: string;
+//   artist: string;
+//   creationDate: string;
+//   style: string;
+//   genre: string;
+//   dimensions: string;
+// }
+
+const ankiBack = ({
+  title,
+  artist,
+  origin,
+  currentLocation,
+  description,
+  dateStr,
+  artType,
+}: AnkiBack) =>
+  [
+    ":::dl",
+    ...[
+      ["Name", title],
+      ["Artist", artist],
+      ["Origin", origin],
+      ["Creation Date", dateStr],
+      ["Current Location", currentLocation],
+      ["Description", description],
+      ["Art Type", artType],
+      // ["Source", sourceCode],
+    ]
+      .filter(([_, v]) => !!v)
+      .map(([n, v]) => `# ${n}\n${v}\n`),
+  ].join("\n");
 
 interface DetailsProps {
   imageId: string | undefined;
@@ -27,7 +55,6 @@ interface DetailsProps {
 
 export const Details: FC<DetailsProps> = ({ imageId }) => {
   const details = useArtworkDetails(imageId);
-
   return (
     <div className={style.container}>
       <DetailsContent details={details} />
@@ -89,13 +116,18 @@ const DetailsArtwork: FC<UseArtworkDetailsResolved> = ({ artwork }) => {
       <button
         className={[style.button, style.buttonSecondary].join(" ")}
         onClick={() => {
-          navigator.share({
-            title: ankiFront(artwork.imageUrl),
-            text: ankiBack(artwork.title),
-          });
+          navigator.clipboard.writeText(ankiFront(artwork.imageUrl));
         }}
       >
-        Anki ↗
+        Anki Front ⧉
+      </button>
+      <button
+        className={[style.button, style.buttonSecondary].join(" ")}
+        onClick={() => {
+          navigator.clipboard.writeText(ankiBack(artwork));
+        }}
+      >
+        Anki Back ⧉
       </button>
       <button
         className={[style.button, style.buttonSecondary].join(" ")}
