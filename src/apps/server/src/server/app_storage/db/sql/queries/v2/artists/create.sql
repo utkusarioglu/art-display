@@ -1,7 +1,7 @@
 CREATE TABLE IF NOT EXISTS "artists" (
   "artist_id" INTEGER PRIMARY KEY
-  , "full_name" TEXT NOT NULL
   , "created_at" DATE DEFAULT CURRENT_TIMESTAMP
+  , "full_name" TEXT NOT NULL
 )
 ;
 

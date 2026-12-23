@@ -4,7 +4,6 @@ FILE=art.pyz
 URL="192.168.1.151:5000/app/pyz"
 START="localhost:5000"
 
-
 function move_mouse {
   # This ensures that the mouse cursor is hidden in kiosk mode
   echo "Starting mouse move for every 10seconds"
@@ -53,7 +52,6 @@ function main {
         sleep 5
         start_app pull
         ;;
-      # TODO This one has no route in the server
       43)
         echo "Starting…"
         start_app start
@@ -75,7 +73,7 @@ function main {
         ;;
       61)
         echo "Shutting Down…"
-        /usr/sbin/shutdown
+        /usr/sbin/shutdown now
         exit 0
         ;;
       *)
@@ -85,12 +83,11 @@ function main {
   done
 }
 
+# Will pull the latest version. requires running server
+exit_status=41
 if [ "$1" == "start-only" ]; then
   # Will not pull, it will use the local file
   exit_status=43
-else
-  # Will pull the latest version. requires running server
-  exit_status=41
 fi
 
 main

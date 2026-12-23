@@ -20,18 +20,20 @@ class Db:
 
     def get_all_of_event_type(self, event_type):
         return self.sql.execute_many(
-            [("v2/events/select_type", [{"event_type": event_type}], True)]
+            [("v2/events/select_type", lambda _: [{"event_type": event_type}], True)]
         )["v2/events/select_type"][0]
 
     def save_source(self, metadata: dict) -> None:
         self.sql.execute_one(
             "v2/sources/insert",
-            [metadata],
+            lambda _: [metadata],
             None,
         )
 
     def get_image_details(self, image_id: str) -> list[dict] | None:
-        return self.sql.execute_one("image/details", [{"image_id": image_id}], True)
+        return self.sql.execute_one(
+            "image/details", lambda _: [{"image_id": image_id}], True
+        )
 
     def save_artist(
         self,
@@ -39,7 +41,7 @@ class Db:
         # full_name: str, source_code: str, artist_id_of_source: str | None
     ):
         a = self.sql.execute_one(
-            "v2/artists/insert", [{"full_name": n.full_name}], True
+            "v2/artists/insert", lambda _: [{"full_name": n.full_name}], True
         )
         assert a
         a = a[0]
@@ -48,7 +50,7 @@ class Db:
 
         self.sql.execute_one(
             "v2/artist_source_assoc/insert",
-            [
+            lambda _: [
                 {
                     "source_code": n.source_code,
                     "artist_id": artist_id,
@@ -64,7 +66,7 @@ class Db:
             [
                 (
                     "v2/events/insert",
-                    [
+                    lambda _: [
                         {
                             "event_type": event_type,
                             "details": details_sanitized,
@@ -77,12 +79,12 @@ class Db:
 
     def get_image_of_source(self, source_code: str):
         return self.sql.execute_many(
-            [("image/of_source", [{"source_code": source_code}], True)]
+            [("image/of_source", lambda _: [{"source_code": source_code}], True)]
         )["image/of_source"][0]
 
     def save_image(self, artwork: ArtworkNew) -> str:
         o = self.sql.execute_many(
-            [("object/insert", [dict(artwork.to_object_store())], True)]
+            [("object/insert", lambda _: [dict(artwork.to_object_store())], True)]
         )
         o = o["object/insert"][0]
         assert o, "Db call should have returned a fetchall"
@@ -101,7 +103,7 @@ class Db:
             [
                 (
                     "image/insert",
-                    image_insert_params,
+                    lambda _: image_insert_params,
                     True,
                 )
             ]

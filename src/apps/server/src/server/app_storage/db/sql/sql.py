@@ -14,10 +14,15 @@ INIT_SQL: list[ExecuteManyItem] = [
     ("object/create", None, None),
     ("image/create", None, None),
     ("v2/events/create", None, None),
-    ("v2/artists/create", None, None),
     ("v2/sources/create", None, None),
+    ("v2/artists/create", None, None),
     ("v2/artist_source_assoc/create", None, None),
     ("v2/artist_artist_assoc/create", None, None),
+    ("v2/artwork/create", None, None),
+    ("v2/artwork_source_assoc/create", None, None),
+    ("v2/artwork_artist_assoc/create", None, None),
+    ("v2/artwork_object_assoc/create", None, None),
+    ("v2/objects/create", None, None),
 ]
 
 
@@ -43,8 +48,9 @@ class Sql:
         self,
         cursor: sqlite3.Cursor,
         name: SqlName,
-        params: SqlParams,
+        params_cb: SqlParams,
         fetch_with: SqlFetchWith,
+        params_context: dict,
     ):
         if fetch_with == None:
             factory = None
@@ -57,25 +63,27 @@ class Sql:
         if factory:
             cursor.row_factory = factory
         sql = self.get_sql(name)
-        if params is None:
+        if params_cb is None:
             cursor.execute(sql)
-        elif len(params) == 1:
-            cursor.execute(sql, params[0])
         else:
-            cursor.executemany(sql, params)
+            params = params_cb(params_context)
+            if len(params) == 1:
+                cursor.execute(sql, params[0])
+            else:
+                cursor.executemany(sql, params)
         if factory:
             return cursor.fetchall()
 
     def execute_one(
         self,
         name: SqlName,
-        params: SqlParams,
+        params_cb: SqlParams,
         fetch_with: SqlFetchWith,
     ):
         cursor = self.connection.cursor()
         try:
             cursor.execute("BEGIN")
-            result = self.__execute_one(cursor, name, params, fetch_with)
+            result = self.__execute_one(cursor, name, params_cb, fetch_with, {})
             cursor.execute("COMMIT")
             return result
         except Exception:
@@ -91,10 +99,16 @@ class Sql:
         cursor = self.connection.cursor()
         try:
             cursor.execute("BEGIN")
-            for name, params, fetch_with in list:
+            for name, params_cb, fetch_with in list:
                 response.setdefault(name, [])
                 response[name].append(
-                    self.__execute_one(cursor, name, params, fetch_with)
+                    self.__execute_one(
+                        cursor,
+                        name,
+                        params_cb,
+                        fetch_with,
+                        response,
+                    )
                 )
             cursor.execute("COMMIT")
         except Exception:

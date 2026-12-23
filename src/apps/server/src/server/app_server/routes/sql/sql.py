@@ -56,6 +56,10 @@ EXAMPLES = [
         "All <code>artwork/random</code> events",
         '/sql?name=v2/events/select_type&param={"event_type":"artwork/random"}',
     ),
+    (
+        "All sqlite tables",
+        '/sql?name=v2/sqlite/of_type&param={"type":"table"}',
+    ),
 ]
 
 

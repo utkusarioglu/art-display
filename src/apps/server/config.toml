@@ -7,8 +7,8 @@ enable_sys_routes = true
 enable_app_routes = true
 
 [storage]
-objects_path = "d:/art-display5/objects"
-db_path = "d:/art-display5/art.sql"
+objects_path = "d:/art-display/objects"
+db_path = "d:/art-display/art.sql"
 
 [art_library]
 sources = [
