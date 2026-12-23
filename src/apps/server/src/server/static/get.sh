@@ -1,7 +1,7 @@
 #!/env/bin/bash
 
 FILE=art.pyz
-URL="192.168.1.151:5000/get/pyz"
+URL="192.168.1.151:5000/app/pyz"
 START="localhost:5000"
 
 
