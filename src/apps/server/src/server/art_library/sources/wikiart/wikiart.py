@@ -134,14 +134,13 @@ class WikiArt(PluginCommon, IPlugin):
 
         img = self._get_image(artwork.image)
         author = artist.artistName
-        if author is not None:
-            artist_id = self._save_new_artist(
-                ArtistNew(
-                    full_name=author,
-                    source_code="wikiart",
-                    artist_id_of_source=None,
-                )
+        artist_id = self._save_new_artist(
+            ArtistNew(
+                full_name=author,
+                source_code="wikiart",
+                artist_id_of_source=None,
             )
+        )
         artwork = ArtworkNew(
             artist_id=artist_id,
             source_artwork_id=artwork.id,

@@ -5,6 +5,7 @@ from abc import abstractmethod, ABC
 from art_library.artwork import ArtworkNew, ArtworkSaved
 from art_library.artist import ArtistNew
 from app_storage.storage import storage
+from art_library.contants import UNKNOWN_ARTIST
 
 
 class SourceMetadata(TypedDict):
@@ -29,6 +30,7 @@ class IPlugin(ABC):
 
 
 class PluginCommon(IPlugin):
+    UNKNOWN_ARTIST = UNKNOWN_ARTIST
 
     def _get_image(self, download_url: str):
         img = requests.get(download_url)

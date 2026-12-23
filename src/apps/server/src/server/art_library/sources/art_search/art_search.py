@@ -59,15 +59,14 @@ class ArtSearch(PluginCommon, IPlugin):
 
             img = self._get_image(download_url)
 
-            author = artwork.get("author", "UNKNOWN ARTIST")
-            if author is not None:
-                artist_id = self._save_new_artist(
-                    ArtistNew(
-                        full_name=author,
-                        source_code="art_search",
-                        artist_id_of_source=None,
-                    )
+            author = artwork.get("author", self.UNKNOWN_ARTIST)
+            artist_id = self._save_new_artist(
+                ArtistNew(
+                    full_name=author,
+                    source_code="art_search",
+                    artist_id_of_source=None,
                 )
+            )
             artwork = ArtworkNew(
                 artist_id=artist_id,
                 source_artwork_id=artwork["id"],
