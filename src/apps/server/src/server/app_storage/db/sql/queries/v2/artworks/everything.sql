@@ -1,0 +1,15 @@
+SELECT * 
+FROM "artworks"
+JOIN "artwork_artist_assoc" 
+  ON "artwork_artist_assoc"."artwork_id" = "artworks"."artwork_id"
+JOIN "artists"
+  ON "artwork_artist_assoc"."artist_id" = "artists"."artist_id"
+JOIN "artwork_object_assoc"
+  ON "artwork_object_assoc"."artwork_id" = "artworks"."artwork_id"
+JOIN "objects"
+  ON "artwork_object_assoc"."object_id" = "objects"."object_id"
+JOIN "artwork_source_assoc"
+  ON "artwork_source_assoc"."artwork_id" = "artworks"."artwork_id"
+JOIN "sources"
+  ON "artwork_source_assoc"."source_id" = "sources"."source_id"
+;

@@ -6,7 +6,7 @@ from PIL import Image, ImageStat
 from io import BytesIO
 
 
-class ArtworkTable(TypedDict):
+class ImageTable(TypedDict):
     download_url: str
     source_url: Union[str, None]
     source_code: str
@@ -101,12 +101,14 @@ class ArtworkSaved:
 
 @dataclass
 class ArtworkNew:
-    download_url: str
-    source_url: Union[str, None]
+    artist_id: str
+    source_artwork_id: str
+    source_download_url: str
+    source_page_url: Union[str, None]
     source_code: str
     artist: Union[str, None]
     title: Union[str, None]
-    origin: Union[str, None]
+    creation_location: Union[str, None]
     description: Union[str, None]
     start_date: Union[int, None]
     completion_date: Union[int, None]
@@ -135,10 +137,11 @@ class ArtworkNew:
             self.height = height
             self.brightness = ImageStat.Stat(image.convert("L")).mean[0]
 
-    def to_image_table(self) -> ArtworkTable:
+    # OBSOLETE
+    def to_image_table(self) -> ImageTable:
         return {
-            "download_url": self.download_url,
-            "source_url": self.source_url,
+            "download_url": self.source_download_url,
+            "source_url": self.source_page_url,
             "source_code": self.source_code,
             "artist": self.artist,
             "title": self.title,
@@ -148,15 +151,41 @@ class ArtworkNew:
             "width": self.width,
             "height": self.height,
             "current_location": self.current_location,
-            "origin": self.origin,
+            "origin": self.creation_location,
             "art_type": self.art_type,
         }
 
-    def to_object_store(self) -> ArtworkObject:
+    def to_artworks_table(self):
+        return {
+            "title": self.title,
+            "description": self.description,
+            "start_date": self.start_date,
+            "completion_date": self.completion_date,
+            "width": self.width,
+            "height": self.height,
+            "current_location": self.current_location,
+            "creation_location": self.creation_location,
+            "art_type": self.art_type,
+        }
+
+    def to_artwork_source_assoc_table(self):
+        return {
+            "source_code": self.source_code,
+            "source_artwork_id": self.source_artwork_id,
+            "source_download_url": self.source_download_url,
+            "source_page_url": self.source_page_url,
+        }
+
+    def to_objects_table(self) -> ArtworkObject:
         return {
             "content_type": self.content_type,
             "size": self.size,
             "extname": self.extname,
             "hash": self.hash,
             "brightness": self.brightness,
+        }
+
+    def to_artwork_artist_assoc_table(self):
+        return {
+            "artist_id": self.artist_id,
         }

@@ -5,7 +5,13 @@ import os
 from importlib.resources import files
 import threading
 from typing import Any
-from app_storage.db.types import ExecuteManyItem, SqlFetchWith, SqlParams, SqlName
+from app_storage.db.types import (
+    ExecuteManyItem,
+    SqlFetchWith,
+    SqlParams,
+    SqlName,
+    SqlParamsStatic,
+)
 from app_storage.db.factories import dict_factory
 
 SQL = files("app_storage.db.sql.queries")
@@ -18,7 +24,7 @@ INIT_SQL: list[ExecuteManyItem] = [
     ("v2/artists/create", None, None),
     ("v2/artist_source_assoc/create", None, None),
     ("v2/artist_artist_assoc/create", None, None),
-    ("v2/artwork/create", None, None),
+    ("v2/artworks/create", None, None),
     ("v2/artwork_source_assoc/create", None, None),
     ("v2/artwork_artist_assoc/create", None, None),
     ("v2/artwork_object_assoc/create", None, None),
@@ -49,8 +55,8 @@ class Sql:
         cursor: sqlite3.Cursor,
         name: SqlName,
         params_cb: SqlParams,
-        fetch_with: SqlFetchWith,
         params_context: dict,
+        fetch_with: SqlFetchWith,
     ):
         if fetch_with == None:
             factory = None
@@ -77,13 +83,20 @@ class Sql:
     def execute_one(
         self,
         name: SqlName,
-        params_cb: SqlParams,
+        params__static: SqlParamsStatic | None,
         fetch_with: SqlFetchWith,
     ):
         cursor = self.connection.cursor()
+        params_cb = None if params__static is None else lambda _: params__static
         try:
             cursor.execute("BEGIN")
-            result = self.__execute_one(cursor, name, params_cb, fetch_with, {})
+            result = self.__execute_one(
+                cursor,
+                name,
+                params_cb,
+                {},
+                fetch_with,
+            )
             cursor.execute("COMMIT")
             return result
         except Exception:
@@ -106,13 +119,14 @@ class Sql:
                         cursor,
                         name,
                         params_cb,
-                        fetch_with,
                         response,
+                        fetch_with,
                     )
                 )
             cursor.execute("COMMIT")
         except Exception:
             if self.connection.in_transaction:
+                print("ROLLING BACK TRANSACTION")
                 cursor.execute("ROLLBACK")
             raise
         finally:

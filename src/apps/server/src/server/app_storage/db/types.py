@@ -4,7 +4,8 @@ import sqlite3
 SqlFactory = Callable[[sqlite3.Cursor, tuple], dict]
 
 SqlName = str
-SqlParamsOld = Union[list[dict[str, Any]], None]
+SqlParamsStatic = list[dict[str, Any]]
+
 
 SqlParamsCb = Callable[[dict], list[dict[str, Any]]]
 SqlParams = Union[SqlParamsCb, None]

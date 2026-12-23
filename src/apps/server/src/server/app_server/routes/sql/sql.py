@@ -60,6 +60,10 @@ EXAMPLES = [
         "All sqlite tables",
         '/sql?name=v2/sqlite/of_type&param={"type":"table"}',
     ),
+    (
+        "Everything about every artwork",
+        "/sql?name=v2/artworks/everything",
+    ),
 ]
 
 

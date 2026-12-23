@@ -39,19 +39,19 @@ class PluginCommon(IPlugin):
             "content_type": content_type,
         }
 
-    def _save_new_artist(self, n: ArtistNew):
-        storage.save_artist(n)
+    def _save_new_artist(self, n: ArtistNew) -> str:
+        return storage.save_artist(n)
 
     def _save_new_artwork(self, n: ArtworkNew) -> ArtworkSaved:
         image_id = storage.save_image(n)
         return ArtworkSaved(
-            source_url=n.source_url,
+            source_url=n.source_page_url,
             image_id=image_id,
             object_key=n.object_key,
             source_code=n.source_code,
             artist=n.artist,
             title=n.title,
-            origin=n.origin,
+            origin=n.creation_location,
             description=n.description,
             start_date=n.start_date,
             completion_date=n.completion_date,

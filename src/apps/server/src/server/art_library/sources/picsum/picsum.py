@@ -34,6 +34,7 @@ class Picsum(PluginCommon, IPlugin):
             data = response.json()
             index = random.randrange(0, len(data))
             artwork = data[index]
+            # print("d", artwork)
 
             download_url = artwork.get("download_url")
             assert download_url, "Source url is required"
@@ -41,12 +42,22 @@ class Picsum(PluginCommon, IPlugin):
             img = self._get_image(download_url)
 
             author = artwork.get("author")
+            if author is not None:
+                artist_id = self._save_new_artist(
+                    ArtistNew(
+                        full_name=author,
+                        source_code="picsum",
+                        artist_id_of_source=None,
+                    )
+                )
             artwork = ArtworkNew(
-                download_url=download_url,
-                source_url=artwork.get("url"),
+                artist_id=artist_id,
+                source_artwork_id=artwork["id"],
+                source_download_url=download_url,
+                source_page_url=artwork.get("url"),
                 artist=author,
                 title=None,
-                origin=None,
+                creation_location=None,
                 description=None,
                 start_date=None,
                 completion_date=None,
@@ -56,14 +67,6 @@ class Picsum(PluginCommon, IPlugin):
                 image=img["image"],
                 content_type=img["content_type"],
             )
-            if author is not None:
-                self._save_new_artist(
-                    ArtistNew(
-                        full_name=author,
-                        source_code="picsum",
-                        artist_id_of_source=None,
-                    )
-                )
             return self._save_new_artwork(artwork)
         except Exception as e:
             print("fetch failed", e)

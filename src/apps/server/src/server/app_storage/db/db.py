@@ -26,22 +26,20 @@ class Db:
     def save_source(self, metadata: dict) -> None:
         self.sql.execute_one(
             "v2/sources/insert",
-            lambda _: [metadata],
+            [metadata],
             None,
         )
 
     def get_image_details(self, image_id: str) -> list[dict] | None:
-        return self.sql.execute_one(
-            "image/details", lambda _: [{"image_id": image_id}], True
-        )
+        return self.sql.execute_one("image/details", [{"image_id": image_id}], True)
 
     def save_artist(
         self,
         n: ArtistNew,
         # full_name: str, source_code: str, artist_id_of_source: str | None
-    ):
+    ) -> str:
         a = self.sql.execute_one(
-            "v2/artists/insert", lambda _: [{"full_name": n.full_name}], True
+            "v2/artists/insert", [{"full_name": n.full_name}], True
         )
         assert a
         a = a[0]
@@ -50,7 +48,7 @@ class Db:
 
         self.sql.execute_one(
             "v2/artist_source_assoc/insert",
-            lambda _: [
+            [
                 {
                     "source_code": n.source_code,
                     "artist_id": artist_id,
@@ -59,6 +57,7 @@ class Db:
             ],
             None,
         )
+        return artist_id
 
     def save_event(self, event_type: str, details: Any):
         details_sanitized = json.dumps(details)
@@ -83,8 +82,9 @@ class Db:
         )["image/of_source"][0]
 
     def save_image(self, artwork: ArtworkNew) -> str:
+        print("s2", self.save_image2(artwork))
         o = self.sql.execute_many(
-            [("object/insert", lambda _: [dict(artwork.to_object_store())], True)]
+            [("object/insert", lambda _: [dict(artwork.to_objects_table())], True)]
         )
         o = o["object/insert"][0]
         assert o, "Db call should have returned a fetchall"
@@ -114,3 +114,52 @@ class Db:
         image_id = i[0]["image_id"]
 
         return image_id
+
+    def save_image2(self, artwork: ArtworkNew) -> str:
+        o = self.sql.execute_many(
+            [
+                (
+                    "v2/objects/insert",
+                    lambda _: [
+                        dict(artwork.to_objects_table()),
+                    ],
+                    True,
+                ),
+                (
+                    "v2/artworks/insert",
+                    lambda _: [artwork.to_artworks_table()],
+                    True,
+                ),
+                (
+                    "v2/artwork_object_assoc/insert",
+                    lambda r: [
+                        {
+                            "artwork_id": r["v2/artworks/insert"][0][0]["artwork_id"],
+                            "object_id": r["v2/objects/insert"][0][0]["object_id"],
+                        }
+                    ],
+                    True,
+                ),
+                (
+                    "v2/artwork_source_assoc/insert",
+                    lambda r: [
+                        {
+                            "artwork_id": r["v2/artworks/insert"][0][0]["artwork_id"],
+                            **artwork.to_artwork_source_assoc_table(),
+                        }
+                    ],
+                    True,
+                ),
+                (
+                    "v2/artwork_artist_assoc/insert",
+                    lambda r: [
+                        {
+                            "artwork_id": r["v2/artworks/insert"][0][0]["artwork_id"],
+                            **artwork.to_artwork_artist_assoc_table(),
+                        }
+                    ],
+                    True,
+                ),
+            ]
+        )
+        return "5"

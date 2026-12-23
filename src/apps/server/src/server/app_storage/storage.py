@@ -17,7 +17,7 @@ class Storage:
         self.db.save_source(metadata)
 
     def save_artist(self, n: ArtistNew):
-        self.db.save_artist(n)
+        return self.db.save_artist(n)
 
     def save_image(self, artwork: ArtworkNew) -> str:
         image_id = self.db.save_image(artwork)

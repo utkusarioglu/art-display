@@ -48,7 +48,8 @@ class ArtSearch(PluginCommon, IPlugin):
                 },
             )
             data = response.json()
-            print("d", data)
+            # example:
+            # {'available': 3349, 'number': 1, 'offset': 82, 'artworks': [{'id': 25065832, 'title': 'Bord', 'image': 'https://img.artsearch.io/artworks/bord_anonymous583_1782.webp'}]}
             artworks = data["artworks"]
             artwork_index = random.randrange(0, len(artworks))
             artwork = artworks[artwork_index]
@@ -58,13 +59,23 @@ class ArtSearch(PluginCommon, IPlugin):
 
             img = self._get_image(download_url)
 
-            author = artwork.get("author")
+            author = artwork.get("author", "UNKNOWN ARTIST")
+            if author is not None:
+                artist_id = self._save_new_artist(
+                    ArtistNew(
+                        full_name=author,
+                        source_code="art_search",
+                        artist_id_of_source=None,
+                    )
+                )
             artwork = ArtworkNew(
-                download_url=download_url,
-                source_url=artwork.get("url"),
+                artist_id=artist_id,
+                source_artwork_id=artwork["id"],
+                source_download_url=download_url,
+                source_page_url=artwork.get("url"),
                 artist=author,
                 title=artwork.get("title"),
-                origin=artwork.get("origin"),
+                creation_location=artwork.get("origin"),
                 description=None,
                 start_date=artwork.get("start_date"),
                 completion_date=artwork.get("end_date"),
@@ -74,14 +85,6 @@ class ArtSearch(PluginCommon, IPlugin):
                 image=img["image"],
                 content_type=img["content_type"],
             )
-            if author is not None:
-                self._save_new_artist(
-                    ArtistNew(
-                        full_name=author,
-                        source_code="art_search",
-                        artist_id_of_source=None,
-                    )
-                )
             return self._save_new_artwork(artwork)
         except Exception as e:
             print("fetch failed", e)
