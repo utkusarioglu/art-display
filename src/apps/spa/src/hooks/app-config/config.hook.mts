@@ -12,7 +12,7 @@ export function useAppConfig() {
   });
 
   const submitConfig = async () => {
-    console.log("submit", state.config);
+    console.log("submit", state);
     try {
       const r = await fetch(url, {
         method: "POST",
@@ -23,10 +23,10 @@ export function useAppConfig() {
       });
       switch (r.status) {
         case 200:
-          setState({
+          setState((c) => ({
             state: "sendSuccess",
-            config: await r.text(),
-          });
+            config: c.config,
+          }));
           break;
         case 400:
           setState((c) => ({
