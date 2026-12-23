@@ -27,6 +27,14 @@ class AppConfig:
         server = self.config["server"]
         return server.get("enable_sql_routes", False)
 
+    def get_enable_sys_routes(self):
+        server = self.config["server"]
+        return server.get("enable_sys_routes", False)
+
+    def get_enable_app_routes(self):
+        server = self.config["server"]
+        return server.get("enable_app_routes", False)
+
     def get_server_port(self) -> int:
         server = self.config["server"]
         return int(server["port"])

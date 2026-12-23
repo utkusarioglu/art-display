@@ -7,9 +7,13 @@ from app_server.routes.spa.spa import get_spa
 from app_server.routes.get.pyz import get_pyz
 from app_server.routes.get.pull import get_app_pull
 from app_server.routes.get.get import get_sh
+from app_server.routes.sys.sys import get_reboot, get_shutdown
+from app_server.routes.app.config import get_app_config, post_app_config
 from app_config.config import config
 
 ENABLE_SQL_ROUTES = config.get_enable_sql_routes()
+ENABLE_SYS_ROUTES = config.get_enable_sys_routes()
+ENABLE_APP_ROUTES = config.get_enable_app_routes()
 
 
 ROUTES: RouteSpecDict = {
@@ -19,15 +23,6 @@ ROUTES: RouteSpecDict = {
     "/object": {
         "GET": get_object,
     },
-    "/app": {
-        "GET": get_sh,
-    },
-    "/app/pyz": {
-        "GET": get_pyz,
-    },
-    "/app/pull": {
-        "GET": get_app_pull,
-    },
     "/api/art/random": {
         "GET": get_art_random,
     },
@@ -36,10 +31,43 @@ ROUTES: RouteSpecDict = {
     },
     **(
         {
+            "/get": {
+                "GET": get_sh,
+            },
+            "/get/pyz": {
+                "GET": get_pyz,
+            },
+            "/pull/app": {
+                "GET": get_app_pull,
+            },
+            "/api/app/config": {
+                "GET": get_app_config,
+                "POST": post_app_config,
+            },
+        }
+        if ENABLE_APP_ROUTES
+        else {}
+    ),
+    **(
+        {
+            "/sys/reboot": {
+                "GET": get_reboot,
+            },
+            "/sys/shutdown": {
+                "GET": get_shutdown,
+            },
+        }
+        if ENABLE_SYS_ROUTES
+        else {}
+    ),
+    **(
+        {
             "/sql": {
                 "GET": get_sql,
             },
-            "/sql/examples": {"GET": get_sql_examples},
+            "/sql/examples": {
+                "GET": get_sql_examples,
+            },
         }
         if ENABLE_SQL_ROUTES
         else {}

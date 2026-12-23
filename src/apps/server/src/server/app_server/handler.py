@@ -43,6 +43,16 @@ class HttpHandler(RequestHandlerInterface):
             return
         handler(self, url.query)
 
+    def get_body_text(self) -> str | None:
+        content_length = int(self.headers.get("Content-Length", 0))
+        if not content_length:
+            return None
+        body = self.rfile.read(content_length)
+
+        # If you expect text:
+        body_text = body.decode("utf-8")
+        return body_text
+
     def do_GET(self):
         self.do_route("GET")
 

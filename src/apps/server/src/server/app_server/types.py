@@ -13,6 +13,9 @@ class RequestHandlerInterface(BaseHTTPRequestHandler, ABC):
     def get_client(self) -> str:
         pass
 
+    def get_body_text(self) -> str | None:
+        pass
+
 
 QueryParams = dict[str, list[str]]
 RouteHandler = Callable[[RequestHandlerInterface, QueryParams], None]

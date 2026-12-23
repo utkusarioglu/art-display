@@ -1,35 +1,96 @@
 #!/env/bin/bash
 
-move_mouse() {
-  while true; do
-    sleep 10
-    xdotool mousemove 1920 0
-    sleep 1
-    xdotool mousemove 1920 1080
-  done
-}
-
 FILE=art.pyz
-URL="192.168.1.151:5000/app/pyz"
+URL="192.168.1.151:5000/get/pyz"
 START="localhost:5000"
 
-exit_status=42
 
-mouse_move &
+function move_mouse {
+  # This ensures that the mouse cursor is hidden in kiosk mode
+  echo "Starting mouse move for every 10seconds"
+  (
+    flock -n 200 || exit 0
 
-while [ $exit_status -eq 42 ]; do
-  echo "Pulling $URL to $FILE"
-  echo "Starting $START in firefox kiosk"
-  echo "Will interfere with mouse movements to ensure the mouse is hidden"
+    while true; do
+      sleep 10
+      xdotool mousemove 1920 0
+      sleep 1
+      xdotool mousemove 1920 1080
+    done
+  ) 200>/tmp/move_mouse.lock
+}
 
-  wget $URL -O $FILE
 
-  echo "Scheduling firefox kiosk for 20…"
+function start_app {
+  start_mode=${1:="pull"}
+
+  echo "Starting in mode $start_mode…"
+  if [ "$start_mode" == "pull" ]; then
+    echo "Pulling $URL to $FILE"
+    wget $URL -O $FILE
+  fi
+
+  echo "Scheduling firefox kiosk for 5 at $START…"
   bash -c "sleep 5; firefox --kiosk $START" &
 
   echo "Starting server…"
   python3 $FILE
   exit_status=$?
-  echo "Sleeping for 5…"
-  sleep 5
-done
+  echo "Exited with $exit_status"
+}
+
+function main {
+  move_mouse &
+
+  while [ true ]; do
+    case $exit_status in
+      41)
+        echo "Pulling & Starting…"
+        start_app pull
+        ;;
+      42)
+        echo "Pulling & Restarting after 5…"
+        sleep 5
+        start_app pull
+        ;;
+      # TODO This one has no route in the server
+      43)
+        echo "Starting…"
+        start_app start
+        ;;
+      44)
+        echo "Restarting after 5…"
+        sleep 5
+        start_app start
+        ;;
+      60)
+        # You need to do:
+        # visudo
+        # Then include
+        # utkusarioglu ALL=(root) NOPASSWD: /usr/sbin/reboot, /usr/sbin/shutdown
+        # For the reboots and such to work
+        echo "Rebooting…"
+        /usr/sbin/reboot
+        exit 0;
+        ;;
+      61)
+        echo "Shutting Down…"
+        /usr/sbin/shutdown
+        exit 0
+        ;;
+      *)
+        echo "Exiting."
+        exit 0
+    esac
+  done
+}
+
+if [ "$1" == "start-only" ]; then
+  # Will not pull, it will use the local file
+  exit_status=43
+else
+  # Will pull the latest version. requires running server
+  exit_status=41
+fi
+
+main

@@ -3,6 +3,8 @@ host = "0.0.0.0"
 port = 5000
 allowed_origins = ["http://localhost:3000"]
 enable_sql_routes = true
+enable_sys_routes = true
+enable_app_routes = true
 
 [storage]
 objects_path = "d:/art-display5/objects"
