@@ -11,6 +11,13 @@ export function useAppConfig() {
     config: "",
   });
 
+  const updateConfig = (config: string) => {
+    setState({
+      state: "altered",
+      config,
+    });
+  };
+
   const submitConfig = async () => {
     console.log("submit", state);
     try {
@@ -79,6 +86,6 @@ export function useAppConfig() {
     state: state.state,
     config: state.config,
     submitConfig,
-    setState,
+    updateConfig,
   };
 }

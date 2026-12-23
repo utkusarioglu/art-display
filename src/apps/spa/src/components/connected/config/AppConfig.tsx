@@ -6,12 +6,7 @@ import {
 import style from "./config.module.css";
 
 export const AppConfig = () => {
-  const {
-    state,
-    config,
-    submitConfig: update,
-    setState: setConfig,
-  } = useAppConfig();
+  const { state, config, submitConfig, updateConfig } = useAppConfig();
   return (
     <>
       <form className={style.form} onSubmit={(e) => e.preventDefault()}>
@@ -26,10 +21,10 @@ export const AppConfig = () => {
               alert("No value");
               return;
             }
-            setConfig(value);
+            updateConfig(value);
           }}
         />
-        <button className={style.buttonPrimary} onClick={() => update()}>
+        <button className={style.buttonPrimary} onClick={() => submitConfig()}>
           Send
         </button>
       </form>

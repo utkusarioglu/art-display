@@ -4,7 +4,8 @@ export type FetchState =
   | FetchStateSendSuccess
   | FetchStateServerFail
   | FetchStateLoaded
-  | FetchStateUnknown;
+  | FetchStateUnknown
+  | FetchStateAltered;
 
 interface FetchStateUnloaded {
   state: "unloaded";
@@ -13,6 +14,11 @@ interface FetchStateUnloaded {
 
 interface FetchStateLoaded {
   state: "loaded";
+  config: string;
+}
+
+interface FetchStateAltered {
+  state: "altered";
   config: string;
 }
 
