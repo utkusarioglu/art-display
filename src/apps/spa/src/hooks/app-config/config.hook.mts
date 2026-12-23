@@ -11,13 +11,13 @@ export function useAppConfig() {
     config: "",
   });
 
-  const update = async () => {
-    console.log("update");
+  const submitConfig = async () => {
+    console.log("submit", state.config);
     try {
       const r = await fetch(url, {
         method: "POST",
         headers: {
-          "Content-Type": "text/toml",
+          "Content-Type": "application/toml",
         },
         body: state.config,
       });
@@ -78,7 +78,7 @@ export function useAppConfig() {
   return {
     state: state.state,
     config: state.config,
-    update,
-    setConfig: setState,
+    submitConfig,
+    setState,
   };
 }

@@ -6,7 +6,12 @@ import {
 import style from "./config.module.css";
 
 export const AppConfig = () => {
-  const { state, config, update, setConfig } = useAppConfig();
+  const {
+    state,
+    config,
+    submitConfig: update,
+    setState: setConfig,
+  } = useAppConfig();
   return (
     <>
       <form className={style.form} onSubmit={(e) => e.preventDefault()}>
