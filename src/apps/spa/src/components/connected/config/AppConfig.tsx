@@ -1,9 +1,6 @@
 import { useAppConfig } from "../../../hooks/app-config/config.hook.mts";
-import {
-  useAppCalls,
-  useSysCalls,
-} from "../../../hooks/app-n-sys/app-n-sys.mts";
 import style from "./config.module.css";
+import { SysControl, AppControl } from "./AppControls";
 
 export const AppConfig = () => {
   const { state, config, submitConfig, updateConfig } = useAppConfig();
@@ -31,25 +28,5 @@ export const AppConfig = () => {
       <SysControl />
       <AppControl />
     </>
-  );
-};
-
-const SysControl = () => {
-  const { reboot, shutdown } = useSysCalls();
-  return (
-    <div>
-      <button onClick={reboot}>Reboot</button>
-      <button onClick={shutdown}>Shutdown</button>
-    </div>
-  );
-};
-
-const AppControl = () => {
-  const { pullRestart, restart } = useAppCalls();
-  return (
-    <div>
-      <button onClick={restart}>Pull & Restart</button>
-      <button onClick={pullRestart}>Restart</button>
-    </div>
   );
 };
