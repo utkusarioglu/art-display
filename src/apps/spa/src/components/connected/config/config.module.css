@@ -1,0 +1,29 @@
+.form {
+  display: grid;
+  grid-template-rows: 1fr max-content;
+  padding: 1rem;
+  gap: 1rem;
+}
+
+.textarea {
+  outline: none;
+  resize: none;
+  min-width: 400px;
+  min-height: 400px;
+  background-color: #151515;
+  color: #ccc;
+  padding: 1rem;
+  border: 1px solid #ccc;
+}
+
+.buttonPrimary {
+  cursor: pointer;
+  border: 1px solid #ccc;
+  padding: 1rem 1rem;
+  background-color: #0a4a4d;
+  color: #ccc;
+
+  &:hover {
+    background-color: #0d585c;
+  }
+}
