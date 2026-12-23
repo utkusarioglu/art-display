@@ -16,11 +16,7 @@ def get_sql(handler: RequestHandlerInterface, query):
         parsed_params = []
         for param in params:
             parsed_params.append(json.loads(param))
-    result = storage.db.sql.execute_many(
-        [
-            (name, parsed_params, True),
-        ]
-    )
+    result = storage.db.sql.execute_one(name, parsed_params, True)
     storage.save_event(
         "server/response",
         path=handler.path,

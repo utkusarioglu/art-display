@@ -5,6 +5,6 @@ CREATE TABLE IF NOT EXISTS "artist_source_assoc" (
   , "source_id" INTEGER REFERENCES "sources"("source_id")
   , "artist_id" INTEGER REFERENCES "artists"("artist_id")
   -- the id that the source uses for the artist
-  , "artist_id_of_source" TEXT
+  , "source_artist_id" TEXT
 )
 ;

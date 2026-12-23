@@ -19,9 +19,12 @@ class Db:
         return self.sql.execute_one("image/all", None, True)
 
     def get_all_of_event_type(self, event_type):
-        return self.sql.execute_many(
-            [("v2/events/select_type", lambda _: [{"event_type": event_type}], True)]
-        )["v2/events/select_type"][0]
+        return self.sql.execute_one(
+            "v2/events/select_type", [{"event_type": event_type}], True
+        )
+        # return self.sql.execute_many(
+        #     [("v2/events/select_type", lambda _: [{"event_type": event_type}], True)]
+        # )["v2/events/select_type"][0]
 
     def save_source(self, metadata: dict) -> None:
         self.sql.execute_one(
@@ -36,7 +39,7 @@ class Db:
     def save_artist(
         self,
         n: ArtistNew,
-        # full_name: str, source_code: str, artist_id_of_source: str | None
+        # full_name: str, source_code: str, source_artist_id: str | None
     ) -> str:
         a = self.sql.execute_one(
             "v2/artists/insert", [{"full_name": n.full_name}], True
@@ -52,7 +55,7 @@ class Db:
                 {
                     "source_code": n.source_code,
                     "artist_id": artist_id,
-                    "artist_id_of_source": n.artist_id_of_source,
+                    "source_artist_id": n.source_artist_id,
                 }
             ],
             None,
@@ -116,13 +119,11 @@ class Db:
         return image_id
 
     def save_image2(self, artwork: ArtworkNew) -> str:
-        o = self.sql.execute_many(
+        result = self.sql.execute_many(
             [
                 (
                     "v2/objects/insert",
-                    lambda _: [
-                        dict(artwork.to_objects_table()),
-                    ],
+                    lambda _: [dict(artwork.to_objects_table())],
                     True,
                 ),
                 (
@@ -162,4 +163,4 @@ class Db:
                 ),
             ]
         )
-        return "5"
+        return result["v2/artworks/insert"][0][0]["artwork_id"]

@@ -1,7 +1,7 @@
 INSERT INTO "artist_source_assoc" (
   "source_id"
   , "artist_id"
-  , "artist_id_of_source"
+  , "source_artist_id"
 )
 VALUES (
   (
@@ -10,6 +10,6 @@ VALUES (
     WHERE "source_code" = :source_code
   )
   , :artist_id
-  , :artist_id_of_source
+  , :source_artist_id
 )
 ;

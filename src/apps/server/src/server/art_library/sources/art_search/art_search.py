@@ -64,7 +64,7 @@ class ArtSearch(PluginCommon, IPlugin):
                 ArtistNew(
                     full_name=author,
                     source_code="art_search",
-                    artist_id_of_source=None,
+                    source_artist_id=None,
                 )
             )
             artwork = ArtworkNew(

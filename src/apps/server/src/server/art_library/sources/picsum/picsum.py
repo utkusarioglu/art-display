@@ -46,7 +46,7 @@ class Picsum(PluginCommon, IPlugin):
                 ArtistNew(
                     full_name=author,
                     source_code="picsum",
-                    artist_id_of_source=None,
+                    source_artist_id=None,
                 )
             )
             artwork = ArtworkNew(
