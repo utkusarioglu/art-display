@@ -12,12 +12,11 @@ db_path = "d:/art-display/art.sql"
 
 [art_library]
 sources = [
-  #"wikiart:new",
+  "wikiart:new",
   "picsum:new",
-  # "art_search:new",
-  # "wikiart:prev",
-
-  # "picsum:prev",
-  # "art_search:prev",
+  "art_search:new",
+  "wikiart:prev",
+  "picsum:prev",
+  "art_search:prev",
 ]
-# source_weights = [10, 1, 1, 1, 1, 1]
+source_weights = [10, 1, 1, 1, 1, 1]

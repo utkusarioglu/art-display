@@ -17,8 +17,10 @@ from app_storage.db.factories import dict_factory
 SQL = files("app_storage.db.sql.queries")
 
 INIT_SQL: list[ExecuteManyItem] = [
-    ("object/create", None, None),
-    ("image/create", None, None),
+    # ("object/create", None, None),
+    # ("image/create", None, None),
+    ("v2/objects/create", None, None),
+    # ("v2/artworks/create", None, None),
     ("v2/events/create", None, None),
     ("v2/sources/create", None, None),
     ("v2/artists/create", None, None),
@@ -28,7 +30,7 @@ INIT_SQL: list[ExecuteManyItem] = [
     ("v2/artwork_source_assoc/create", None, None),
     ("v2/artwork_artist_assoc/create", None, None),
     ("v2/artwork_object_assoc/create", None, None),
-    ("v2/objects/create", None, None),
+    # ("v2/objects/create", None, None),
 ]
 
 

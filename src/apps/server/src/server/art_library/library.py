@@ -62,10 +62,10 @@ class ArtLibrary:
             raise ValueError(
                 f"Image too small for current screen ({screen_size}) => {[artwork.width, artwork.height]}"
             )
-        storage.save_event("artwork/random", image_id=artwork.image_id)
+        storage.save_event("artwork/random", image_id=artwork.artwork_id)
         artwork = LibraryArtwork(
             artwork_client=artwork,
-            details_url_pathname=f"/details/{artwork.image_id}",
+            details_url_pathname=f"/details/{artwork.artwork_id}",
             image_url_pathname=f"/object?key={artwork.object_key}",
         )
         return artwork

@@ -67,23 +67,24 @@ class ArtSearch(PluginCommon, IPlugin):
                     source_artist_id=None,
                 )
             )
-            artwork = ArtworkNew(
-                artist_id=artist_id,
-                source_artwork_id=artwork["id"],
-                source_download_url=download_url,
-                source_page_url=artwork.get("url"),
-                artist=author,
-                title=artwork.get("title"),
-                creation_location=artwork.get("origin"),
-                description=None,
-                start_date=artwork.get("start_date"),
-                completion_date=artwork.get("end_date"),
-                current_location=None,
-                art_type=art_type,
-                source_code="art_search",
-                image=img["image"],
-                content_type=img["content_type"],
+            return self._save_new_artwork(
+                ArtworkNew(
+                    artist_id=artist_id,
+                    source_artwork_id=artwork["id"],
+                    source_download_url=download_url,
+                    source_page_url=artwork.get("url"),
+                    artist=author,
+                    title=artwork.get("title"),
+                    creation_location=artwork.get("origin"),
+                    description=None,
+                    start_date=artwork.get("start_date"),
+                    completion_date=artwork.get("end_date"),
+                    current_location=None,
+                    art_type=art_type,
+                    source_code="art_search",
+                    image=img["image"],
+                    content_type=img["content_type"],
+                )
             )
-            return self._save_new_artwork(artwork)
         except Exception as e:
             print("fetch failed", e)

@@ -20,7 +20,7 @@ class Storage:
         return self.db.save_artist(n)
 
     def save_image(self, artwork: ArtworkNew) -> str:
-        image_id = self.db.save_image(artwork)
+        image_id = self.db.save_artwork(artwork)
         self.store.save(artwork.object_key, artwork.image)
         return image_id
 
@@ -35,7 +35,7 @@ class Storage:
             case "events":
                 return self.db.get_all_events()
             case "image/details":
-                return self.db.get_all_image_details()
+                return self.db.get_all_artwork_details()
             case "views":
                 return self.db.get_all_of_event_type("view")
             case _:
@@ -46,11 +46,11 @@ class Storage:
 
     @only_one
     def get_image_details(self, image_id: str):
-        return self.db.get_image_details(image_id)
+        return self.db.get_artwork_details(image_id)
 
     @at_least_one
     def get_image_of_source(self, source_code: str):
-        return self.db.get_image_of_source(source_code)
+        return self.db.get_artwork_of_source(source_code)
 
 
 storage = Storage(config)

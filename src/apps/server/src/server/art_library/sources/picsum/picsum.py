@@ -49,23 +49,24 @@ class Picsum(PluginCommon, IPlugin):
                     source_artist_id=None,
                 )
             )
-            artwork = ArtworkNew(
-                artist_id=artist_id,
-                source_artwork_id=artwork["id"],
-                source_download_url=download_url,
-                source_page_url=artwork.get("url"),
-                artist=author,
-                title=None,
-                creation_location=None,
-                description=None,
-                start_date=None,
-                completion_date=None,
-                current_location=None,
-                source_code="picsum",
-                art_type=None,
-                image=img["image"],
-                content_type=img["content_type"],
+            return self._save_new_artwork(
+                ArtworkNew(
+                    artist_id=artist_id,
+                    source_artwork_id=artwork["id"],
+                    source_download_url=download_url,
+                    source_page_url=artwork.get("url"),
+                    artist=author,
+                    title=None,
+                    creation_location=None,
+                    description=None,
+                    start_date=None,
+                    completion_date=None,
+                    current_location=None,
+                    source_code="picsum",
+                    art_type=None,
+                    image=img["image"],
+                    content_type=img["content_type"],
+                )
             )
-            return self._save_new_artwork(artwork)
         except Exception as e:
             print("fetch failed", e)

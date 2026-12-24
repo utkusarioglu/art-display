@@ -33,7 +33,7 @@ def get_art_random(handler: RequestHandlerInterface, query):
     storage.save_event(
         "server/response",
         path=handler.path,
-        image_id=artwork.artwork_client.image_id,
+        image_id=artwork.artwork_client.artwork_id,
         client=handler.get_client(),
         try_no=try_no,
     )

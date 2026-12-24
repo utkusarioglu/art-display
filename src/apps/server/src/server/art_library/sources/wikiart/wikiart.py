@@ -141,21 +141,22 @@ class WikiArt(PluginCommon, IPlugin):
                 source_artist_id=None,
             )
         )
-        artwork = ArtworkNew(
-            artist_id=artist_id,
-            source_artwork_id=artwork.id,
-            source_download_url=artwork.image,
-            source_page_url=source_url,
-            artist=artist.artistName,
-            title=artwork.title,
-            creation_location=artwork.location,
-            description=artwork.description,
-            start_date=None,
-            completion_date=artwork.completitionYear,
-            current_location=None,
-            source_code="wikiart",
-            art_type=None,
-            image=img["image"],
-            content_type=img["content_type"],
+        return self._save_new_artwork(
+            ArtworkNew(
+                artist_id=artist_id,
+                source_artwork_id=artwork.id,
+                source_download_url=artwork.image,
+                source_page_url=source_url,
+                artist=artist.artistName,
+                title=artwork.title,
+                creation_location=artwork.location,
+                description=artwork.description,
+                start_date=None,
+                completion_date=artwork.completitionYear,
+                current_location=None,
+                source_code="wikiart",
+                art_type=None,
+                image=img["image"],
+                content_type=img["content_type"],
+            )
         )
-        return self._save_new_artwork(artwork)

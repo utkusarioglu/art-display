@@ -58,7 +58,7 @@ class ArtworkRandomToClient(
 
 @dataclass
 class ArtworkSaved:
-    image_id: str
+    artwork_id: str
     source_url: Union[str, None]
     source_code: str
     artist: Union[str, None]
@@ -82,7 +82,7 @@ class ArtworkSaved:
     def to_client(self) -> ArtworkClient:
         return {
             # "download_url": self.download_url,
-            "image_id": self.image_id,
+            "image_id": self.artwork_id,
             "source_url": self.source_url,
             "artist": self.artist,
             "title": self.title,
