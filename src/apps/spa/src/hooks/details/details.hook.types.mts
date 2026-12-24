@@ -7,7 +7,7 @@ export interface ArtworkDetailsSchema {
   description: string;
   startDate: number;
   completionDate: number;
-  imageId: string;
+  // imageId: string;
   extname: string;
   sourceUrl: string;
   height: number;
