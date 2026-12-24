@@ -1,8 +1,10 @@
 #!/env/bin/bash
 
-FILE=art.pyz
-URL="192.168.1.151:5000/app/pyz"
-START="localhost:5000"
+PYZ_FILE=art.pyz
+SOURCE_URL="192.168.1.151:5000/app/pyz"
+START_URL="localhost:5000"
+# this is the filename /app/log expects
+LOG_FILE="art.log"
 
 function move_mouse {
   # This ensures that the mouse cursor is hidden in kiosk mode
@@ -25,15 +27,15 @@ function start_app {
 
   echo "Starting in mode $start_mode…"
   if [ "$start_mode" == "pull" ]; then
-    echo "Pulling $URL to $FILE"
-    wget $URL -O $FILE
+    echo "Pulling $SOURCE_URL to $PYZ_FILE"
+    wget $SOURCE_URL -O $PYZ_FILE
   fi
 
-  echo "Scheduling firefox kiosk for 5 at $START…"
-  bash -c "sleep 5; firefox --kiosk $START" &
+  echo "Scheduling firefox kiosk for 5 at $START_URL…"
+  bash -c "sleep 5; firefox --kiosk $START_URL" &
 
   echo "Starting server…"
-  python3 $FILE
+  python3 $PYZ_FILE > $LOG_FILE
   exit_status=$?
   echo "Exited with $exit_status"
 }

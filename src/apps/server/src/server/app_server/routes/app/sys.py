@@ -13,7 +13,7 @@ def get_app_pull_restart(handler: RequestHandlerInterface, query):
         path=handler.path,
         client=handler.get_client(),
     )
-    payload = "OK".encode("utf-8")
+    payload = "PULL_RESTART".encode("utf-8")
     handler.send_response(200)
     handler.add_cors_headers()
     handler.send_header("Content-Type", "text/plain")
@@ -28,7 +28,7 @@ def get_app_restart(handler: RequestHandlerInterface, query):
         path=handler.path,
         client=handler.get_client(),
     )
-    payload = "OK".encode("utf-8")
+    payload = "RESTART".encode("utf-8")
     handler.send_response(200)
     handler.add_cors_headers()
     handler.send_header("Content-Type", "text/plain")

@@ -14,7 +14,7 @@ class WikiArtArtist:
     artistName: str
     url: str
     lastNameFirst: str
-    birthDay: str  # "/Date(-1828051200000)/",
+    birthDay: str  # "/Date(-1828051200000)/"
     deathDay: str
     birthDayAsString: str  # "January 28, 1912"
     deathDayAsString: str  # "January 28, 1912"

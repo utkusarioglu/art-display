@@ -2,6 +2,28 @@ CREATE TABLE IF NOT EXISTS "artists" (
   "artist_id" INTEGER PRIMARY KEY
   , "created_at" DATE DEFAULT CURRENT_TIMESTAMP
   , "full_name" TEXT NOT NULL
+  -- THESE ARE NEW
+  , "date_birth" DATE
+  -- , "date_birth_str" TEXT
+  , "date_death" DATE
+  -- , "date_death_str" TEXT
+  -- image url
+  -- wikipedia url
+  -- dictionaries
+  -- periods
+  -- series
+  , "date_active_years_start" DATE
+  , "date_active_years_end" DATE
+  , "biography" TEXT
+  , "gender" TEXT
+  , "original_name" TEXT
+  -- related artists
+  
+  -- these were suggested by chatgpt
+  -- person, collective, company
+  , "entity_type" TEXT DEFAULT "person"
+  , "location_birth" TEXT
+  , "location_death" TEXT
 )
 ;
 

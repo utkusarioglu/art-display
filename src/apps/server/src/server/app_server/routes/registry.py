@@ -4,12 +4,12 @@ from app_server.routes.art.random import get_art_random
 from app_server.routes.art.details import get_art_details
 from app_server.routes.sql.sql import get_sql, get_sql_examples
 from app_server.routes.spa.spa import get_spa
-from app_server.routes.app.pyz import get_pyz
-from app_server.routes.app.pull import (
+from app_server.routes.app.local import get_pyz, get_log
+from app_server.routes.app.sys import (
     get_app_pull_restart,
     get_app_restart,
 )
-from app_server.routes.app.get import get_sh
+from app_server.routes.app.static import get_sh
 from app_server.routes.sys.sys import get_reboot, get_shutdown
 from app_server.routes.app.config import get_app_config, post_app_config
 from app_config.config import config
@@ -39,6 +39,9 @@ ROUTES: RouteSpecDict = {
             },
             "/app/pyz": {
                 "GET": get_pyz,
+            },
+            "/app/log": {
+                "GET": get_log,
             },
             "/app/pull-restart": {
                 "GET": get_app_pull_restart,

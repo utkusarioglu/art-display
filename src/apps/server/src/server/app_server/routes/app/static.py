@@ -2,7 +2,7 @@ from app_storage.storage import storage
 from app_server.types import RequestHandlerInterface
 from importlib.resources import files
 
-spa = files("static")
+static = files("static")
 
 
 def get_sh(handler: RequestHandlerInterface, query):
@@ -15,4 +15,4 @@ def get_sh(handler: RequestHandlerInterface, query):
     handler.add_cors_headers()
     handler.send_header("Content-Type", "application/octet-stream")
     handler.end_headers()
-    handler.wfile.write(spa.joinpath("get.sh").read_bytes())
+    handler.wfile.write(static.joinpath("get.sh").read_bytes())
