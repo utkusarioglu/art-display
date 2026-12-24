@@ -180,12 +180,16 @@ class ArtworkNew:
             "art_type": self.art_type,
         }
 
-    def to_artwork_source_assoc_table(self):
+    def to_source_meta_table(self):
         return {
-            "source_code": self.source_code,
             "source_artwork_id": self.source_artwork_id,
             "source_download_url": self.source_download_url,
             "source_page_url": self.source_page_url,
+        }
+
+    def to_artwork_source_assoc_table(self):
+        return {
+            "source_code": self.source_code,
         }
 
     def to_objects_table(self) -> ArtworkObject:

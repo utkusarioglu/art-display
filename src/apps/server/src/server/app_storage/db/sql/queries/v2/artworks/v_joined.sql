@@ -13,11 +13,6 @@ CREATE VIEW IF NOT EXISTS artworks_joined_v AS
     , "artworks"."creation_location" AS artwork__creation_location
     , "artworks"."art_type" AS artwork__art_type
 
-    -- artists
-    , "artists"."artist_id" AS artwork__artist__artist_id
-    , "artists"."full_name" AS artwork__artist__full_name
-    , "artists"."created_at" AS artwork__artist__created_at
-
     -- objects
     , "objects"."object_id" AS artwork__object__object_id
     , "objects"."created_at" AS artwork__object__created_at
@@ -27,6 +22,7 @@ CREATE VIEW IF NOT EXISTS artworks_joined_v AS
     , "objects"."hash" AS artwork__object__hash 
     , "objects"."brightness" AS artwork__object__brightness 
     , "objects"."created_at" AS artwork__object__created_at
+    , "objects"."hash" || "objects"."extname" AS artwork__object__object_key
     
     -- artwork source
     , artwork_sources."source_id" AS artwork__source__source_id
@@ -41,12 +37,17 @@ CREATE VIEW IF NOT EXISTS artworks_joined_v AS
     , artwork_source_raw_data."content_type" AS artwork__source_raw_data__content_type
     , artwork_source_raw_data."data_type" AS artwork__source_raw_data__data_type 
     , artwork_source_raw_data."raw_data" AS artwork__source_raw_data__raw_data
+
+    -- artwork source meta
+    , artwork_source_meta.source_download_url AS artwork__source_meta__source_download_url
+    , artwork_source_meta.source_page_url AS artwork__source_meta__source_page_url
+
+    -- artwork artist
+    , "artwork_artist_assoc"."artist_id" AS artwork__artist_id
     
   FROM "artworks"
   JOIN "artwork_artist_assoc" 
     ON "artwork_artist_assoc"."artwork_id" = "artworks"."artwork_id"
-  JOIN "artists"
-    ON "artwork_artist_assoc"."artist_id" = "artists"."artist_id"
   JOIN "artwork_object_assoc"
     ON "artwork_object_assoc"."artwork_id" = "artworks"."artwork_id"
   JOIN "objects"
@@ -59,4 +60,8 @@ CREATE VIEW IF NOT EXISTS artworks_joined_v AS
     ON "artwork_source_raw_data_assoc"."artwork_id" = "artworks"."artwork_id"
   JOIN "source_raw_data" AS artwork_source_raw_data
     ON artwork_source_raw_data."source_raw_data_id" = "artwork_source_raw_data_assoc"."source_raw_data_id"
+  JOIN "artwork_source_meta_assoc"
+    ON "artwork_source_meta_assoc"."artwork_id" = "artworks"."artwork_id"
+  JOIN "source_meta" AS artwork_source_meta
+    ON "artwork_source_meta_assoc"."source_meta_id" = artwork_source_meta."source_meta_id"
   ;

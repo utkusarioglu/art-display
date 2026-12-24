@@ -5,7 +5,7 @@ SELECT
   , "objects"."size"
   , "objects"."brightness"
   , "objects"."hash" || "objects"."extname" AS "object_key"
-  , "artwork_source_assoc"."source_page_url" AS "source_url"
+  , "source_meta"."source_page_url" AS "source_url"
   , "artists"."full_name" AS "artist"
   , "artworks"."title"
   , "artworks"."description"
@@ -31,5 +31,9 @@ JOIN "artwork_source_assoc"
   ON "artwork_source_assoc"."artwork_id" = "artworks"."artwork_id"
 JOIN "sources"
   ON "artwork_source_assoc"."source_id" = "sources"."source_id"
+JOIN "artwork_source_meta_assoc"
+  ON "artwork_source_meta_assoc"."artwork_id" = "artworks"."artwork_id"
+JOIN "source_meta"
+  ON "source_meta"."source_meta_id" = "artwork_source_meta_assoc"."source_meta_id"
 WHERE "sources"."source_code" = :source_code
 ;

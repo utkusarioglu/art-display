@@ -27,10 +27,10 @@ class LibraryArtworkDetails:
         hash = self.payload["artwork__object__hash"]
         extname = self.payload["artwork__object__extname"]
         object_key = f"{hash}{extname}"
+        object_hey = self.payload["artwork__object__object_key"]
         return {
             **self.payload,
-            "image_id": self.image_id,
-            "image_url": f"{host}/object?key={object_key}",
+            "artwork__url": f"{host}/object?key={object_key}",
         }
 
 

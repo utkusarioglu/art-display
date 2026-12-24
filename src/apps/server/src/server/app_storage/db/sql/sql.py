@@ -30,6 +30,8 @@ INIT_SQL: list[ExecuteManyItem] = [
     ("v2/source_raw_data/create", None, None),
     ("v2/artwork_source_raw_data_assoc/create", None, None),
     ("v2/artist_source_raw_data_assoc/create", None, None),
+    ("v2/artwork_source_meta_assoc/create", None, None),
+    ("v2/source_meta/create", None, None),
     ("v2/artworks/v_joined", None, None),
     ("v2/artists/v_joined", None, None),
 ]

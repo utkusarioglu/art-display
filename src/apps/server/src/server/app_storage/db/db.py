@@ -140,6 +140,23 @@ class Db:
                     True,
                 ),
                 (
+                    "v2/source_meta/insert",
+                    lambda _: [artwork.to_source_meta_table()],
+                    True,
+                ),
+                (
+                    "v2/artwork_source_meta_assoc/insert",
+                    lambda r: [
+                        {
+                            "artwork_id": r["v2/artworks/insert"][0][0]["artwork_id"],
+                            "source_meta_id": r["v2/source_meta/insert"][0][0][
+                                "source_meta_id"
+                            ],
+                        }
+                    ],
+                    True,
+                ),
+                (
                     "v2/artwork_source_assoc/insert",
                     lambda r: [
                         {
