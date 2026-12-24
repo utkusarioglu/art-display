@@ -70,7 +70,7 @@ class ArtLibrary:
         )
         return artwork
 
-    def get_artwork_details(self, image_id: str) -> LibraryArtworkDetails:
-        details = storage.get_image_details(image_id)
+    def get_artwork_details(self, artwork_id: str) -> LibraryArtworkDetails:
+        details = storage.get_artwork_details(artwork_id)
         assert details, "Image details must exist"
-        return LibraryArtworkDetails(details, image_id=image_id)
+        return LibraryArtworkDetails(details, image_id=artwork_id)

@@ -24,10 +24,17 @@ class Db:
     def save_source(self, metadata: dict) -> None:
         self.sql.execute_one("v2/sources/insert", [metadata], None)
 
-    def get_artwork_details(self, artwork_id: str) -> list[dict] | None:
+    def get_artwork_n_artist(self, artwork_id: str) -> list[dict] | None:
         return self.sql.execute_one(
-            "v2/artworks/details", [{"artwork_id": artwork_id}], True
+            "v2/artworks/artwork_n_artist_of_artwork_id",
+            [{"artwork_id": artwork_id}],
+            True,
         )
+
+    # def get_artwork_details(self, artwork_id: str) -> list[dict] | None:
+    #     return self.sql.execute_one(
+    #         "v2/artworks/details", [{"artwork_id": artwork_id}], True
+    #     )
 
     def save_source_raw_data(self, raw_data: dict) -> str:
         result = self.sql.execute_one(

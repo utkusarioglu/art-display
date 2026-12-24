@@ -4,9 +4,12 @@ from app_server.routes.art.random import get_art_random
 from app_server.routes.art.details import get_art_details
 from app_server.routes.sql.sql import get_sql, get_sql_examples
 from app_server.routes.spa.spa import get_spa
-from app_server.routes.get.pyz import get_pyz
-from app_server.routes.get.pull import get_app_pull_restart, get_app_restart
-from app_server.routes.get.get import get_sh
+from app_server.routes.app.pyz import get_pyz
+from app_server.routes.app.pull import (
+    get_app_pull_restart,
+    get_app_restart,
+)
+from app_server.routes.app.get import get_sh
 from app_server.routes.sys.sys import get_reboot, get_shutdown
 from app_server.routes.app.config import get_app_config, post_app_config
 from app_config.config import config

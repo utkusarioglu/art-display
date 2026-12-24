@@ -24,8 +24,8 @@ class LibraryArtworkDetails:
     image_id: str
 
     def to_client(self, host: str) -> dict:
-        hash = self.payload["hash"]
-        extname = self.payload["extname"]
+        hash = self.payload["artwork__object__hash"]
+        extname = self.payload["artwork__object__extname"]
         object_key = f"{hash}{extname}"
         return {
             **self.payload,

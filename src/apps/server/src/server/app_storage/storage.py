@@ -49,8 +49,12 @@ class Storage:
         self.db.save_event(event_type, json.dumps(details).encode("utf-8"))
 
     @only_one
-    def get_image_details(self, image_id: str):
-        return self.db.get_artwork_details(image_id)
+    def get_artwork_details(self, artwork_id: str):
+        return self.db.get_artwork_n_artist(artwork_id)
+
+    # @only_one
+    # def get_image_details(self, image_id: str):
+    #     return self.db.get_artwork_details(image_id)
 
     @at_least_one
     def get_image_of_source(self, source_code: str):
