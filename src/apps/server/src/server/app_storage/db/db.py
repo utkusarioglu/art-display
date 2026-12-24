@@ -79,6 +79,11 @@ class Db:
         result = self.sql.execute_many(
             [
                 (
+                    "v2/source_raw_data/insert",
+                    lambda _: [artwork.to_source_raw_data_table()],
+                    True,
+                ),
+                (
                     "v2/objects/insert",
                     lambda _: [dict(artwork.to_objects_table())],
                     True,
@@ -86,6 +91,18 @@ class Db:
                 (
                     "v2/artworks/insert",
                     lambda _: [artwork.to_artworks_table()],
+                    True,
+                ),
+                (
+                    "v2/artwork_source_raw_data_assoc/insert",
+                    lambda r: [
+                        {
+                            "artwork_id": r["v2/artworks/insert"][0][0]["artwork_id"],
+                            "source_raw_data_id": r["v2/source_raw_data/insert"][0][0][
+                                "source_raw_data_id"
+                            ],
+                        }
+                    ],
                     True,
                 ),
                 (

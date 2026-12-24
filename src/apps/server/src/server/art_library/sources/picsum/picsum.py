@@ -29,7 +29,6 @@ class Picsum(PluginCommon, IPlugin):
             data = response.json()
             index = random.randrange(0, len(data))
             artwork = data[index]
-            # print("d", artwork)
 
             download_url = artwork.get("download_url")
             assert download_url, "Source url is required"
@@ -51,7 +50,9 @@ class Picsum(PluginCommon, IPlugin):
             )
             return self._save_new_artwork(
                 ArtworkNew(
-                    source_raw_data_id=source_raw_data_id,
+                    source_raw_data=artwork,
+                    source_raw_data_content_type="application/json",
+                    # source_raw_data_id=source_raw_data_id,
                     artist_id=artist_id,
                     source_artwork_id=artwork["id"],
                     source_download_url=download_url,

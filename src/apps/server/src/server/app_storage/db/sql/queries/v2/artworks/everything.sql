@@ -12,4 +12,8 @@ JOIN "artwork_source_assoc"
   ON "artwork_source_assoc"."artwork_id" = "artworks"."artwork_id"
 JOIN "sources"
   ON "artwork_source_assoc"."source_id" = "sources"."source_id"
+JOIN "artwork_source_raw_data_assoc"
+  ON "artwork_source_raw_data_assoc"."artwork_id" = "artworks"."artwork_id"
+JOIN "source_raw_data"
+  ON "source_raw_data"."source_raw_data_id" = "artwork_source_raw_data_assoc"."source_raw_data_id"
 ;

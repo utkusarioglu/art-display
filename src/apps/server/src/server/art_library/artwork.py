@@ -4,6 +4,7 @@ from dataclasses import dataclass, field
 import hashlib
 from PIL import Image, ImageStat
 from io import BytesIO
+import json
 
 
 class ImageTable(TypedDict):
@@ -101,12 +102,14 @@ class ArtworkSaved:
 
 @dataclass
 class ArtworkNew:
+    source_raw_data: bytes
+    source_raw_data_content_type: str  # application/json text/plain etc
     artist_id: str
     source_artwork_id: str
     source_download_url: str
     source_page_url: Union[str, None]
     source_code: str
-    source_raw_data_id: str
+    # source_raw_data_id: str
     artist: Union[str, None]
     title: Union[str, None]
     creation_location: Union[str, None]
@@ -154,6 +157,14 @@ class ArtworkNew:
             "current_location": self.current_location,
             "origin": self.creation_location,
             "art_type": self.art_type,
+        }
+
+    def to_source_raw_data_table(self):
+        return {
+            "source_code": self.source_code,
+            "content_type": self.source_raw_data_content_type,
+            "data_type": "artwork",
+            "raw_data": json.dumps(self.source_raw_data).encode("utf-8"),
         }
 
     def to_artworks_table(self):
