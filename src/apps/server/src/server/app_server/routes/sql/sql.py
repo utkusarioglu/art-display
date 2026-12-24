@@ -50,7 +50,7 @@ EXAMPLES = [
     ),
     (
         "All <code>artwork/random</code> events",
-        '/sql?name=v2/events/select_type&param={"event_type":"artwork/random"}',
+        '/sql?name=v2/events/of_type&param={"event_type":"artwork/random"}',
     ),
     (
         "All sqlite tables",
@@ -60,6 +60,10 @@ EXAMPLES = [
         "Everything about every artwork",
         "/sql?name=v2/artworks/everything",
     ),
+    (
+        "Everything about every artist",
+        "/sql?name=v2/artists/everything",
+    ),
 ]
 
 
@@ -67,9 +71,9 @@ def __create_a(s: tuple[str, str]) -> str:
     title = s[0]
     url = escape(s[1])
     return f"""<a href="{url}" target="_blank">
-        <div style="background-color: #ddd; margin-bottom: 1em;">
+        <div style="background-color: #ddd; margin-bottom: 1em; padding:0.5em 1em;">
             <h3 style="margin: 0;">{title}</h3>
-            <span>{url}</span>
+            <code>{url}</code>
         </div>
     </a>"""
 
