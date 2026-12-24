@@ -17,23 +17,27 @@ from app_storage.db.factories import dict_factory
 SQL = files("app_storage.db.sql.queries")
 
 INIT_SQL: list[ExecuteManyItem] = [
-    ("v2/objects/create", None, None),
+    # Currently rootless
     ("v2/events/create", None, None),
-    ("v2/sources/create", None, None),
-    ("v2/artists/create", None, None),
-    ("v2/artist_source_assoc/create", None, None),
-    ("v2/artist_artist_assoc/create", None, None),
-    ("v2/artworks/create", None, None),
-    ("v2/artwork_source_assoc/create", None, None),
-    ("v2/artwork_artist_assoc/create", None, None),
-    ("v2/artwork_object_assoc/create", None, None),
-    ("v2/source_raw_data/create", None, None),
-    ("v2/artwork_source_raw_data_assoc/create", None, None),
-    ("v2/artist_source_raw_data_assoc/create", None, None),
-    ("v2/artwork_source_meta_assoc/create", None, None),
-    ("v2/source_meta/create", None, None),
-    ("v2/artworks/v_joined", None, None),
-    ("v2/artists/v_joined", None, None),
+    ("v2/object/objects/create", None, None),
+    # Artist root
+    ("v2/artist/artists/create", None, None),
+    ("v2/artist/artist_source_assoc/create", None, None),
+    ("v2/artist/artist_artist_assoc/create", None, None),
+    ("v2/artist/artist_source_raw_data_assoc/create", None, None),
+    ("v2/artist/artists/v_aggregate", None, None),
+    # Artwork root
+    ("v2/artwork/artworks/create", None, None),
+    ("v2/artwork/artwork_source_assoc/create", None, None),
+    ("v2/artwork/artwork_artist_assoc/create", None, None),
+    ("v2/artwork/artwork_object_assoc/create", None, None),
+    ("v2/artwork/artwork_source_raw_data_assoc/create", None, None),
+    ("v2/artwork/artwork_source_meta_assoc/create", None, None),
+    ("v2/artwork/artworks/v_aggregate", None, None),
+    # Source root
+    ("v2/source/source_raw_data/create", None, None),
+    ("v2/source/source_meta/create", None, None),
+    ("v2/source/sources/create", None, None),
 ]
 
 

@@ -1,4 +1,0 @@
-SELECT * 
-FROM artworks_joined_v AS a
-JOIN artists_joined_v AS t ON t.artist__artist_id = a.artwork__artist_id
-;

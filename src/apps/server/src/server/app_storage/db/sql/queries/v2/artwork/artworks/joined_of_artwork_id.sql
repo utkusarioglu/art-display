@@ -1,3 +1,3 @@
 SELECT * 
-FROM artworks_joined_v
+FROM artworks_agg_v
 WHERE artwork_id = :artwork_id

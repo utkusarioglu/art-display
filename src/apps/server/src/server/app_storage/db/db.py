@@ -8,13 +8,13 @@ class Db:
         self.sql = Sql()
 
     def get_all_object(self):
-        return self.sql.execute_one("v2/objects/all", None, True)
+        return self.sql.execute_one("v2/object/objects/all", None, True)
 
     def get_all_events(self):
         return self.sql.execute_one("v2/events/all", None, True)
 
     def get_all_artwork_details(self):
-        return self.sql.execute_one("v2/artworks/all", None, True)
+        return self.sql.execute_one("v2/artwork/artworks/all", None, True)
 
     def get_all_of_event_type(self, event_type):
         return self.sql.execute_one(
@@ -22,23 +22,18 @@ class Db:
         )
 
     def save_source(self, metadata: dict) -> None:
-        self.sql.execute_one("v2/sources/insert", [metadata], None)
+        self.sql.execute_one("v2/source/sources/insert", [metadata], None)
 
     def get_artwork_n_artist(self, artwork_id: str) -> list[dict] | None:
         return self.sql.execute_one(
-            "v2/artworks/artwork_n_artist_of_artwork_id",
+            "v2/artwork/artworks/artwork_n_artist_of_artwork_id",
             [{"artwork_id": artwork_id}],
             True,
         )
 
-    # def get_artwork_details(self, artwork_id: str) -> list[dict] | None:
-    #     return self.sql.execute_one(
-    #         "v2/artworks/details", [{"artwork_id": artwork_id}], True
-    #     )
-
     def save_source_raw_data(self, raw_data: dict) -> str:
         result = self.sql.execute_one(
-            "v2/source_raw_data/insert",
+            "v2/source/source_raw_data/insert",
             [raw_data],
             True,
         )
@@ -52,32 +47,36 @@ class Db:
         result = self.sql.execute_many(
             [
                 (
-                    "v2/artists/insert",
+                    "v2/artist/artists/insert",
                     lambda _: [n.to_artists_table()],
                     True,
                 ),
                 (
-                    "v2/source_raw_data/insert",
+                    "v2/source/source_raw_data/insert",
                     lambda _: [n.to_source_raw_data_table()],
                     True,
                 ),
                 (
-                    "v2/artist_source_raw_data_assoc/insert",
+                    "v2/artist/artist_source_raw_data_assoc/insert",
                     lambda r: [
                         {
-                            "artist_id": r["v2/artists/insert"][0][0]["artist_id"],
-                            "source_raw_data_id": r["v2/source_raw_data/insert"][0][0][
-                                "source_raw_data_id"
+                            "artist_id": r["v2/artist/artists/insert"][0][0][
+                                "artist_id"
                             ],
+                            "source_raw_data_id": r["v2/source/source_raw_data/insert"][
+                                0
+                            ][0]["source_raw_data_id"],
                         }
                     ],
                     True,
                 ),
                 (
-                    "v2/artist_source_assoc/insert",
+                    "v2/artist/artist_source_assoc/insert",
                     lambda r: [
                         {
-                            "artist_id": r["v2/artists/insert"][0][0]["artist_id"],
+                            "artist_id": r["v2/artist/artists/insert"][0][0][
+                                "artist_id"
+                            ],
                             **n.to_artist_source_assoc_table(),
                         }
                     ],
@@ -85,7 +84,7 @@ class Db:
                 ),
             ]
         )
-        return result["v2/artists/insert"][0][0]["artist_id"]
+        return result["v2/artist/artists/insert"][0][0]["artist_id"]
 
     def save_event(self, event_type: str, details: bytes):
         return self.sql.execute_one(
@@ -96,60 +95,68 @@ class Db:
 
     def get_artwork_of_source(self, source_code: str):
         return self.sql.execute_one(
-            "v2/artworks/of_source", [{"source_code": source_code}], True
+            "v2/artwork/artworks/of_source", [{"source_code": source_code}], True
         )
 
     def save_artwork(self, artwork: ArtworkNew) -> str:
         result = self.sql.execute_many(
             [
                 (
-                    "v2/source_raw_data/insert",
+                    "v2/source/source_raw_data/insert",
                     lambda _: [artwork.to_source_raw_data_table()],
                     True,
                 ),
                 (
-                    "v2/objects/insert",
+                    "v2/object/objects/insert",
                     lambda _: [dict(artwork.to_objects_table())],
                     True,
                 ),
                 (
-                    "v2/artworks/insert",
+                    "v2/artwork/artworks/insert",
                     lambda _: [artwork.to_artworks_table()],
                     True,
                 ),
                 (
-                    "v2/artwork_source_raw_data_assoc/insert",
+                    "v2/artwork/artwork_source_raw_data_assoc/insert",
                     lambda r: [
                         {
-                            "artwork_id": r["v2/artworks/insert"][0][0]["artwork_id"],
-                            "source_raw_data_id": r["v2/source_raw_data/insert"][0][0][
-                                "source_raw_data_id"
+                            "artwork_id": r["v2/artwork/artworks/insert"][0][0][
+                                "artwork_id"
+                            ],
+                            "source_raw_data_id": r["v2/source/source_raw_data/insert"][
+                                0
+                            ][0]["source_raw_data_id"],
+                        }
+                    ],
+                    True,
+                ),
+                (
+                    "v2/artwork/artwork_object_assoc/insert",
+                    lambda r: [
+                        {
+                            "artwork_id": r["v2/artwork/artworks/insert"][0][0][
+                                "artwork_id"
+                            ],
+                            "object_id": r["v2/object/objects/insert"][0][0][
+                                "object_id"
                             ],
                         }
                     ],
                     True,
                 ),
                 (
-                    "v2/artwork_object_assoc/insert",
-                    lambda r: [
-                        {
-                            "artwork_id": r["v2/artworks/insert"][0][0]["artwork_id"],
-                            "object_id": r["v2/objects/insert"][0][0]["object_id"],
-                        }
-                    ],
-                    True,
-                ),
-                (
-                    "v2/source_meta/insert",
+                    "v2/source/source_meta/insert",
                     lambda _: [artwork.to_source_meta_table()],
                     True,
                 ),
                 (
-                    "v2/artwork_source_meta_assoc/insert",
+                    "v2/artwork/artwork_source_meta_assoc/insert",
                     lambda r: [
                         {
-                            "artwork_id": r["v2/artworks/insert"][0][0]["artwork_id"],
-                            "source_meta_id": r["v2/source_meta/insert"][0][0][
+                            "artwork_id": r["v2/artwork/artworks/insert"][0][0][
+                                "artwork_id"
+                            ],
+                            "source_meta_id": r["v2/source/source_meta/insert"][0][0][
                                 "source_meta_id"
                             ],
                         }
@@ -157,20 +164,24 @@ class Db:
                     True,
                 ),
                 (
-                    "v2/artwork_source_assoc/insert",
+                    "v2/artwork/artwork_source_assoc/insert",
                     lambda r: [
                         {
-                            "artwork_id": r["v2/artworks/insert"][0][0]["artwork_id"],
+                            "artwork_id": r["v2/artwork/artworks/insert"][0][0][
+                                "artwork_id"
+                            ],
                             **artwork.to_artwork_source_assoc_table(),
                         }
                     ],
                     True,
                 ),
                 (
-                    "v2/artwork_artist_assoc/insert",
+                    "v2/artwork/artwork_artist_assoc/insert",
                     lambda r: [
                         {
-                            "artwork_id": r["v2/artworks/insert"][0][0]["artwork_id"],
+                            "artwork_id": r["v2/artwork/artworks/insert"][0][0][
+                                "artwork_id"
+                            ],
                             **artwork.to_artwork_artist_assoc_table(),
                         }
                     ],
@@ -178,4 +189,4 @@ class Db:
                 ),
             ]
         )
-        return result["v2/artworks/insert"][0][0]["artwork_id"]
+        return result["v2/artwork/artworks/insert"][0][0]["artwork_id"]
