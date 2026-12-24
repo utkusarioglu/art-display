@@ -38,21 +38,17 @@ class Picsum(PluginCommon, IPlugin):
             author = artwork.get("author", self.UNKNOWN_ARTIST)
             artist_id = self._save_new_artist(
                 ArtistNew(
+                    source_raw_data=None,
+                    source_raw_data_content_type="application/vnd.art-display.octet-stream.none",
                     full_name=author,
                     source_code="picsum",
                     source_artist_id=None,
                 )
             )
-            source_raw_data_id = self._save_source_raw_data(
-                content_type="application/json",
-                data_type="artwork",
-                raw_data=artwork,
-            )
             return self._save_new_artwork(
                 ArtworkNew(
                     source_raw_data=artwork,
                     source_raw_data_content_type="application/json",
-                    # source_raw_data_id=source_raw_data_id,
                     artist_id=artist_id,
                     source_artwork_id=artwork["id"],
                     source_download_url=download_url,

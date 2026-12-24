@@ -1,4 +1,4 @@
-from typing import TypedDict, Union
+from typing import TypedDict, Union, Any
 from dataclasses import dataclass, field
 
 
@@ -9,6 +9,7 @@ class WikiArtDict(TypedDict):
 
 @dataclass
 class WikiArtArtist:
+    raw_data: Any
     id: str  # wikiart id
     artistName: str
     url: str
@@ -33,6 +34,7 @@ class WikiArtArtist:
 
 @dataclass
 class WikiArtArtwork:
+    raw_data: Any
     id: str
     title: str
     url: str

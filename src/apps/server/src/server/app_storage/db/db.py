@@ -50,6 +50,23 @@ class Db:
                     True,
                 ),
                 (
+                    "v2/source_raw_data/insert",
+                    lambda _: [n.to_source_raw_data_table()],
+                    True,
+                ),
+                (
+                    "v2/artist_source_raw_data_assoc/insert",
+                    lambda r: [
+                        {
+                            "artist_id": r["v2/artists/insert"][0][0]["artist_id"],
+                            "source_raw_data_id": r["v2/source_raw_data/insert"][0][0][
+                                "source_raw_data_id"
+                            ],
+                        }
+                    ],
+                    True,
+                ),
+                (
                     "v2/artist_source_assoc/insert",
                     lambda r: [
                         {

@@ -13,7 +13,7 @@ class ArtistPortfolio:
     works: dict[str, WikiArtArtwork]
 
     def __init__(self, artist: dict) -> None:
-        self.artist = WikiArtArtist(**artist)
+        self.artist = WikiArtArtist(**artist, raw_data=artist)
         self.works = dict()
 
     def add_work(self, work: dict):
@@ -23,7 +23,7 @@ class ArtistPortfolio:
             # title = work["title"]
             # print(f"Work {title} already listed")
             return
-        self.works[id] = WikiArtArtwork(**work)
+        self.works[id] = WikiArtArtwork(**work, raw_data=work)
 
     def has_works(self):
         return len(self.works.values()) > 0

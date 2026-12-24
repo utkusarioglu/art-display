@@ -1,6 +1,5 @@
 from typing import Callable, Union
 from dataclasses import asdict
-import json
 import random
 from art_library.sources.wikiart.wikiart_types import (
     WikiArtArtist,
