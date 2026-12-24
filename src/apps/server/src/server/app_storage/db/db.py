@@ -1,7 +1,5 @@
 from art_library.artwork import ArtworkNew
 from art_library.artist import ArtistNew
-import json
-from typing import Any
 from app_storage.db.sql.sql import Sql
 
 
@@ -31,6 +29,15 @@ class Db:
             "v2/artworks/details", [{"artwork_id": artwork_id}], True
         )
 
+    def save_source_raw_data(self, raw_data: dict) -> str:
+        result = self.sql.execute_one(
+            "v2/source_raw_data/insert",
+            [raw_data],
+            True,
+        )
+        assert result, "Raw data insert cannot return None"
+        return result[0]["source_raw_data_id"]
+
     def save_artist(
         self,
         n: ArtistNew,
@@ -39,10 +46,7 @@ class Db:
             [
                 (
                     "v2/artists/insert",
-                    lambda _: [
-                        n.to_artists_table()
-                        # {"full_name": n.full_name}
-                    ],
+                    lambda _: [n.to_artists_table()],
                     True,
                 ),
                 (
@@ -59,15 +63,10 @@ class Db:
         )
         return result["v2/artists/insert"][0][0]["artist_id"]
 
-    def save_event(self, event_type: str, details: Any):
+    def save_event(self, event_type: str, details: bytes):
         return self.sql.execute_one(
             "v2/events/insert",
-            [
-                {
-                    "event_type": event_type,
-                    "details": json.dumps(details),
-                }
-            ],
+            [{"event_type": event_type, "details": details}],
             None,
         )
 

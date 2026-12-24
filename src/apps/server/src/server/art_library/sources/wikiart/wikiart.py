@@ -33,11 +33,6 @@ class WikiArt(PluginCommon, IPlugin):
             "source_home_url": "https://www.wikiart.org",
         }
 
-    def __new__(cls):
-        if not hasattr(cls, "instance"):
-            cls.instance = super().__new__(cls)
-        return cls.instance
-
     def __init__(self):
         if hasattr(self, "init"):
             return
@@ -141,6 +136,12 @@ class WikiArt(PluginCommon, IPlugin):
                 source_artist_id=None,
             )
         )
+
+        # source_raw_data_id = self._save_source_raw_data(
+        #     content_type="application/json",
+        #     data_type="artwork",
+        #     raw_data=artwork,
+        # )
         return self._save_new_artwork(
             ArtworkNew(
                 artist_id=artist_id,

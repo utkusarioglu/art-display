@@ -16,11 +16,6 @@ class Picsum(PluginCommon, IPlugin):
             "source_home_url": "https://picsum.photos",
         }
 
-    def __new__(cls):
-        if not hasattr(cls, "instance"):
-            cls.instance = super().__new__(cls)
-        return cls.instance
-
     def get_new(self):
         try:
             page = random.randrange(0, 11)
@@ -49,8 +44,14 @@ class Picsum(PluginCommon, IPlugin):
                     source_artist_id=None,
                 )
             )
+            source_raw_data_id = self._save_source_raw_data(
+                content_type="application/json",
+                data_type="artwork",
+                raw_data=artwork,
+            )
             return self._save_new_artwork(
                 ArtworkNew(
+                    source_raw_data_id=source_raw_data_id,
                     artist_id=artist_id,
                     source_artwork_id=artwork["id"],
                     source_download_url=download_url,

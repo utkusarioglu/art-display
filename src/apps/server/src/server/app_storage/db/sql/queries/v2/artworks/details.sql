@@ -3,6 +3,7 @@ SELECT
   , "objects"."extname"
   , "artwork_source_assoc"."source_page_url" AS "source_url"
   , "artists"."full_name" AS "artist"
+  , "artworks"."title"
   , "artworks"."description"
   , "artworks"."start_date"
   , "artworks"."completion_date"

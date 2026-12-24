@@ -6,6 +6,7 @@ from art_library.artwork import ArtworkNew, ArtworkSaved
 from art_library.artist import ArtistNew
 from app_storage.storage import storage
 from art_library.contants import UNKNOWN_ARTIST
+import json
 
 
 class SourceMetadata(TypedDict):
@@ -32,6 +33,11 @@ class IPlugin(ABC):
 class PluginCommon(IPlugin):
     UNKNOWN_ARTIST = UNKNOWN_ARTIST
 
+    def __new__(cls):
+        if not hasattr(cls, "instance"):
+            cls.instance = super().__new__(cls)
+        return cls.instance
+
     def _get_image(self, download_url: str):
         img = requests.get(download_url)
         content_type = img.headers.get("Content-Type")
@@ -41,61 +47,81 @@ class PluginCommon(IPlugin):
             "content_type": content_type,
         }
 
+    # def _save_new(self, n: ArtistNew, a: ArtistNew) -> ArtworkSaved:
+    #     storage.save_artist(n)
+
     def _save_new_artist(self, n: ArtistNew) -> str:
         return storage.save_artist(n)
 
-    def _save_new_artwork(self, n: ArtworkNew) -> ArtworkSaved:
-        image_id = storage.save_image(n)
+    def _save_source_raw_data(
+        self,
+        content_type: str,
+        data_type: str,
+        raw_data: bytes,
+    ) -> str:
+        source_raw_data_id = storage.save_source_raw_data(
+            {
+                "source_code": self.SOURCE_METADATA["source_code"],
+                "content_type": content_type,
+                "data_type": data_type,
+                "raw_data": json.dumps(raw_data).encode("utf-8"),
+            }
+        )
+        return source_raw_data_id
+
+    def _save_new_artwork(
+        self,
+        a: ArtworkNew,
+    ) -> ArtworkSaved:
+        image_id = storage.save_image(a)
         return ArtworkSaved(
-            source_url=n.source_page_url,
+            source_url=a.source_page_url,
             artwork_id=image_id,
-            object_key=n.object_key,
-            source_code=n.source_code,
-            artist=n.artist,
-            title=n.title,
-            origin=n.creation_location,
-            description=n.description,
-            start_date=n.start_date,
-            completion_date=n.completion_date,
-            art_type=n.art_type,
-            current_location=n.current_location,
-            content_type=n.content_type,
-            image=n.image,
-            hash=n.hash,
-            extname=n.extname,
-            size=n.size,
-            width=n.width,
-            height=n.height,
-            brightness=n.brightness,
+            object_key=a.object_key,
+            source_code=a.source_code,
+            artist=a.artist,
+            title=a.title,
+            origin=a.creation_location,
+            description=a.description,
+            start_date=a.start_date,
+            completion_date=a.completion_date,
+            art_type=a.art_type,
+            current_location=a.current_location,
+            content_type=a.content_type,
+            image=a.image,
+            hash=a.hash,
+            extname=a.extname,
+            size=a.size,
+            width=a.width,
+            height=a.height,
+            brightness=a.brightness,
         )
 
     def get_prev(self) -> ArtworkSaved:
         rows = storage.get_image_of_source(
             self.SOURCE_METADATA["source_code"],
         )
-        assert rows
-        assert len(rows) > 0
-        rows = random.choice(rows)
-        image = storage.get_object(rows["object_key"])
+        row = random.choice(rows)
+        image = storage.get_object(row["object_key"])
         return ArtworkSaved(
-            artwork_id=rows["artwork_id"],
-            source_url=rows["source_url"],
-            source_code=rows["source_code"],
-            artist=rows["artist"],
-            title=rows["title"],
-            origin=rows["origin"],
-            description=rows["description"],
-            start_date=rows["start_date"],
-            completion_date=rows["completion_date"],
-            art_type=rows["art_type"],
-            current_location=rows["current_location"],
-            content_type=rows["content_type"],
+            artwork_id=row["artwork_id"],
+            source_url=row["source_url"],
+            source_code=row["source_code"],
+            artist=row["artist"],
+            title=row["title"],
+            origin=row["origin"],
+            description=row["description"],
+            start_date=row["start_date"],
+            completion_date=row["completion_date"],
+            art_type=row["art_type"],
+            current_location=row["current_location"],
+            content_type=row["content_type"],
             image=image,
-            hash=rows["hash"],
-            extname=rows["extname"],
-            size=rows["size"],
-            object_key=rows["object_key"],
-            width=rows["width"],
-            height=rows["height"],
-            brightness=rows["brightness"],
+            hash=row["hash"],
+            extname=row["extname"],
+            size=row["size"],
+            object_key=row["object_key"],
+            width=row["width"],
+            height=row["height"],
+            brightness=row["brightness"],
         )

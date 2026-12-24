@@ -106,6 +106,7 @@ class ArtworkNew:
     source_download_url: str
     source_page_url: Union[str, None]
     source_code: str
+    source_raw_data_id: str
     artist: Union[str, None]
     title: Union[str, None]
     creation_location: Union[str, None]

@@ -5,6 +5,7 @@ from app_storage.object.object import ObjectStore
 from app_storage.db.db import Db
 from app_storage.types import EventTypes
 from app_storage.decorators import only_one, at_least_one, not_none
+import json
 
 
 class Storage:
@@ -27,6 +28,9 @@ class Storage:
     def get_object(self, key: str) -> bytes:
         return self.store.read(key)
 
+    def save_source_raw_data(self, raw_data: dict) -> str:
+        return self.db.save_source_raw_data(raw_data)
+
     @not_none
     def get_all(self, type: str):
         match type:
@@ -42,7 +46,7 @@ class Storage:
                 raise RuntimeError(f"Unrecognized get_all type: {type}")
 
     def save_event(self, event_type: EventTypes, **details):
-        self.db.save_event(event_type, details)
+        self.db.save_event(event_type, json.dumps(details).encode("utf-8"))
 
     @only_one
     def get_image_details(self, image_id: str):

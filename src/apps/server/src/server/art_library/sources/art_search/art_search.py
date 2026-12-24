@@ -27,11 +27,6 @@ class ArtSearch(PluginCommon, IPlugin):
             "source_home_url": "https://artsearch.io",
         }
 
-    def __new__(cls):
-        if not hasattr(cls, "instance"):
-            cls.instance = super().__new__(cls)
-        return cls.instance
-
     def get_new(self):
         try:
             art_type = ART_TYPES[random.randrange(0, len(ART_TYPES))]
