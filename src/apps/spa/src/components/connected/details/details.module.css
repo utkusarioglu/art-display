@@ -33,6 +33,50 @@
   padding: 1rem;
 }
 
+.interact {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+}
+
+.interactButton {
+  cursor: pointer;
+  box-sizing: border-box;
+  text-decoration: none;
+  font-size: medium;
+  text-align: center;
+  font-family: monospace;
+  font-weight: 100;
+  border: none;
+  display: block;
+  width: 100%;
+  color: white;
+  padding: 0.5rem;
+}
+
+.interactVibe {
+  background-color: #dd8604;
+
+  &:hover {
+    background-color: #f19305;
+  }
+}
+
+.interactLike {
+  background-color: #095a38;
+
+  &:hover {
+    background-color: #196a38;
+  }
+}
+
+.interactDislike {
+  background-color: #570909;
+
+  &:hover {
+    background-color: #720b0b;
+  }
+}
+
 .buttonPrimary {
   background-color: #095a38;
 
@@ -58,4 +102,26 @@
 
 .shim {
   height: 2em;
+}
+
+.sourcePrimary {
+  background-color: #1449ac;
+
+  &:hover {
+    background-color: #1652c0;
+  }
+}
+
+.sourceSecondary {
+  background-color: #212d3d;
+
+  &:hover {
+    background-color: #2d3e53;
+  }
+}
+
+.anki {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
 }

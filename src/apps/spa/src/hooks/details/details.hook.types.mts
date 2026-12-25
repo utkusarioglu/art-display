@@ -1,4 +1,5 @@
 export interface ArtworkDetailsSchema {
+  artworkId: string;
   imageUrl: string;
   artist: string;
   title: string;
@@ -9,7 +10,7 @@ export interface ArtworkDetailsSchema {
   completionDate: number;
   // imageId: string;
   extname: string;
-  sourceUrl: string;
+  // sourceUrl: string;
   height: number;
   width: number;
   objectId: string;
@@ -17,6 +18,21 @@ export interface ArtworkDetailsSchema {
   artType: string;
   sourceCode: string;
   raw: any;
+  references: ArtworkDetailsSchemaReferences[];
+}
+
+/*
+      {
+        "reference__reference_type": "source_page",
+        "reference__reference_description": "Artwork source",
+        "reference__reference_url": "https://unsplash.com/photos/mCg0ZgD7BgU",
+        "reference__artwork_id": 1
+      }
+*/
+interface ArtworkDetailsSchemaReferences {
+  type: string;
+  description: string;
+  url: string;
 }
 
 export interface ArtworkDetailsDerived {

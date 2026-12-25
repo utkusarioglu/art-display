@@ -7,6 +7,7 @@ import {
 import style from "./details.module.css";
 import { Frame } from "../../views/frame/Frame";
 import { ImageDisplay } from "../../views/image-display/ImageDisplay";
+import { useInteract } from "../../../hooks/interact/interact.mts";
 
 const ankiFront = (val: string) =>
   `
@@ -86,6 +87,12 @@ const DetailsContent: FC<DetailsContentProps> = ({ details }) => {
 
 const DetailsArtwork: FC<UseArtworkDetailsResolved> = ({ artwork }) => {
   const [dataOpen, setDataOpen] = useState(false);
+  const interact = useInteract(artwork.artworkId);
+  // artwork.references.push({
+  //   type: "aa",
+  //   description: "fake",
+  //   url: "yes",
+  // });
   return (
     <>
       <ImageDisplay
@@ -94,6 +101,26 @@ const DetailsArtwork: FC<UseArtworkDetailsResolved> = ({ artwork }) => {
         cursorDisabled={false}
         height="50svh"
       />
+      <div className={style.interact}>
+        <button
+          onClick={() => interact.vibe()}
+          className={[style.interactButton, style.interactVibe].join(" ")}
+        >
+          Vibe
+        </button>
+        <button
+          onClick={() => interact.like()}
+          className={[style.interactButton, style.interactLike].join(" ")}
+        >
+          Like
+        </button>
+        <button
+          onClick={() => interact.dislike()}
+          className={[style.interactButton, style.interactDislike].join(" ")}
+        >
+          Dislike
+        </button>
+      </div>
       <div className={style.shim} />
       <h1 class={style.heading}>{artwork.title}</h1>
       <h2 class={style.heading}>{artwork.artist}</h2>
@@ -106,29 +133,42 @@ const DetailsArtwork: FC<UseArtworkDetailsResolved> = ({ artwork }) => {
       <span class={style.heading}>{artwork.currentLocation}</span>
       <span class={style.heading}>{artwork.sourceCode}</span>
       <p className={style.description}>{artwork.description}</p>
-      <a
-        class={[style.button, style.buttonPrimary].join(" ")}
-        href={artwork.sourceUrl}
-        target="_blank"
-      >
-        Source ↗
-      </a>
-      <button
-        className={[style.button, style.buttonSecondary].join(" ")}
-        onClick={() => {
-          navigator.clipboard.writeText(ankiFront(artwork.imageUrl));
-        }}
-      >
-        Anki Front ⧉
-      </button>
-      <button
-        className={[style.button, style.buttonSecondary].join(" ")}
-        onClick={() => {
-          navigator.clipboard.writeText(ankiBack(artwork));
-        }}
-      >
-        Anki Back ⧉
-      </button>
+
+      <div className={style.shim} />
+
+      {artwork.references.map(({ type, description, url }) => (
+        <a
+          class={[
+            style.button,
+            type === "source_page"
+              ? style.sourcePrimary
+              : style.sourceSecondary,
+          ].join(" ")}
+          href={url}
+          target="_blank"
+        >
+          {description} ↗
+        </a>
+      ))}
+
+      <div className={style.anki}>
+        <button
+          className={[style.button, style.buttonSecondary].join(" ")}
+          onClick={() => {
+            navigator.clipboard.writeText(ankiFront(artwork.imageUrl));
+          }}
+        >
+          Anki Front ⧉
+        </button>
+        <button
+          className={[style.button, style.buttonSecondary].join(" ")}
+          onClick={() => {
+            navigator.clipboard.writeText(ankiBack(artwork));
+          }}
+        >
+          Anki Back ⧉
+        </button>
+      </div>
       <button
         className={[style.button, style.buttonSecondary].join(" ")}
         onClick={() => setDataOpen((v) => !v)}

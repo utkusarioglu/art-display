@@ -23,6 +23,7 @@ export function useArtworkDetails(imageId: string | undefined) {
         setDetails({
           type: "artwork",
           artwork: {
+            artworkId: res.artwork__artwork_id,
             imageUrl: res.artwork__url,
             artist: res.artist__full_name,
             title: res.artwork__title,
@@ -32,7 +33,7 @@ export function useArtworkDetails(imageId: string | undefined) {
             startDate: res.artwork__start_date,
             completionDate: res.artwork__completion_date,
             // imageId: res.image_id,
-            sourceUrl: res.artwork__source_meta__source_page_url,
+            // sourceUrl: res.artwork__source_meta__source_page_url,
             extname: res.artwork__object__extname,
             height: +res.artwork__height,
             width: +res.artwork__width,
@@ -47,6 +48,20 @@ export function useArtworkDetails(imageId: string | undefined) {
             aspectRatio:
               Math.round((+res.artwork__width / +res.artwork__height) * 100) /
               100,
+            references: res.references.map(
+              (
+                // TODO you need api types
+                // @ts-expect-error
+                r,
+              ) => ({
+                // "reference__reference_type": "source_page",
+                // "reference__reference_description": "Artwork source",
+                // "reference__reference_url": "https://unsplash.com/photos/mCg0ZgD7BgU",
+                type: r.reference__reference_type,
+                description: r.reference__reference_description,
+                url: r.reference__reference_url,
+              }),
+            ),
             raw: res,
           },
         }),
