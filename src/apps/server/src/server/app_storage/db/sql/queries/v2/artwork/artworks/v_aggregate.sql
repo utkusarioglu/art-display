@@ -40,7 +40,7 @@ CREATE VIEW IF NOT EXISTS artworks_agg_v AS
 
     -- artwork source meta
     , artwork_source_meta.source_download_url AS artwork__source_meta__source_download_url
-    , artwork_source_meta.source_page_url AS artwork__source_meta__source_page_url
+    -- , artwork_source_meta.source_page_url AS artwork__source_meta__source_page_url
 
     -- artwork artist
     , "artwork_artist_assoc"."artist_id" AS artwork__artist_id

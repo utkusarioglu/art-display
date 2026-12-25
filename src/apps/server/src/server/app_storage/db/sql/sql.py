@@ -38,6 +38,12 @@ INIT_SQL: list[ExecuteManyItem] = [
     ("v2/source/source_raw_data/create", None, None),
     ("v2/source/source_meta/create", None, None),
     ("v2/source/sources/create", None, None),
+    # Reference root
+    ("v2/reference/references/create", None, None),
+    ("v2/reference/reference_artwork_assoc/create", None, None),
+    ("v2/reference/references/v_aggregate", None, None),
+    # Collection root
+    ("v2/collection/collections/create", None, None),
 ]
 
 

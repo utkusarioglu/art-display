@@ -184,7 +184,13 @@ class ArtworkNew:
         return {
             "source_artwork_id": self.source_artwork_id,
             "source_download_url": self.source_download_url,
-            "source_page_url": self.source_page_url,
+        }
+
+    def to_references_table(self):
+        return {
+            "reference_url": self.source_page_url,
+            "reference_type": "source_page",
+            "reference_description": "Artwork source",
         }
 
     def to_artwork_source_assoc_table(self):

@@ -12,4 +12,5 @@ EventTypes = Literal[
     "runtime/startup",
     "runtime/shutdown",
     "server/response",
+    "interact",
 ]

@@ -5,7 +5,9 @@ SELECT
   , "objects"."size"
   , "objects"."brightness"
   , "objects"."hash" || "objects"."extname" AS "object_key"
-  , "source_meta"."source_page_url" AS "source_url"
+  -- FIX this moved to references 
+  -- , "source_meta"."source_page_url" AS "source_url"
+  , 'TODO' AS "source_url"
   , "artists"."full_name" AS "artist"
   , "artworks"."title"
   , "artworks"."description"

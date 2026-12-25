@@ -98,6 +98,13 @@ class Db:
             "v2/artwork/artworks/of_source", [{"source_code": source_code}], True
         )
 
+    def get_artwork_references(self, artwork_id: str):
+        return self.sql.execute_one(
+            "v2/reference/references/of_artwork_id",
+            [{"artwork_id": artwork_id}],
+            True,
+        )
+
     def save_artwork(self, artwork: ArtworkNew) -> str:
         result = self.sql.execute_many(
             [
@@ -186,6 +193,25 @@ class Db:
                         }
                     ],
                     True,
+                ),
+                (
+                    "v2/reference/references/insert",
+                    lambda _: [artwork.to_references_table()],
+                    True,
+                ),
+                (
+                    "v2/reference/reference_artwork_assoc/insert",
+                    lambda r: [
+                        {
+                            "artwork_id": r["v2/artwork/artworks/insert"][0][0][
+                                "artwork_id"
+                            ],
+                            "reference_id": r["v2/reference/references/insert"][0][0][
+                                "reference_id"
+                            ],
+                        }
+                    ],
+                    None,
                 ),
             ]
         )

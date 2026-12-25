@@ -48,9 +48,15 @@ class Storage:
     def save_event(self, event_type: EventTypes, **details):
         self.db.save_event(event_type, json.dumps(details).encode("utf-8"))
 
-    @only_one
     def get_artwork_details(self, artwork_id: str):
-        return self.db.get_artwork_n_artist(artwork_id)
+        artwork = self.db.get_artwork_n_artist(artwork_id)
+        assert artwork
+        artwork = artwork[0]
+        assert artwork
+        references = self.db.get_artwork_references(artwork_id)
+        assert references, f"no references: {references}"
+        artwork["references"] = references
+        return artwork
 
     # @only_one
     # def get_image_details(self, image_id: str):

@@ -7,5 +7,4 @@ CREATE TABLE IF NOT EXISTS "source_meta" (
   -- meaningful to the source
   , "source_artwork_id" TEXT
   , "source_download_url" TEXT NOT NULL
-  , "source_page_url" TEXT
 )
