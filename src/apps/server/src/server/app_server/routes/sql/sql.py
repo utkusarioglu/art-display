@@ -37,12 +37,12 @@ def get_sql(handler: RequestHandlerInterface, query):
 
 EXAMPLES = [
     (
-        "All Images",
-        "/sql?name=image/all",
+        "All Artworks",
+        "/sql?name=v2/artwork/artworks/all",
     ),
     (
-        "Details of image with id <code>1</code>",
-        '/sql?name=image/details&param={"image_id":1}',
+        "Artwork and Artist details for <code>artwork_id = 1</code>",
+        '/sql?name=v2/artwork/artworks/artwork_n_artist_of_artwork_id&param={"artwork_id":1}',
     ),
     (
         "All Events",
@@ -58,11 +58,11 @@ EXAMPLES = [
     ),
     (
         "Everything about every artwork",
-        "/sql?name=v2/artworks/everything",
+        "/sql?name=v2/artwork/artworks/aggregate",
     ),
     (
         "Everything about every artist",
-        "/sql?name=v2/artists/everything",
+        "/sql?name=v2/artist/artists/aggregate",
     ),
 ]
 

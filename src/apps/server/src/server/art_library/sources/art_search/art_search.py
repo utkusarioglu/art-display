@@ -57,13 +57,27 @@ class ArtSearch(PluginCommon, IPlugin):
             author = artwork.get("author", self.UNKNOWN_ARTIST)
             artist_id = self._save_new_artist(
                 ArtistNew(
-                    full_name=author,
+                    source_raw_data=None,
+                    source_raw_data_content_type="application/vnd.art-display.octet-stream.none",
                     source_code="art_search",
                     source_artist_id=None,
+                    full_name=author,
+                    original_name=None,
+                    date_birth=None,
+                    date_death=None,
+                    date_active_years_start=None,
+                    date_active_years_end=None,
+                    biography=None,
+                    gender=None,
+                    entity_type=None,
+                    location_birth=None,
+                    location_death=None,
                 )
             )
             return self._save_new_artwork(
                 ArtworkNew(
+                    source_raw_data=artwork,
+                    source_raw_data_content_type="application/json",
                     artist_id=artist_id,
                     source_artwork_id=artwork["id"],
                     source_download_url=download_url,

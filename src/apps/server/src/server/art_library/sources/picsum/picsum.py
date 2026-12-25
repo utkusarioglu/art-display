@@ -40,9 +40,19 @@ class Picsum(PluginCommon, IPlugin):
                 ArtistNew(
                     source_raw_data=None,
                     source_raw_data_content_type="application/vnd.art-display.octet-stream.none",
-                    full_name=author,
                     source_code="picsum",
                     source_artist_id=None,
+                    full_name=author,
+                    original_name=None,
+                    date_birth=None,
+                    date_death=None,
+                    date_active_years_start=None,
+                    date_active_years_end=None,
+                    biography=None,
+                    gender=None,
+                    entity_type=None,
+                    location_birth=None,
+                    location_death=None,
                 )
             )
             return self._save_new_artwork(

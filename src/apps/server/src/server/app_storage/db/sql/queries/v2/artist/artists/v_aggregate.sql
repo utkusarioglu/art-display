@@ -4,6 +4,16 @@ CREATE VIEW IF NOT EXISTS artists_agg_v AS
     "artists"."artist_id" AS artist__artist_id
     , "artists"."created_at" AS artist__created_at
     , "artists"."full_name" AS artist__full_name
+    , "artists"."original_name" AS artist__original_name
+    , "artists"."date_birth" AS artist__date_birth
+    , "artists"."date_death" AS artist__date_death
+    , "artists"."date_active_years_start" AS artist__date_active_years_start
+    , "artists"."date_active_years_end" AS artist__date_active_years_end
+    , "artists"."biography" AS artist__biography
+    , "artists"."gender" AS artist__gender
+    , "artists"."entity_type" AS artist__entity_type
+    , "artists"."location_birth" AS artist__location_birth
+    , "artists"."location_death" AS artist__location_death
 
     -- source raw data
     , "source_raw_data"."content_type" AS artist__source_raw_data__content_type

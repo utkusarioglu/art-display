@@ -6,12 +6,15 @@ from typing import TypedDict
 import requests
 from art_library.sources.wikiart.wikiart_library import WikiArtLibrary
 import json
+from datetime import datetime, timezone, timedelta
 
 ACCESS_KEY = "7723b7cb53744442"
 SECRET_KEY = "9044c5a8e5bce55b"
 
 BASE_URL = "https://www.wikiart.org/en/Api/2"
 SOURCE_BASE_URL = "https://www.wikiart.org/en"
+
+EPOCH = datetime(1970, 1, 1, tzinfo=timezone.utc)
 
 
 class WikiArtSession(TypedDict):
@@ -114,11 +117,24 @@ class WikiArt(PluginCommon, IPlugin):
         except Exception as e:
             print("artist_works", e)
 
-    def print(self):
-        s = str(self.library)
-        with open("all.json", "w") as f:
-            f.write(s)
-        print("must be written", s[0:100])
+    # def print(self):
+    #     s = str(self.library)
+    #     with open("all.json", "w") as f:
+    #         f.write(s)
+    #     print("must be written", s[0:100])
+
+    def __convert_microsoft_json_date(self, date_str: str | None) -> datetime | None:
+        if date_str is None:
+            return None
+        try:
+            timestamp_ms = int(date_str[6:-2])
+            print(timestamp_ms)
+            date = EPOCH + timedelta(milliseconds=timestamp_ms)
+            # date = datetime.fromtimestamp(timestamp_ms / 1000, tz=timezone.utc)
+            return date
+        except Exception as e:
+            print("e", e)
+            return None
 
     def get_new(self) -> ArtworkSaved:
         if not self.is_connected:
@@ -133,9 +149,19 @@ class WikiArt(PluginCommon, IPlugin):
             ArtistNew(
                 source_raw_data=artist.raw_data,
                 source_raw_data_content_type="application/json",
-                full_name=author,
                 source_code="wikiart",
                 source_artist_id=None,
+                full_name=author,
+                original_name=None,
+                date_birth=self.__convert_microsoft_json_date(artist.birthDay),
+                date_death=self.__convert_microsoft_json_date(artist.deathDay),
+                date_active_years_start=None,  # TODO
+                date_active_years_end=None,  # TODO
+                biography=artist.biography,
+                gender=artist.gender,
+                entity_type="person",
+                location_birth=None,
+                location_death=None,
             )
         )
 

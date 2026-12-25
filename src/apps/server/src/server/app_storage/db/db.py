@@ -1,11 +1,16 @@
 from art_library.artwork import ArtworkNew
 from art_library.artist import ArtistNew
 from app_storage.db.sql.sql import Sql
+from app_storage.db.init import INIT_SQL
 
 
 class Db:
     def __init__(self) -> None:
         self.sql = Sql()
+        self.__create_tables()
+
+    def __create_tables(self):
+        self.sql.execute_many(INIT_SQL)
 
     def get_all_object(self):
         return self.sql.execute_one("v2/object/objects/all", None, True)
