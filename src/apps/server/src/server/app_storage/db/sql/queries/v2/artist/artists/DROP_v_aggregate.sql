@@ -1,1 +1,1 @@
-DROP VIEW artists_agg_v;
+DROP VIEW IF EXISTS "artist_agg_v";

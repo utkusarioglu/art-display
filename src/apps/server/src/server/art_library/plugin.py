@@ -4,6 +4,7 @@ import requests
 from abc import abstractmethod, ABC
 from art_library.artwork import ArtworkNew, ArtworkSaved
 from art_library.artist import ArtistNew
+from art_library.collection import CollectionNew
 from app_storage.storage import storage
 from art_library.contants import UNKNOWN_ARTIST
 import json
@@ -96,6 +97,9 @@ class PluginCommon(IPlugin):
             height=a.height,
             brightness=a.brightness,
         )
+
+    def _save_new_collection_list(self, a: list[CollectionNew]):
+        storage.save_collection_list(a)
 
     def get_prev(self) -> ArtworkSaved:
         rows = storage.get_image_of_source(

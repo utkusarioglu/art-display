@@ -1,5 +1,6 @@
 from art_library.artwork import ArtworkNew
 from art_library.artist import ArtistNew
+from art_library.collection import CollectionNew
 from app_config.config import config, AppConfig
 from app_storage.object.object import ObjectStore
 from app_storage.db.db import Db
@@ -19,6 +20,9 @@ class Storage:
 
     def save_artist(self, n: ArtistNew):
         return self.db.save_artist(n)
+
+    def save_collection_list(self, n: list[CollectionNew]):
+        self.db.save_collection_list(n)
 
     def save_image(self, artwork: ArtworkNew) -> str:
         image_id = self.db.save_artwork(artwork)

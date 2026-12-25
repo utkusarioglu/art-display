@@ -1,10 +1,10 @@
 -- maybe a references table for links such as:
 -- wikipedia, wikiart (for artists)
-CREATE TABLE IF NOT EXISTS collections (
+CREATE TABLE IF NOT EXISTS "collections" (
   "collection_id" INTEGER PRIMARY KEY
+  , "created_at" DATE DEFAULT CURRENT_TIMESTAMP
 
-  -- periods, series, dictionaries
+  -- periods, series, dictionaries, artists
   , "collection_type" TEXT NOT NULL
-  , "source_id" TEXT NOT NULL
   , "title" TEXT NOT NULL
 )

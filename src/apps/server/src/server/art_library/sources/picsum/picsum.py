@@ -60,7 +60,7 @@ class Picsum(PluginCommon, IPlugin):
                     source_raw_data=artwork,
                     source_raw_data_content_type="application/json",
                     artist_id=artist_id,
-                    source_artwork_id=artwork["id"],
+                    source_external_id=artwork["id"],
                     source_download_url=download_url,
                     source_page_url=artwork.get("url"),
                     artist=author,

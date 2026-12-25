@@ -35,8 +35,9 @@ class Sql:
         self,
         cursor: sqlite3.Cursor,
         name: SqlName,
-        params_cb: SqlParams,
-        params_context: dict,
+        params: SqlParamsStatic | None,
+        # params_cb: SqlParams,
+        # params_context: dict,
         fetch_with: SqlFetchWith,
     ):
         if fetch_with == None:
@@ -50,10 +51,18 @@ class Sql:
         if factory:
             cursor.row_factory = factory
         sql = self.get_sql(name)
-        if params_cb is None:
+        # if params_cb is None:
+        #     cursor.execute(sql)
+        # else:
+        #     params = params_cb(params_context)
+        #     if len(params) == 1:
+        #         cursor.execute(sql, params[0])
+        #     else:
+        #         cursor.executemany(sql, params)
+        if params is None:
             cursor.execute(sql)
         else:
-            params = params_cb(params_context)
+            # params = params_cb(params_context)
             if len(params) == 1:
                 cursor.execute(sql, params[0])
             else:
@@ -68,14 +77,15 @@ class Sql:
         fetch_with: SqlFetchWith,
     ):
         cursor = self.connection.cursor()
-        params_cb = None if params__static is None else lambda _: params__static
+        # params_cb = None if params__static is None else lambda _: params__static
         try:
             cursor.execute("BEGIN")
             result = self.__execute_one(
                 cursor,
                 name,
-                params_cb,
-                {},
+                params__static,
+                # params_cb,
+                # {},
                 fetch_with,
             )
             cursor.execute("COMMIT")
@@ -95,19 +105,24 @@ class Sql:
             cursor.execute("BEGIN")
             for name, params_cb, fetch_with in list:
                 response.setdefault(name, [])
+                if params_cb is None:
+                    params = None
+                else:
+                    params = params_cb(response)
                 response[name].append(
                     self.__execute_one(
                         cursor,
                         name,
-                        params_cb,
-                        response,
+                        params,
+                        # params_cb,
+                        # response,
                         fetch_with,
                     )
                 )
             cursor.execute("COMMIT")
         except Exception:
             if self.connection.in_transaction:
-                print("ROLLING BACK TRANSACTION")
+                print("ROLLING BACK TRANSACTION\n", params, "\n", response)
                 cursor.execute("ROLLBACK")
             raise
         finally:

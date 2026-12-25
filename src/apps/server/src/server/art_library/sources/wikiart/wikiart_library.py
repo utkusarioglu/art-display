@@ -26,6 +26,7 @@ class WikiArtLibrary:
         return (
             random_artist.artist,
             random_artwork,
+            random_artist.collections,
         )
 
     def add_artist(self, artist: dict):

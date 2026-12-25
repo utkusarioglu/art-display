@@ -1,5 +1,6 @@
 from art_library.artwork import ArtworkNew
 from art_library.artist import ArtistNew
+from art_library.collection import CollectionNew
 from app_storage.db.sql.sql import Sql
 from app_storage.db.init import INIT_SQL
 
@@ -44,6 +45,36 @@ class Db:
         )
         assert result, "Raw data insert cannot return None"
         return result[0]["source_raw_data_id"]
+
+    def save_collection_list(self, a: list[CollectionNew]):
+        result = self.sql.execute_many(
+            [
+                (
+                    "v2/collection/collections/insert",
+                    lambda _: [n.to_collections_table() for n in a],
+                    True,
+                ),
+                (
+                    "v2/collection/collection_artist_assoc/insert",
+                    lambda r: [
+                        {
+                            **n.to_collection_artist_assoc_table(),
+                            "collection_id": r["v2/collection/collections/insert"][0][
+                                i
+                            ]["collection_id"],
+                        }
+                        for i, n in enumerate(a)
+                    ],
+                    None,
+                ),
+                # (
+                #     "v2/source/source_meta/insert",
+                #     lambda r: [
+                #     ],
+                # None,
+                # ),
+            ]
+        )
 
     def save_artist(
         self,

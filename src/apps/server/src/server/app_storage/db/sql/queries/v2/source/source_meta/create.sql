@@ -5,6 +5,6 @@ CREATE TABLE IF NOT EXISTS "source_meta" (
   -- id that the source has given to the data it stores
   -- this data is not meaningful to this application but it is 
   -- meaningful to the source
-  , "source_artwork_id" TEXT
+  , "source_external_id" TEXT
   , "source_download_url" TEXT NOT NULL
 )

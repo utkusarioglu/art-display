@@ -1,1 +1,1 @@
-SELECT * FROM artists_agg_v
+SELECT * FROM artist_agg_v

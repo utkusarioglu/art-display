@@ -105,7 +105,7 @@ class ArtworkNew:
     source_raw_data: bytes
     source_raw_data_content_type: str  # application/json text/plain etc
     artist_id: str
-    source_artwork_id: str
+    source_external_id: str
     source_download_url: str
     source_page_url: Union[str, None]
     source_code: str
@@ -182,7 +182,7 @@ class ArtworkNew:
 
     def to_source_meta_table(self):
         return {
-            "source_artwork_id": self.source_artwork_id,
+            "source_external_id": self.source_external_id,
             "source_download_url": self.source_download_url,
         }
 

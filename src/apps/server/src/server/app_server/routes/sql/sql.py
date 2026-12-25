@@ -64,6 +64,10 @@ EXAMPLES = [
         "Everything about every artist",
         "/sql?name=v2/artist/artists/aggregate",
     ),
+    (
+        "Every collection",
+        "/sql?name=v2/collection/collections/v_agg",
+    ),
 ]
 
 

@@ -1,4 +1,4 @@
-CREATE VIEW IF NOT EXISTS artists_agg_v AS
+CREATE VIEW IF NOT EXISTS "artist_agg_v" AS
   SELECT 
     -- artists table
     "artists"."artist_id" AS artist__artist_id

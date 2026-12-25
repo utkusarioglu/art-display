@@ -100,9 +100,6 @@ class WikiArt(PluginCommon, IPlugin):
                 params={"id": artist_id, "imageFormat": "HD"},
             )
             data = response.json()
-            # with open("works.json", "w") as f:
-            #     f.write(response.text)
-            # print("works written")
             return data
         except Exception as e:
             print("artist_works", e)
@@ -116,12 +113,6 @@ class WikiArt(PluginCommon, IPlugin):
                 self.library.add_work(work)
         except Exception as e:
             print("artist_works", e)
-
-    # def print(self):
-    #     s = str(self.library)
-    #     with open("all.json", "w") as f:
-    #         f.write(s)
-    #     print("must be written", s[0:100])
 
     def __convert_microsoft_json_date(self, date_str: str | None) -> datetime | None:
         if date_str is None:
@@ -139,7 +130,11 @@ class WikiArt(PluginCommon, IPlugin):
     def get_new(self) -> ArtworkSaved:
         if not self.is_connected:
             self.connect()
-        artist, artwork = self.library.get_random_artwork()
+        (
+            artist,
+            artwork,
+            collections,
+        ) = self.library.get_random_artwork()
 
         source_url = f"{SOURCE_BASE_URL}/{artist.url}/{artwork.url}"
 
@@ -165,12 +160,14 @@ class WikiArt(PluginCommon, IPlugin):
             )
         )
 
+        self._save_new_collection_list(collections)
+
         return self._save_new_artwork(
             ArtworkNew(
                 source_raw_data=artwork.raw_data,
                 source_raw_data_content_type="application/json",
                 artist_id=artist_id,
-                source_artwork_id=artwork.id,
+                source_external_id=artwork.id,
                 source_download_url=artwork.image,
                 source_page_url=source_url,
                 artist=artist.artistName,
