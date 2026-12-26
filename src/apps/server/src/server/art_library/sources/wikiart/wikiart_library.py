@@ -3,7 +3,6 @@ from dataclasses import asdict
 import requests
 import random
 from art_library.sources.wikiart.wikiart_types import (
-    WikiArtArtist,
     WikiArtArtwork,
 )
 from art_library.portfolio import ArtistPortfolio

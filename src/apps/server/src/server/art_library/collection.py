@@ -6,7 +6,7 @@ from art_library.utils import string_normalize
 class CollectionNew:
     title: str
     source_collection_id: str
-    artist_id: str
+    source_external_artist_id: str
     collection_type: str
 
     def to_collections_table(self):
@@ -21,4 +21,4 @@ class CollectionNew:
         }
 
     def to_collection_artist_assoc_table(self):
-        return {"artist_id": self.artist_id}
+        return {"artist_id": self.source_external_artist_id}
