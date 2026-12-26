@@ -35,41 +35,6 @@ def get_sql_query(handler: RequestHandlerInterface, query):
     handler.wfile.write(payload)
 
 
-# EXAMPLES = [
-#     (
-#         "All Artworks",
-#         "/sql?name=v2/artwork/artworks/all",
-#     ),
-#     (
-#         "Artwork and Artist details for <code>artwork_id = 1</code>",
-#         '/sql?name=v2/artwork/artworks/artwork_n_artist_of_artwork_id&param={"artwork_id":1}',
-#     ),
-#     (
-#         "All Events",
-#         "/sql?name=v2/events/all",
-#     ),
-#     (
-#         "All <code>artwork/random</code> events",
-#         '/sql?name=v2/events/of_type&param={"event_type":"artwork/random"}',
-#     ),
-#     (
-#         "All sqlite tables",
-#         '/sql?name=v2/sqlite/of_type&param={"type":"table"}',
-#     ),
-#     (
-#         "Everything about every artwork",
-#         "/sql?name=v2/artwork/artworks/aggregate",
-#     ),
-#     (
-#         "Everything about every artist",
-#         "/sql?name=v2/artist/artists/aggregate",
-#     ),
-#     (
-#         "Every collection",
-#         "/sql?name=v2/collection/collections/v_agg",
-#     ),
-# ]
-
 SQL = "/sql/query"
 
 EXAMPLES = [
@@ -91,7 +56,7 @@ EXAMPLES = [
     },
     {
         "title": "All sqlite tables",
-        "href": f'/{SQL}?name=v2/sqlite/of_type&param={{"type":"table"}}',
+        "href": f'{SQL}?name=v2/sqlite/of_type&param={{"type":"table"}}',
     },
     {
         "title": "Everything about every artwork",
@@ -103,24 +68,12 @@ EXAMPLES = [
     },
     {
         "title": "Every collection",
-        "href": f"{SQL}?name=v2/collection/collections/v_agg",
+        "href": f"{SQL}?name=v2/collection/collections/agg",
     },
 ]
 
 
-# def __create_a(s: tuple[str, str]) -> str:
-#     title = s[0]
-#     url = escape(s[1])
-#     return f"""<a href="{url}" target="_blank">
-#         <div style="background-color: #ddd; margin-bottom: 1em; padding:0.5em 1em;">
-#             <h3 style="margin: 0;">{title}</h3>
-#             <code>{url}</code>
-#         </div>
-#     </a>"""
-
-
 def get_sql_examples(handler: RequestHandlerInterface, query):
-    # payload = "".join([__create_a(e) for e in EXAMPLES]).encode("utf-8")
     payload = json.dumps(EXAMPLES).encode("utf-8")
 
     handler.send_response(200)
