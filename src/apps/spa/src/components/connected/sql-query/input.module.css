@@ -1,0 +1,30 @@
+.form {
+  padding: 1rem;
+  display: grid;
+  grid-template-rows: min-content max-content;
+  /* grid-template-columns: 2fr 1fr; */
+  gap: 1rem;
+}
+
+.input {
+  background-color: #202020;
+  border: none;
+  padding: 0.5em 1em;
+  color: white;
+  outline: none;
+  box-sizing: border-box;
+  text-align: inherit;
+  appearance: none;
+  line-height: normal;
+}
+
+.name {
+  margin: 0;
+  height: max-content;
+}
+
+.args {
+  min-height: 70px;
+  resize: vertical;
+  margin: 0;
+}
