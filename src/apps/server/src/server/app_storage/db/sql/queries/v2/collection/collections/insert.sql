@@ -1,11 +1,11 @@
 INSERT INTO "collections" (
   "collection_type"
-  , "title"
+  , "normalized_title"
 )
 VALUES 
   (
     :collection_type
-    , :title
+    , :normalized_title
   )
 RETURNING
   "collection_id"

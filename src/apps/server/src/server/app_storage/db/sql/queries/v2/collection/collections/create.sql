@@ -6,5 +6,7 @@ CREATE TABLE IF NOT EXISTS "collections" (
 
   -- periods, series, dictionaries, artists
   , "collection_type" TEXT NOT NULL
-  , "title" TEXT NOT NULL
+  , "normalized_title" TEXT NOT NULL
+
+  , UNIQUE("collection_type", "normalized_title")
 )

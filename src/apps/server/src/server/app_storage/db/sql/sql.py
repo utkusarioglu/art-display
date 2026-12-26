@@ -38,14 +38,11 @@ class Sql:
         params: SqlParamsStatic | None,
         fetch_with: SqlFetchWith,
     ):
-        if fetch_with == None:
-            factory = None
+        factory = None
         if fetch_with == True:
             factory = dict_factory
         elif callable(fetch_with):
             factory = fetch_with
-        else:
-            RuntimeError(f"Unrecognized `fetch_with` value: {fetch_with}")
         if factory:
             cursor.row_factory = factory
         sql = self.get_sql(name)

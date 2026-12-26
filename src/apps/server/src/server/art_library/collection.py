@@ -1,4 +1,5 @@
 from dataclasses import dataclass
+from art_library.utils import string_normalize
 
 
 @dataclass
@@ -11,7 +12,7 @@ class CollectionNew:
     def to_collections_table(self):
         return {
             "collection_type": self.collection_type,
-            "title": self.title,
+            "normalized_title": string_normalize(self.title),
         }
 
     def to_collection_meta_table(self):

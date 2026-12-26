@@ -24,14 +24,22 @@ class Storage:
     def save_collection_list(self, n: list[CollectionNew]):
         self.db.save_collection_list(n)
 
-    def save_image(self, artwork: ArtworkNew) -> str:
+    def save_genre_list(self, n: list[str]):
+        results = self.db.save_genre_list(n)
+        return list(set(results))
+
+    def save_artwork(self, artwork: ArtworkNew) -> str:
         image_id = self.db.save_artwork(artwork)
         self.store.save(artwork.object_key, artwork.image)
         return image_id
 
+    def get_object_only(self, key: str) -> bytes:
+        image_bytes = self.store.read(key)
+        return image_bytes
+
     def get_object(self, key: str) -> dict:
         object = self.db.get_object_of_key(key)
-        image_bytes = self.store.read(key)
+        image_bytes = self.get_object_only(key)
         return {
             "image": image_bytes,
             "content_type": object["content_type"],
@@ -67,10 +75,6 @@ class Storage:
         assert references, f"no references: {references}"
         artwork["references"] = references
         return artwork
-
-    # @only_one
-    # def get_image_details(self, image_id: str):
-    #     return self.db.get_artwork_details(image_id)
 
     @at_least_one
     def get_image_of_source(self, source_code: str):

@@ -74,7 +74,7 @@ class PluginCommon(IPlugin):
         self,
         a: ArtworkNew,
     ) -> ArtworkSaved:
-        image_id = storage.save_image(a)
+        image_id = storage.save_artwork(a)
         return ArtworkSaved(
             source_url=a.source_page_url,
             artwork_id=image_id,
@@ -106,7 +106,7 @@ class PluginCommon(IPlugin):
             self.SOURCE_METADATA["source_code"],
         )
         row = random.choice(rows)
-        image = storage.get_object(row["object_key"])
+        image_bytes = storage.get_object_only(row["object_key"])
         return ArtworkSaved(
             artwork_id=row["artwork_id"],
             source_url=row["source_url"],
@@ -120,7 +120,7 @@ class PluginCommon(IPlugin):
             art_type=row["art_type"],
             current_location=row["current_location"],
             content_type=row["content_type"],
-            image=image,
+            image=image_bytes,
             hash=row["hash"],
             extname=row["extname"],
             size=row["size"],

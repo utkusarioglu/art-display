@@ -12,7 +12,6 @@ from art_library.types import (
     ArtworkSelectionFilters,
     LibraryArtworkDetails,
 )
-from art_library.TEST_collection import test
 
 ART_SOURCES = config.get_art_library_sources()
 ART_SOURCE_WEIGHTS = config.get_art_library_source_weights()
@@ -57,7 +56,6 @@ class ArtLibrary:
         return artwork.width < screen_size[0] and artwork.height < screen_size[1]
 
     def get_random_work(self, filters: ArtworkSelectionFilters) -> LibraryArtwork:
-        test()
         screen_size = filters["screen_size"]
         artwork = self.__get_new_image()
         if self.__is_artwork_small(screen_size, artwork):

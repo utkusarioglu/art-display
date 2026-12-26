@@ -5,6 +5,7 @@ from app_server.routes.art.details import get_art_details
 from app_server.routes.sql.sql import get_sql_query, get_sql_examples
 from app_server.routes.spa.spa import get_spa
 from app_server.routes.app.local import get_pyz, get_log
+from app_server.routes.app.test import get_test
 from app_server.routes.app.sys import (
     get_app_pull_restart,
     get_app_restart,
@@ -41,6 +42,7 @@ ROUTES: RouteSpecDict = {
             "/app": {
                 "GET": get_sh,
             },
+            "/app/test": {"GET": get_test},
             "/app/pyz": {
                 "GET": get_pyz,
             },

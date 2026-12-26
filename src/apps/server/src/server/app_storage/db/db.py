@@ -25,6 +25,17 @@ class Db:
         assert object
         return object
 
+    def save_genre_list(self, names: list[str]) -> list[str]:
+        normalized_names = [name.lower() for name in names]
+        params = lambda _: [{"normalized_name": n} for n in normalized_names]
+        result = self.sql.execute_many(
+            [
+                ("v2/genre/genres/insert", params, False),
+                ("v2/genre/genres/of_normalized_name", params, True),
+            ]
+        )
+        return [v["genre_id"] for v in result["v2/genre/genres/of_normalized_name"][0]]
+
     def get_all_object(self):
         return self.sql.execute_one("v2/object/objects/all", None, True)
 
@@ -154,6 +165,7 @@ class Db:
         )
 
     def save_artwork(self, artwork: ArtworkNew) -> str:
+        genre_ids = self.save_genre_list(artwork.genres)
         result = self.sql.execute_many(
             [
                 (
@@ -170,6 +182,20 @@ class Db:
                     "v2/artwork/artworks/insert",
                     lambda _: [artwork.to_artworks_table()],
                     True,
+                ),
+                ("v2/genre/genres/insert", lambda _: artwork.to_genres_table(), True),
+                (
+                    "v2/artwork/artwork_genre_assoc/insert",
+                    lambda r: [
+                        {
+                            "genre_id": g["genre_id"],
+                            "artwork_id": r["v2/artwork/artworks/insert"][0][0][
+                                "artwork_id"
+                            ],
+                        }
+                        for g in r["v2/genre/genres/insert"][0]
+                    ],
+                    None,
                 ),
                 (
                     "v2/artwork/artwork_source_raw_data_assoc/insert",

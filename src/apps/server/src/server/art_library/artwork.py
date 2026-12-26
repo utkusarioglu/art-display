@@ -5,6 +5,7 @@ import hashlib
 from PIL import Image, ImageStat
 from io import BytesIO
 import json
+from art_library.utils import string_normalize
 
 
 class ImageTable(TypedDict):
@@ -38,6 +39,7 @@ class ArtworkClient(TypedDict):
     height: int
     current_location: Union[str, None]
     brightness: float
+    genres: list[ArtworkGenre]
 
 
 class ArtworkObject(TypedDict):
@@ -55,6 +57,11 @@ class ArtworkRandomToClient(
     details_url: str
     image_id: str
     image_url: str
+
+
+class ArtworkGenre(TypedDict):
+    genre_id: str
+    normalized_name: str
 
 
 @dataclass
@@ -79,6 +86,7 @@ class ArtworkSaved:
     width: int
     height: int
     brightness: float
+    genres: list[ArtworkGenre] = field(default_factory=list)
 
     def to_client(self) -> ArtworkClient:
         return {
@@ -97,6 +105,7 @@ class ArtworkSaved:
             "art_type": self.art_type,
             "source_code": self.source_code,
             "brightness": self.brightness,
+            "genres": self.genres,
         }
 
 
@@ -120,6 +129,7 @@ class ArtworkNew:
     current_location: Union[str, None]
     content_type: str
     image: bytes
+    genres: list[str] = field(default_factory=list)
     hash: str = field(init=False)
     extname: str = field(init=False)
     size: int = field(init=False)
@@ -141,23 +151,8 @@ class ArtworkNew:
             self.height = height
             self.brightness = ImageStat.Stat(image.convert("L")).mean[0]
 
-    # OBSOLETE
-    def to_image_table(self) -> ImageTable:
-        return {
-            "download_url": self.source_download_url,
-            "source_url": self.source_page_url,
-            "source_code": self.source_code,
-            "artist": self.artist,
-            "title": self.title,
-            "description": self.description,
-            "start_date": self.start_date,
-            "completion_date": self.completion_date,
-            "width": self.width,
-            "height": self.height,
-            "current_location": self.current_location,
-            "origin": self.creation_location,
-            "art_type": self.art_type,
-        }
+    def to_genres_table(self):
+        return [{"normalized_name": string_normalize(n)} for n in self.genres]
 
     def to_source_raw_data_table(self):
         return {
