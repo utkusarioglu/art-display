@@ -1,0 +1,19 @@
+.ul {
+  display: flex;
+  justify-content: center;
+  gap: 1em;
+  list-style: none;
+  background-color: #151515;
+}
+
+.link {
+  padding: 1em 2em;
+  text-decoration: none;
+  background-color: #202020;
+  color: #ccc;
+  display: block;
+
+  &:hover {
+    background-color: #252525;
+  }
+}

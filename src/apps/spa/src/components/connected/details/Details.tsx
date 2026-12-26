@@ -8,6 +8,7 @@ import style from "./details.module.css";
 import { Frame } from "../../views/frame/Frame";
 import { ImageDisplay } from "../../views/image-display/ImageDisplay";
 import { useInteract } from "../../../hooks/interact/interact.mts";
+import { Json } from "../../views/json/Json";
 
 const ankiFront = (val: string) =>
   `
@@ -87,12 +88,7 @@ const DetailsContent: FC<DetailsContentProps> = ({ details }) => {
 
 const DetailsArtwork: FC<UseArtworkDetailsResolved> = ({ artwork }) => {
   const [dataOpen, setDataOpen] = useState(false);
-  const interact = useInteract(artwork.artworkId);
-  // artwork.references.push({
-  //   type: "aa",
-  //   description: "fake",
-  //   url: "yes",
-  // });
+  const interact = useInteract(artwork);
   return (
     <>
       <ImageDisplay
@@ -100,25 +96,32 @@ const DetailsArtwork: FC<UseArtworkDetailsResolved> = ({ artwork }) => {
         backgroundEnabled={true}
         cursorDisabled={false}
         height="50svh"
+        attachAnchor={true}
       />
       <div className={style.interact}>
         <button
-          onClick={() => interact.vibe()}
+          onClick={interact.vibe}
           className={[style.interactButton, style.interactVibe].join(" ")}
         >
           Vibe
         </button>
         <button
-          onClick={() => interact.like()}
+          onClick={interact.like}
           className={[style.interactButton, style.interactLike].join(" ")}
         >
           Like
         </button>
         <button
-          onClick={() => interact.dislike()}
+          onClick={interact.dislike}
           className={[style.interactButton, style.interactDislike].join(" ")}
         >
           Dislike
+        </button>
+        <button
+          className={[style.interactButton, style.interactDownload].join(" ")}
+          onClick={interact.download}
+        >
+          Download ▼
         </button>
       </div>
       <div className={style.shim} />
@@ -170,13 +173,20 @@ const DetailsArtwork: FC<UseArtworkDetailsResolved> = ({ artwork }) => {
         </button>
       </div>
       <button
-        className={[style.button, style.buttonSecondary].join(" ")}
+        className={[
+          style.button,
+          dataOpen ? style.buttonEnabled : style.buttonSecondary,
+        ].join(" ")}
         onClick={() => setDataOpen((v) => !v)}
       >
         Data
       </button>
       {dataOpen ? (
-        <pre className={style.pre}>{JSON.stringify(artwork, null, 2)}</pre>
+        <pre className={style.pre}>
+          <code>
+            <Json code={JSON.stringify(artwork, null, 2)} />
+          </code>
+        </pre>
       ) : null}
     </>
   );

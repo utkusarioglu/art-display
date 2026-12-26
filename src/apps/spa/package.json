@@ -10,8 +10,11 @@
   },
   "dependencies": {
     "@types/qrcode": "^1.5.6",
+    "hast-util-to-jsx-runtime": "^2.3.7",
     "preact": "^11.2.0",
     "qrcode": "^1.5.4",
+    "refractor": "^5.0.0",
+    "swr": "^2.5.1",
     "wouter-preact": "^3.13.0"
   },
   "devDependencies": {
