@@ -2,7 +2,7 @@ from app_server.types import RouteSpecDict
 from app_server.routes.object.object import get_object
 from app_server.routes.art.random import get_art_random
 from app_server.routes.art.details import get_art_details
-from app_server.routes.sql.sql import get_sql, get_sql_examples
+from app_server.routes.sql.sql import get_sql_query, get_sql_examples
 from app_server.routes.spa.spa import get_spa
 from app_server.routes.app.local import get_pyz, get_log
 from app_server.routes.app.sys import (
@@ -75,11 +75,11 @@ ROUTES: RouteSpecDict = {
     ),
     **(
         {
-            "/sql": {
-                "GET": get_sql,
-            },
-            "/sql/examples": {
+            "/api/sql": {
                 "GET": get_sql_examples,
+            },
+            "/api/sql/query": {
+                "GET": get_sql_query,
             },
         }
         if ENABLE_SQL_ROUTES

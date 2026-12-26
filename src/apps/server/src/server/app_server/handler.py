@@ -64,6 +64,7 @@ class HttpHandler(RequestHandlerInterface):
         self.send_header(
             "Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS"
         )
+        self.send_header("Content-Disposition", "attachment")
         self.send_header("Access-Control-Max-Age", "86400")
         self.add_cors_headers()
         self.end_headers()

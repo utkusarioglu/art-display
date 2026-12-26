@@ -36,8 +36,6 @@ class Sql:
         cursor: sqlite3.Cursor,
         name: SqlName,
         params: SqlParamsStatic | None,
-        # params_cb: SqlParams,
-        # params_context: dict,
         fetch_with: SqlFetchWith,
     ):
         if fetch_with == None:
@@ -51,24 +49,19 @@ class Sql:
         if factory:
             cursor.row_factory = factory
         sql = self.get_sql(name)
-        # if params_cb is None:
-        #     cursor.execute(sql)
-        # else:
-        #     params = params_cb(params_context)
-        #     if len(params) == 1:
-        #         cursor.execute(sql, params[0])
-        #     else:
-        #         cursor.executemany(sql, params)
         if params is None:
             cursor.execute(sql)
+            if factory:
+                return cursor.fetchall()
         else:
-            # params = params_cb(params_context)
-            if len(params) == 1:
-                cursor.execute(sql, params[0])
+            if factory:
+                results = []
+                for row in params:
+                    cursor.execute(sql, row)
+                    results.extend(cursor.fetchall())
+                return results
             else:
                 cursor.executemany(sql, params)
-        if factory:
-            return cursor.fetchall()
 
     def execute_one(
         self,
@@ -77,15 +70,12 @@ class Sql:
         fetch_with: SqlFetchWith,
     ):
         cursor = self.connection.cursor()
-        # params_cb = None if params__static is None else lambda _: params__static
         try:
             cursor.execute("BEGIN")
             result = self.__execute_one(
                 cursor,
                 name,
                 params__static,
-                # params_cb,
-                # {},
                 fetch_with,
             )
             cursor.execute("COMMIT")
@@ -110,14 +100,7 @@ class Sql:
                 else:
                     params = params_cb(response)
                 response[name].append(
-                    self.__execute_one(
-                        cursor,
-                        name,
-                        params,
-                        # params_cb,
-                        # response,
-                        fetch_with,
-                    )
+                    self.__execute_one(cursor, name, params, fetch_with)
                 )
             cursor.execute("COMMIT")
         except Exception:

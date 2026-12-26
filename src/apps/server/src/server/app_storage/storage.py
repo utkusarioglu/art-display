@@ -29,8 +29,14 @@ class Storage:
         self.store.save(artwork.object_key, artwork.image)
         return image_id
 
-    def get_object(self, key: str) -> bytes:
-        return self.store.read(key)
+    def get_object(self, key: str) -> dict:
+        object = self.db.get_object_of_key(key)
+        image_bytes = self.store.read(key)
+        return {
+            "image": image_bytes,
+            "content_type": object["content_type"],
+            "size": object["size"],
+        }
 
     def save_source_raw_data(self, raw_data: dict) -> str:
         return self.db.save_source_raw_data(raw_data)

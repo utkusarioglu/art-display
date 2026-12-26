@@ -13,6 +13,18 @@ class Db:
     def __create_tables(self):
         self.sql.execute_many(INIT_SQL)
 
+    def get_object_of_key(self, key: str) -> dict:
+        hash = key.split(".")[0]
+        object = self.sql.execute_one(
+            "v2/object/objects/of_hash",
+            [{"hash": hash}],
+            True,
+        )
+        assert object
+        object = object[0]
+        assert object
+        return object
+
     def get_all_object(self):
         return self.sql.execute_one("v2/object/objects/all", None, True)
 

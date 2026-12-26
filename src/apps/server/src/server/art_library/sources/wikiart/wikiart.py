@@ -68,20 +68,12 @@ class WikiArt(PluginCommon, IPlugin):
                 f"{BASE_URL}/UpdatedArtists", params={"fromDate": 0}
             )
             data = response.json()
-            # with open("artists.json", "w", encoding="utf-8") as f:
-            #     f.write(json.dumps(data))
-            # print("artists written")
             return data
         except Exception as e:
             print("_fetch_artists failed:", e)
 
-    def _read_from_disk(self, filename: str):
-        with open(filename, "r") as f:
-            return json.loads(f.read())
-
     def get_updated_artists(self):
         try:
-            # data = self._read_from_disk("artists.json")
             data = self._fetch_updated_artists()
             assert data, "Artist fetch needs to succeed"
             paginationToken: str = data["paginationToken"]
@@ -108,9 +100,8 @@ class WikiArt(PluginCommon, IPlugin):
         try:
             data = self._fetch_artist_works(artist_id)
             assert data
-            # data = self._read_from_disk("works.json")
             for work in data["data"]:
-                self.library.add_work(work)
+                self.library.add_short_work(work)
         except Exception as e:
             print("artist_works", e)
 
@@ -119,12 +110,9 @@ class WikiArt(PluginCommon, IPlugin):
             return None
         try:
             timestamp_ms = int(date_str[6:-2])
-            print(timestamp_ms)
             date = EPOCH + timedelta(milliseconds=timestamp_ms)
-            # date = datetime.fromtimestamp(timestamp_ms / 1000, tz=timezone.utc)
             return date
         except Exception as e:
-            print("e", e)
             return None
 
     def get_new(self) -> ArtworkSaved:
