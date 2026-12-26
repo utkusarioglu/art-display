@@ -23,6 +23,7 @@ CREATE_LIST = [
     "v2/artwork/artwork_source_meta_assoc/create",
     "v2/artwork/artwork_genre_assoc/create",
     "v2/artwork/artworks/v_aggregate",
+    "v2/artwork/artwork_genre_assoc/v_agg",
     #
     # Source root
     "v2/source/source_raw_data/create",

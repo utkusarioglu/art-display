@@ -1,5 +1,6 @@
 from art_library.artwork import ArtworkNew
 from app_storage.db.types import ExecuteManyItem
+from app_storage.db.execs.genre import save_genre
 
 
 def save_artwork(artwork: ArtworkNew) -> list[ExecuteManyItem]:
@@ -19,7 +20,7 @@ def save_artwork(artwork: ArtworkNew) -> list[ExecuteManyItem]:
             lambda _: [artwork.to_artworks_table()],
             True,
         ),
-        ("v2/genre/genres/insert", lambda _: artwork.to_genres_table(), True),
+        *save_genre(artwork),
         (
             "v2/artwork/artwork_genre_assoc/insert",
             lambda r: [
@@ -27,7 +28,7 @@ def save_artwork(artwork: ArtworkNew) -> list[ExecuteManyItem]:
                     "genre_id": g["genre_id"],
                     "artwork_id": r["v2/artwork/artworks/insert"][0][0]["artwork_id"],
                 }
-                for g in r["v2/genre/genres/insert"][0]
+                for g in r["v2/genre/genres/of_normalized_name"][0]
             ],
             None,
         ),

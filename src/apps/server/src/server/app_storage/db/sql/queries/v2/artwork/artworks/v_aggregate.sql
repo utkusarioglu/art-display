@@ -45,6 +45,9 @@ CREATE VIEW IF NOT EXISTS "artwork_agg_v" AS
     -- artwork artist
     , "artwork_artist_assoc"."artist_id" AS artwork__artist_id
     
+    -- genres (array)
+    , json_group_array("artwork_genre_assoc_v"."artwork_genre_assoc_v__normalized_name") 
+      AS "artwork__genres__normalized_names_json"
   FROM "artworks"
   JOIN "artwork_artist_assoc" 
     ON "artwork_artist_assoc"."artwork_id" = "artworks"."artwork_id"
@@ -64,4 +67,7 @@ CREATE VIEW IF NOT EXISTS "artwork_agg_v" AS
     ON "artwork_source_meta_assoc"."artwork_id" = "artworks"."artwork_id"
   JOIN "source_meta" AS artwork_source_meta
     ON "artwork_source_meta_assoc"."source_meta_id" = artwork_source_meta."source_meta_id"
+  LEFT JOIN "artwork_genre_assoc_v"
+    ON "artwork_genre_assoc_v"."artwork_genre_assoc_v__artwork_id" = "artworks"."artwork_id"
+  GROUP BY "artworks"."artwork_id"
   ;
