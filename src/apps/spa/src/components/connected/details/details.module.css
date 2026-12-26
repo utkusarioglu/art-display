@@ -35,7 +35,7 @@
 
 .interact {
   display: grid;
-  grid-template-columns: 2fr 1fr 1fr;
+  grid-template-columns: 2fr 1fr 1fr 2fr;
 }
 
 .interactButton {
@@ -77,6 +77,14 @@
   }
 }
 
+.interactDownload {
+  background-color: #1449ac;
+
+  &:hover {
+    background-color: #1652c0;
+  }
+}
+
 .buttonPrimary {
   background-color: #095a38;
 
@@ -90,6 +98,14 @@
 
   &:hover {
     background-color: #252525;
+  }
+}
+
+.buttonEnabled {
+  background-color: #095a38;
+
+  &:hover {
+    background-color: #196a38;
   }
 }
 

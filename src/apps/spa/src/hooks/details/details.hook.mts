@@ -41,6 +41,7 @@ export function useArtworkDetails(imageId: string | undefined) {
             objectKey: res.artwork__object__object_key, // TODO
             artType: res.artwork__art_type,
             sourceCode: res.artwork__source__source_code,
+            contentType: res.artwork__object__content_type,
             dateStr: makeDateString(
               +res.artwork__start_date,
               +res.artwork__completion_date,

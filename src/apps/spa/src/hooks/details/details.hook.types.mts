@@ -11,6 +11,7 @@ export interface ArtworkDetailsSchema {
   // imageId: string;
   extname: string;
   // sourceUrl: string;
+  contentType: string;
   height: number;
   width: number;
   objectId: string;

@@ -1,0 +1,24 @@
+.container {
+  margin-block: 1rem;
+}
+
+.link {
+  padding: 1rem;
+  display: block;
+  background-color: #151515;
+  color: white;
+  margin-bottom: 1rem;
+  text-decoration: none;
+
+  &:hover {
+    background-color: #252525;
+  }
+}
+
+.heading {
+  margin-bottom: 0.5em;
+}
+
+.href {
+  color: #ccc;
+}
