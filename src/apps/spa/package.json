@@ -11,6 +11,7 @@
   "dependencies": {
     "@types/qrcode": "^1.5.6",
     "hast-util-to-jsx-runtime": "^2.3.7",
+    "markdown-to-jsx": "^9.12.1",
     "preact": "^11.2.0",
     "qrcode": "^1.5.4",
     "refractor": "^5.0.0",

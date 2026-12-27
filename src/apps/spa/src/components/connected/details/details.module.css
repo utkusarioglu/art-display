@@ -1,3 +1,13 @@
+.hgroup {
+  padding-inline: 1rem;
+  margin-bottom: 1rem;
+}
+
+.section {
+  padding-inline: 1rem;
+  margin-block: 1rem;
+}
+
 .image {
   height: 50vh;
   background-size: contain;
@@ -7,7 +17,7 @@
 
 .heading {
   display: block;
-  padding-inline: 1rem;
+  /* padding-inline: 1rem; */
   margin-block: 0.4rem;
   font-weight: 900;
 }
@@ -140,4 +150,8 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 1rem;
+}
+
+.normalizedName {
+  display: block;
 }

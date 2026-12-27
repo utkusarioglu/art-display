@@ -9,6 +9,7 @@ import { Frame } from "../../views/frame/Frame";
 import { ImageDisplay } from "../../views/image-display/ImageDisplay";
 import { useInteract } from "../../../hooks/interact/interact.mts";
 import { Json } from "../../views/json/Json";
+import Markdown from "markdown-to-jsx";
 
 const ankiFront = (val: string) =>
   `
@@ -127,26 +128,77 @@ const DetailsArtwork: FC<UseArtworkDetailsResolved> = ({ artwork }) => {
         </button>
       </div>
       <div className={style.shim} />
-      <h1 class={style.heading}>{artwork.title}</h1>
-      <h2 class={style.heading}>{artwork.artist}</h2>
-      <span class={style.heading}>{artwork.dateStr}</span>
-      <span class={style.heading}>{artwork.artType}</span>
-      <span class={style.heading}>
-        {artwork.width}×{artwork.height} ({artwork.aspectRatio})
-      </span>
-      <span class={style.heading}>{artwork.origin}</span>
-      <span class={style.heading}>{artwork.currentLocation}</span>
 
-      <h3>Source</h3>
-      <span class={style.heading}>{artwork.sourceCode}</span>
+      <hgroup className={style.hgroup}>
+        <h1 class={style.heading}>{artwork.title}</h1>
+        <h2 class={style.heading}>{artwork.artist}</h2>
+        <span class={style.heading}>{artwork.dateStr}</span>
+        <span class={style.heading}>{artwork.artType}</span>
+        <span class={style.heading}>
+          {artwork.width}×{artwork.height} ({artwork.aspectRatio})
+        </span>
+      </hgroup>
 
-      <h3>Description</h3>
-      <p className={style.description}>{artwork.description}</p>
+      {artwork.origin ? (
+        <section>
+          <h3>Creation Location</h3>
+          <span class={style.heading}>{artwork.origin}</span>
+        </section>
+      ) : null}
 
-      <h3>Genres</h3>
-      {artwork.genres.map(({ name }) => (
-        <span key={name}>{name}</span>
-      ))}
+      {artwork.currentLocation ? (
+        <section>
+          <h3>Current Location</h3>
+          <span class={style.heading}>{artwork.currentLocation}</span>
+        </section>
+      ) : null}
+
+      <section className={style.section}>
+        <h3>Source</h3>
+        <span class={style.heading}>{artwork.sourceCode}</span>
+      </section>
+
+      {artwork.description ? (
+        <section className={style.section}>
+          <h3>Description</h3>
+          <Markdown>{artwork.description}</Markdown>
+          {/* <p className={style.description}>{artwork.description}</p> */}
+        </section>
+      ) : null}
+
+      {[
+        {
+          title: "Genres",
+          content: artwork.genres,
+        },
+        {
+          title: "Styles",
+          content: artwork.styles,
+        },
+        {
+          title: "Tags",
+          content: artwork.tags,
+        },
+        {
+          title: "Media",
+          content: artwork.mediums,
+        },
+        {
+          title: "Venues",
+          content: artwork.venues,
+        },
+      ].map(({ title, content }) =>
+        content.length ? (
+          <section className={style.section} key={title}>
+            <h3>{title}</h3>
+            {content.map(({ name }) => (
+              <span className={style.normalizedName} key={name}>
+                {name}
+              </span>
+            ))}
+          </section>
+        ) : null,
+      )}
 
       <div className={style.shim} />
 
