@@ -1,5 +1,6 @@
 from typing import TypedDict, Union, Any
 from dataclasses import dataclass, field
+from .description import wikiart_to_markdown
 
 
 class WikiArtDict(TypedDict):
@@ -31,6 +32,9 @@ class WikiArtArtist:
     originalArtistName: str
     relatedArtists: list[str]
 
+    def __post_init__(self):
+        self.biography = wikiart_to_markdown(self.biography or "")
+
 
 @dataclass
 class WikiArtArtwork:
@@ -58,3 +62,6 @@ class WikiArtArtwork:
     galleries: list[str] = field(default_factory=list)
     tags: list[str] = field(default_factory=list)
     dictionaries: list[str] = field(default_factory=list)
+
+    def __post_init__(self):
+        self.description = wikiart_to_markdown(self.description or "")

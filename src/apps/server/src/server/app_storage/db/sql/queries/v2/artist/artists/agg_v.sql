@@ -1,7 +1,7 @@
 CREATE VIEW IF NOT EXISTS "artist__agg_v" AS
   SELECT 
     -- artists table
-    "artists"."artist_id" AS artist__artist_id
+    "artists"."artist_id" AS artist_id
     , "artists"."created_at" AS artist__created_at
     , "artists"."full_name" AS artist__full_name
     , "artists"."original_name" AS artist__original_name

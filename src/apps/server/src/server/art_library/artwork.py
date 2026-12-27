@@ -230,11 +230,18 @@ class ArtworkNew:
         }
 
     def to_references_table(self):
-        return {
-            "reference_url": self.source_page_url,
-            "reference_type": "source_page",
-            "reference_description": "Artwork source",
-        }
+        return [
+            {
+                "reference_url": self.source_page_url,
+                "reference_type": "source_page",
+                "reference_description": "Artwork Source Page",
+            },
+            {
+                "reference_url": self.source_download_url,
+                "reference_type": "source_image",
+                "reference_description": "Artwork Source Image",
+            },
+        ]
 
     def to_artwork_source_assoc_table(self):
         return {

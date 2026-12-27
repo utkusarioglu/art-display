@@ -1,7 +1,7 @@
 CREATE VIEW IF NOT EXISTS "artwork__agg_v" AS
   SELECT
     -- artworks
-    "artworks"."artwork_id" AS artwork__artwork_id
+    "artworks"."artwork_id" AS artwork_id
     , "artworks"."created_at" AS artwork__created_at
     , "artworks"."title" AS artwork__title
     , "artworks"."description" AS artwork__description
@@ -42,7 +42,7 @@ CREATE VIEW IF NOT EXISTS "artwork__agg_v" AS
     , artwork_source_meta.source_download_url AS artwork__source_meta__source_download_url
 
     -- artwork artist
-    , "artwork_artist_assoc"."artist_id" AS artwork__artist_id
+    , "artwork_artist_assoc"."artist_id" AS artist_id
     
     -- genres (json)
     , genres."genres" AS "artwork__genres__normalized_names_json"

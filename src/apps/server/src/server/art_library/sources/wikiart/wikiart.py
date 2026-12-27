@@ -43,12 +43,12 @@ class WikiArt(PluginCommon, IPlugin):
         self.library = WikiArtLibrary(self.get_artist_works)
 
     def connect(self):
-        print("connect")
         self.login()
         self.get_updated_artists()
         self.is_connected = True
 
     def login(self):
+        print("connect")
         response = requests.get(
             f"{BASE_URL}/login",
             params={
@@ -57,7 +57,7 @@ class WikiArt(PluginCommon, IPlugin):
             },
         )
         if response.status_code != 200:
-            raise RuntimeError("Cannot login to wikiart")
+            raise RuntimeError("Cannot login to wikiart:", response.text)
         session = response.json()
         self.session = session
 

@@ -7,14 +7,14 @@ enable_sys_routes = true
 enable_app_routes = true
 
 [storage]
-objects_path = "d:/art-display/1/objects"
-db_path = "d:/art-display/1/art.sql"
+objects_path = "d:/art-display/3/objects"
+db_path = "d:/art-display/3/art.sql"
 
 [art_library]
 sources = [
-  "wikiart:new",
+  # "wikiart:new",
   # "picsum:new",
-  # "art_search:new",
+  "art_search:new",
   # "wikiart:prev",
   # "picsum:prev",
   # "art_search:prev",

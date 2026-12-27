@@ -95,7 +95,7 @@ def save_artwork(artwork: ArtworkNew) -> list[ExecuteManyItem]:
         # reference
         (
             "v2/reference/references/insert",
-            lambda _: [artwork.to_references_table()],
+            lambda _: artwork.to_references_table(),
             True,
         ),
         (
@@ -103,10 +103,9 @@ def save_artwork(artwork: ArtworkNew) -> list[ExecuteManyItem]:
             lambda r: [
                 {
                     "artwork_id": r["v2/artwork/artworks/insert"][0][0]["artwork_id"],
-                    "reference_id": r["v2/reference/references/insert"][0][0][
-                        "reference_id"
-                    ],
+                    "reference_id": ref["reference_id"],
                 }
+                for ref in r["v2/reference/references/insert"][0]
             ],
             None,
         ),
