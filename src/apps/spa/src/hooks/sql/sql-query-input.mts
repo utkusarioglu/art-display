@@ -25,15 +25,27 @@ class Args {
   }
 }
 
+class Name {
+  public static serialize(name: string | null): string {
+    if (name === null) return "";
+    return name.trim();
+  }
+
+  public static parse(name: string | null): string {
+    if (name === null) return "";
+    return name;
+  }
+}
+
 export function useSqlQueryInput() {
   const [search] = useSearchParams();
   const [, navigate] = useLocation();
-  const [name, setName] = useState(search.get("name") || "");
+  const [name, setName] = useState(Name.parse(search.get("name")));
   const [args, setArgs] = useState(Args.parse(search.get("param")));
   const dName = useDeferredValue(name);
   const dArgs = useDeferredValue(args);
   const serializedArgs = Args.serialize(dArgs);
-  const serializedName = dName.trim();
+  const serializedName = Name.serialize(dName);
 
   useEffect(() => {
     const params = {
