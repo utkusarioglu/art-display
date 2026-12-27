@@ -40,34 +40,27 @@ CREATE VIEW IF NOT EXISTS "artwork_agg_v" AS
 
     -- artwork source meta
     , artwork_source_meta.source_download_url AS artwork__source_meta__source_download_url
-    -- , artwork_source_meta.source_page_url AS artwork__source_meta__source_page_url
 
     -- artwork artist
     , "artwork_artist_assoc"."artist_id" AS artwork__artist_id
     
-    -- genres (array)
-    , json_group_array("artwork_genre_assoc_v"."artwork_genre_assoc_v__normalized_name") 
-      AS "artwork__genres__normalized_names_json"
+    -- genres (json)
+    , "json_group_of_artwork_id_agg_v"."genres" AS "artwork__genres__normalized_names_json"
   FROM "artworks"
-  JOIN "artwork_artist_assoc" 
-    ON "artwork_artist_assoc"."artwork_id" = "artworks"."artwork_id"
-  JOIN "artwork_object_assoc"
-    ON "artwork_object_assoc"."artwork_id" = "artworks"."artwork_id"
-  JOIN "objects"
-    ON "artwork_object_assoc"."object_id" = "objects"."object_id"
-  JOIN "artwork_source_assoc"
-    ON "artwork_source_assoc"."artwork_id" = "artworks"."artwork_id"
-  JOIN "sources" AS artwork_sources
-    ON "artwork_source_assoc"."source_id" = artwork_sources."source_id"
-  JOIN "artwork_source_raw_data_assoc"
-    ON "artwork_source_raw_data_assoc"."artwork_id" = "artworks"."artwork_id"
-  JOIN "source_raw_data" AS artwork_source_raw_data
-    ON artwork_source_raw_data."source_raw_data_id" = "artwork_source_raw_data_assoc"."source_raw_data_id"
-  JOIN "artwork_source_meta_assoc"
-    ON "artwork_source_meta_assoc"."artwork_id" = "artworks"."artwork_id"
-  JOIN "source_meta" AS artwork_source_meta
-    ON "artwork_source_meta_assoc"."source_meta_id" = artwork_source_meta."source_meta_id"
-  LEFT JOIN "artwork_genre_assoc_v"
-    ON "artwork_genre_assoc_v"."artwork_genre_assoc_v__artwork_id" = "artworks"."artwork_id"
-  GROUP BY "artworks"."artwork_id"
+
+  JOIN "artwork_artist_assoc" USING ("artwork_id")
+
+  JOIN "artwork_object_assoc" USING ("artwork_id")
+  JOIN "objects" USING ("object_id")
+
+  JOIN "artwork_source_assoc" USING ("artwork_id")
+  JOIN "sources" AS artwork_sources USING ("source_id")
+
+  JOIN "artwork_source_raw_data_assoc" USING ("artwork_id")
+  JOIN "source_raw_data" AS artwork_source_raw_data USING ("source_raw_data_id")
+
+  JOIN "artwork_source_meta_assoc" USING ("artwork_id")
+  JOIN "source_meta" AS artwork_source_meta USING ("source_meta_id")
+
+  LEFT JOIN "json_group_of_artwork_id_agg_v" USING ("artwork_id")
   ;

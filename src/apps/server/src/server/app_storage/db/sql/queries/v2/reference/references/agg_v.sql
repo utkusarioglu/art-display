@@ -5,6 +5,5 @@ CREATE VIEW IF NOT EXISTS "references_agg_v" AS
     , "references"."reference_url" AS reference__reference_url
     , "reference_artwork_assoc"."artwork_id" AS reference__artwork_id
   FROM "references"
-  JOIN "reference_artwork_assoc"
-    ON "reference_artwork_assoc"."reference_id" = "references"."reference_id"
+  JOIN "reference_artwork_assoc" USING ("reference_id")
 ;

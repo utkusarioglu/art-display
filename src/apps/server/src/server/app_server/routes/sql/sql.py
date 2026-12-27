@@ -64,7 +64,7 @@ EXAMPLES = [
     },
     {
         "title": "Everything about every artist",
-        "href": f"{SQL}?name=v2/artist/artists/aggregate",
+        "href": f"{SQL}?name=v2/artist/artists/agg",
     },
     {
         "title": "Every collection",

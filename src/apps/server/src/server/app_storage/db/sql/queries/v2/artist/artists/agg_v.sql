@@ -27,7 +27,6 @@ CREATE VIEW IF NOT EXISTS "artist_agg_v" AS
     , "sources"."source_full_name" AS artist__source__source_full_name
     , "sources"."source_home_url" AS artist__source__source_home_url 
   FROM "artists"
-  -- JOIN "artist_artist_assoc"
   JOIN "artist_source_raw_data_assoc"
     ON "artist_source_raw_data_assoc"."artist_id" = "artists"."artist_id"
   JOIN "source_raw_data"
