@@ -4,6 +4,7 @@ from app_storage.db.execs.genre import save_genre
 from app_storage.db.execs.tag import save_tag
 from app_storage.db.execs.style import save_style
 from app_storage.db.execs.medium import save_medium
+from app_storage.db.execs.venue import save_venue
 
 
 def save_artwork(artwork: ArtworkNew) -> list[ExecuteManyItem]:
@@ -17,6 +18,7 @@ def save_artwork(artwork: ArtworkNew) -> list[ExecuteManyItem]:
         *save_tag(artwork),
         *save_style(artwork),
         *save_medium(artwork),
+        *save_venue(artwork),
         # source raw
         (
             "v2/source/source_raw_data/insert",

@@ -43,6 +43,7 @@ class ArtworkClient(TypedDict):
     tags: list[ArtworkTag]
     styles: list[ArtworkStyle]
     mediums: list[ArtworkMedium]
+    venues: list[ArtworkVenue]
 
 
 class ArtworkObject(TypedDict):
@@ -77,6 +78,11 @@ class ArtworkMedium(TypedDict):
     normalized_name: str
 
 
+class ArtworkVenue(TypedDict):
+    venue_id: str
+    normalized_name: str
+
+
 class ArtworkTag(TypedDict):
     tag_id: str
     normalized_name: str
@@ -108,6 +114,7 @@ class ArtworkSaved:
     styles: list[ArtworkStyle] = field(default_factory=list)
     tags: list[ArtworkTag] = field(default_factory=list)
     mediums: list[ArtworkMedium] = field(default_factory=list)
+    venues: list[ArtworkVenue] = field(default_factory=list)
 
     def to_client(self) -> ArtworkClient:
         return {
@@ -130,6 +137,7 @@ class ArtworkSaved:
             "tags": self.tags,
             "styles": self.styles,
             "mediums": self.mediums,
+            "venues": self.venues,
         }
 
 
@@ -157,6 +165,7 @@ class ArtworkNew:
     tags: list[str] = field(default_factory=list)
     styles: list[str] = field(default_factory=list)
     mediums: list[str] = field(default_factory=list)
+    venues: list[str] = field(default_factory=list)
     hash: str = field(init=False)
     extname: str = field(init=False)
     size: int = field(init=False)
@@ -186,6 +195,9 @@ class ArtworkNew:
 
     def to_mediums_table(self):
         return [{"normalized_name": string_normalize(n)} for n in self.mediums]
+
+    def to_venues_table(self):
+        return [{"normalized_name": string_normalize(n)} for n in self.venues]
 
     def to_styles_table(self):
         return [{"normalized_name": string_normalize(n)} for n in self.styles]

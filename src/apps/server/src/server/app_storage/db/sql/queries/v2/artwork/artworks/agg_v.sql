@@ -55,6 +55,9 @@ CREATE VIEW IF NOT EXISTS "artwork__agg_v" AS
 
     -- media (json)
     , mediums."mediums" AS "artwork__mediums__normalized_names_json"
+
+    -- venues (galleries) (json)
+    , venues."venues" AS "artwork__venues__normalized_names_json"
   FROM "artworks"
 
   JOIN "artwork_artist_assoc" USING ("artwork_id")
@@ -85,5 +88,9 @@ CREATE VIEW IF NOT EXISTS "artwork__agg_v" AS
 
   LEFT JOIN "artwork_medium_assoc__json_group_of_artwork_id__agg_v" 
     AS mediums 
+    USING ("artwork_id")
+
+  LEFT JOIN "artwork_venue_assoc__json_group_of_artwork_id__agg_v" 
+    AS venues 
     USING ("artwork_id")
   ;

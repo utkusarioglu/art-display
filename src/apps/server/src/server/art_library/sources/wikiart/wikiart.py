@@ -173,5 +173,6 @@ class WikiArt(PluginCommon, IPlugin):
                 tags=artwork.tags,
                 styles=artwork.styles,
                 mediums=artwork.media,
+                venues=artwork.galleries,
             )
         )
