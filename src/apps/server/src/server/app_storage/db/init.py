@@ -24,6 +24,7 @@ CREATE_LIST = [
     "v2/artwork/artwork_genre_assoc/create",
     "v2/artwork/artworks/agg_v",
     "v2/artwork/artwork_genre_assoc/agg_v",
+    "v2/artwork/artwork_genre_assoc/json_group_of_artwork_id__agg_v",
     #
     # Source root
     "v2/source/source_raw_data/create",

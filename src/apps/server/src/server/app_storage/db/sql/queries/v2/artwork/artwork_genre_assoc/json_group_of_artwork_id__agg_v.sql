@@ -1,4 +1,4 @@
-CREATE VIEW IF NOT EXISTS "json_group_of_artwork_id_agg_v" AS
+CREATE VIEW IF NOT EXISTS "json_group_of_artwork_id__agg_v" AS
   SELECT 
     "artwork_id"
     , json_group_array(
@@ -8,6 +8,6 @@ CREATE VIEW IF NOT EXISTS "json_group_of_artwork_id_agg_v" AS
       )
       ORDER BY "normalized_name"
     ) AS "genres"
-  FROM "artwork_genre_assoc_agg_v"
+  FROM "artwork_genre_assoc__agg_v"
   GROUP BY "artwork_id"
 ;

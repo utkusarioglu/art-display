@@ -1,4 +1,4 @@
-CREATE VIEW IF NOT EXISTS "collection_agg_v" AS
+CREATE VIEW IF NOT EXISTS "collection__agg_v" AS
   SELECT 
     *
   FROM "collections"

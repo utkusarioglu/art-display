@@ -1,1 +1,1 @@
-DROP VIEW IF EXISTS "artwork_agg_v";
+DROP VIEW IF EXISTS "artwork__agg_v";

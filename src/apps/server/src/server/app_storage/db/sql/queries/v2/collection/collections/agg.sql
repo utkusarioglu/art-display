@@ -1,1 +1,1 @@
-SELECT * FROM "collection_agg_v"
+SELECT * FROM "collection__agg_v"

@@ -1,4 +1,4 @@
-CREATE VIEW IF NOT EXISTS "artwork_genre_assoc_agg_v" AS
+CREATE VIEW IF NOT EXISTS "artwork_genre_assoc__agg_v" AS
   SELECT 
     "artworks"."artwork_id" AS "artwork_id"
     , "genre_id" AS "artwork_genre_assoc_v__genre_id"

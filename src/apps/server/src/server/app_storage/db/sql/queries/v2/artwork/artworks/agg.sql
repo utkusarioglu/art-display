@@ -1,1 +1,1 @@
-SELECT * from artwork_agg_v;
+SELECT * from artwork__agg_v;

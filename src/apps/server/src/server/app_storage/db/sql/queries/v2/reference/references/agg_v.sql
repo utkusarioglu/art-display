@@ -1,4 +1,4 @@
-CREATE VIEW IF NOT EXISTS "references_agg_v" AS
+CREATE VIEW IF NOT EXISTS "references__agg_v" AS
   SELECT 
     "references"."reference_type" AS reference__reference_type
     , "references"."reference_description" AS reference__reference_description
