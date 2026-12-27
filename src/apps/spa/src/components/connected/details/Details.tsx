@@ -34,6 +34,7 @@ const ankiBack = ({
   description,
   dateStr,
   artType,
+  genres,
 }: AnkiBack) =>
   [
     ":::dl",
@@ -44,6 +45,7 @@ const ankiBack = ({
       ["Creation Date", dateStr],
       ["Current Location", currentLocation],
       ["Description", description],
+      ["Genres", genres.map(({ name }) => name).join(", ")],
       ["Art Type", artType],
       // ["Source", sourceCode],
     ]
@@ -134,8 +136,17 @@ const DetailsArtwork: FC<UseArtworkDetailsResolved> = ({ artwork }) => {
       </span>
       <span class={style.heading}>{artwork.origin}</span>
       <span class={style.heading}>{artwork.currentLocation}</span>
+
+      <h3>Source</h3>
       <span class={style.heading}>{artwork.sourceCode}</span>
+
+      <h3>Description</h3>
       <p className={style.description}>{artwork.description}</p>
+
+      <h3>Genres</h3>
+      {artwork.genres.map(({ name }) => (
+        <span key={name}>{name}</span>
+      ))}
 
       <div className={style.shim} />
 

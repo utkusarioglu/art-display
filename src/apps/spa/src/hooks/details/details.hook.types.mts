@@ -20,6 +20,12 @@ export interface ArtworkDetailsSchema {
   sourceCode: string;
   raw: any;
   references: ArtworkDetailsSchemaReferences[];
+  genres: ArtworkGenre[];
+}
+
+export interface ArtworkGenre {
+  genreId: string;
+  name: string;
 }
 
 /*

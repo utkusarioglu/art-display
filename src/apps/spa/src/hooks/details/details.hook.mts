@@ -63,6 +63,13 @@ export function useArtworkDetails(imageId: string | undefined) {
                 url: r.reference__reference_url,
               }),
             ),
+            genres: JSON.parse(res.artwork__genres__normalized_names_json).map(
+              // @ts-expect-error
+              ({ genre_id, normalized_name }) => ({
+                genreId: genre_id,
+                name: normalized_name,
+              }),
+            ),
             raw: res,
           },
         }),
