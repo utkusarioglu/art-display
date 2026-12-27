@@ -20,10 +20,14 @@ export interface ArtworkDetailsSchema {
   sourceCode: string;
   raw: any;
   references: ArtworkDetailsSchemaReferences[];
-  genres: ArtworkGenre[];
+  genres: ArtworkStringProp[];
+  styles: ArtworkStringProp[];
+  tags: ArtworkStringProp[];
+  mediums: ArtworkStringProp[];
+  venues: ArtworkStringProp[];
 }
 
-export interface ArtworkGenre {
+export interface ArtworkStringProp {
   genreId: string;
   name: string;
 }
@@ -36,7 +40,7 @@ export interface ArtworkGenre {
         "reference__artwork_id": 1
       }
 */
-interface ArtworkDetailsSchemaReferences {
+export interface ArtworkDetailsSchemaReferences {
   type: string;
   description: string;
   url: string;

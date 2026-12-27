@@ -1,7 +1,42 @@
 import { useState, useEffect } from "preact/hooks";
 import { SERVER_URL } from "../../constants.mts";
-import type { UseArtworkDetailsReturn } from "./details.hook.types.mts";
+import type {
+  ArtworkDetailsSchemaReferences,
+  ArtworkStringProp,
+  UseArtworkDetailsReturn,
+} from "./details.hook.types.mts";
 import { makeDateString } from "../../utility/date.mts";
+
+function parseStringProp(type: string, prop: any): ArtworkStringProp[] {
+  const list = JSON.parse(prop[`artwork__${type}s__normalized_names_json`]);
+  if (list === null) {
+    return [];
+  }
+  return list.map(
+    // @ts-expect-error
+    (p) => ({
+      [`${type}Id`]: p[`${type}_id`],
+      name: p.normalized_name,
+    }),
+  );
+}
+
+function parseReferences(res: any): ArtworkDetailsSchemaReferences[] {
+  return res.references.map(
+    (
+      // TODO you need api types
+      // @ts-expect-error
+      r,
+    ) => ({
+      // "reference__reference_type": "source_page",
+      // "reference__reference_description": "Artwork source",
+      // "reference__reference_url": "https://unsplash.com/photos/mCg0ZgD7BgU",
+      type: r.reference__reference_type,
+      description: r.reference__reference_description,
+      url: r.reference__reference_url,
+    }),
+  );
+}
 
 export function useArtworkDetails(imageId: string | undefined) {
   const [details, setDetails] = useState<UseArtworkDetailsReturn | null>(null);
@@ -49,27 +84,12 @@ export function useArtworkDetails(imageId: string | undefined) {
             aspectRatio:
               Math.round((+res.artwork__width / +res.artwork__height) * 100) /
               100,
-            references: res.references.map(
-              (
-                // TODO you need api types
-                // @ts-expect-error
-                r,
-              ) => ({
-                // "reference__reference_type": "source_page",
-                // "reference__reference_description": "Artwork source",
-                // "reference__reference_url": "https://unsplash.com/photos/mCg0ZgD7BgU",
-                type: r.reference__reference_type,
-                description: r.reference__reference_description,
-                url: r.reference__reference_url,
-              }),
-            ),
-            genres: JSON.parse(res.artwork__genres__normalized_names_json).map(
-              // @ts-expect-error
-              ({ genre_id, normalized_name }) => ({
-                genreId: genre_id,
-                name: normalized_name,
-              }),
-            ),
+            references: parseReferences(res),
+            genres: parseStringProp("genre", res),
+            tags: parseStringProp("tag", res),
+            styles: parseStringProp("style", res),
+            venues: parseStringProp("venue", res),
+            mediums: parseStringProp("medium", res),
             raw: res,
           },
         }),
