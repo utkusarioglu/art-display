@@ -45,7 +45,7 @@ CREATE VIEW IF NOT EXISTS "artwork__agg_v" AS
     , "artwork_artist_assoc"."artist_id" AS artwork__artist_id
     
     -- genres (json)
-    , "json_group_of_artwork_id__agg_v"."genres" AS "artwork__genres__normalized_names_json"
+    , genres."genres" AS "artwork__genres__normalized_names_json"
   FROM "artworks"
 
   JOIN "artwork_artist_assoc" USING ("artwork_id")
@@ -62,5 +62,7 @@ CREATE VIEW IF NOT EXISTS "artwork__agg_v" AS
   JOIN "artwork_source_meta_assoc" USING ("artwork_id")
   JOIN "source_meta" AS artwork_source_meta USING ("source_meta_id")
 
-  LEFT JOIN "json_group_of_artwork_id__agg_v" USING ("artwork_id")
+  LEFT JOIN "artwork_genre_assoc__json_group_of_artwork_id__agg_v" 
+    AS genres 
+    USING ("artwork_id")
   ;

@@ -1,4 +1,4 @@
-CREATE VIEW IF NOT EXISTS "json_group_of_artwork_id__agg_v" AS
+CREATE VIEW IF NOT EXISTS "artwork_genre_assoc__json_group_of_artwork_id__agg_v" AS
   SELECT 
     "artwork_id"
     , json_group_array(
