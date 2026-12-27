@@ -8,23 +8,6 @@ from app_storage.types import EventTypes
 from app_storage.decorators import only_one, at_least_one, not_none
 import json
 
-# import bbcode
-
-
-# def TEMP_description_parser(text: str):
-#     parser = bbcode.Parser()
-
-#     parser.add_simple_formatter("i", "*%(value)s*")
-
-#     def render_url(tag_name, value, options, parent, context):
-#         href = options.get("href", "")
-#         return f"[{value}]({href})"
-
-#     parser.add_formatter("url", render_url)
-
-#     markdown = parser.format(text)
-#     return markdown
-
 
 class Storage:
     def __init__(self, config: AppConfig) -> None:
