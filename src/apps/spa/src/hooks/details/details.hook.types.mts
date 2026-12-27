@@ -1,6 +1,7 @@
 export interface ArtworkDetailsSchema {
   artworkId: string;
   imageUrl: string;
+  imageSourceOriginalUrl: string;
   artist: string;
   title: string;
   origin: string;
@@ -18,6 +19,7 @@ export interface ArtworkDetailsSchema {
   objectKey: string;
   artType: string;
   sourceCode: string;
+  sourceFullName: string;
   raw: any;
   references: ArtworkDetailsSchemaReferences[];
   genres: ArtworkStringProp[];
@@ -25,6 +27,7 @@ export interface ArtworkDetailsSchema {
   tags: ArtworkStringProp[];
   mediums: ArtworkStringProp[];
   venues: ArtworkStringProp[];
+  artistBiography: string;
 }
 
 export interface ArtworkStringProp {

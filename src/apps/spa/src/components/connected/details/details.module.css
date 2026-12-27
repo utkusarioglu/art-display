@@ -22,6 +22,12 @@
   font-weight: 900;
 }
 
+.sectionTitle {
+  font-weight: 900;
+  /* line-height: 2rem; */
+  margin-bottom: 0.4rem;
+}
+
 .description {
   margin-block: 1rem;
   padding-inline: 1rem;
@@ -154,4 +160,22 @@
 
 .normalizedName {
   display: block;
+}
+
+.mdLink {
+  color: #3c7cf3;
+
+  &:hover {
+    color: #6398fa;
+  }
+}
+
+.code {
+  background-color: #202020;
+  padding: 0.3em 0.5em;
+}
+
+.reference {
+  display: grid;
+  grid-template-columns: 1fr max-content;
 }

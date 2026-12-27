@@ -141,27 +141,44 @@ const DetailsArtwork: FC<UseArtworkDetailsResolved> = ({ artwork }) => {
 
       {artwork.origin ? (
         <section>
-          <h3>Creation Location</h3>
-          <span class={style.heading}>{artwork.origin}</span>
+          <h3 className={style.sectionTitle}>Creation Location</h3>
+          <span class={style.sectionTitle}>{artwork.origin}</span>
         </section>
       ) : null}
 
       {artwork.currentLocation ? (
         <section>
-          <h3>Current Location</h3>
-          <span class={style.heading}>{artwork.currentLocation}</span>
+          <h3 className={style.sectionTitle}>Current Location</h3>
+          <span class={style.sectionTitle}>{artwork.currentLocation}</span>
         </section>
       ) : null}
 
       <section className={style.section}>
-        <h3>Source</h3>
-        <span class={style.heading}>{artwork.sourceCode}</span>
+        <h3 className={style.sectionTitle}>Source</h3>
+        <span>
+          {artwork.sourceFullName}{" "}
+          <code className={style.code}>{artwork.sourceCode}</code>
+        </span>
       </section>
 
       {artwork.description ? (
         <section className={style.section}>
-          <h3>Description</h3>
-          <Markdown>{artwork.description}</Markdown>
+          <h3 className={style.sectionTitle}>Description</h3>
+          <Markdown
+            options={{
+              overrides: {
+                a: {
+                  props: {
+                    className: style.mdLink,
+                    target: "_blank",
+                    rel: "noopener noreferrer",
+                  },
+                },
+              },
+            }}
+          >
+            {artwork.description}
+          </Markdown>
           {/* <p className={style.description}>{artwork.description}</p> */}
         </section>
       ) : null}
@@ -190,7 +207,7 @@ const DetailsArtwork: FC<UseArtworkDetailsResolved> = ({ artwork }) => {
       ].map(({ title, content }) =>
         content.length ? (
           <section className={style.section} key={title}>
-            <h3>{title}</h3>
+            <h3 className={style.sectionTitle}>{title}</h3>
             {content.map(({ name }) => (
               <span className={style.normalizedName} key={name}>
                 {name}
@@ -200,21 +217,61 @@ const DetailsArtwork: FC<UseArtworkDetailsResolved> = ({ artwork }) => {
         ) : null,
       )}
 
+      {artwork.artistBiography ? (
+        <section className={style.section}>
+          <h3 className={style.sectionTitle}>{artwork.artist} Biography</h3>
+          <Markdown
+            options={{
+              overrides: {
+                a: {
+                  props: {
+                    className: style.mdLink,
+                    target: "_blank",
+                    rel: "noopener noreferrer",
+                  },
+                },
+              },
+            }}
+          >
+            {artwork.artistBiography}
+          </Markdown>
+          {/* <p className={style.description}>{artwork.description}</p> */}
+        </section>
+      ) : null}
+
       <div className={style.shim} />
 
       {artwork.references.map(({ type, description, url }) => (
-        <a
-          class={[
-            style.button,
-            type === "source_page"
-              ? style.sourcePrimary
-              : style.sourceSecondary,
-          ].join(" ")}
-          href={url}
-          target="_blank"
-        >
-          {description} ↗
-        </a>
+        <div className={style.reference}>
+          <a
+            class={[
+              style.button,
+              type === "source_page"
+                ? style.sourcePrimary
+                : style.sourceSecondary,
+            ].join(" ")}
+            href={url}
+            target="_blank"
+          >
+            {description} ↗
+          </a>
+          <button
+            onClick={() => {
+              window.navigator.share({
+                title: artwork.title,
+                text: url,
+              });
+            }}
+            class={[
+              style.button,
+              type === "source_page"
+                ? style.sourcePrimary
+                : style.sourceSecondary,
+            ].join(" ")}
+          >
+            Share
+          </button>
+        </div>
       ))}
 
       <div className={style.anki}>

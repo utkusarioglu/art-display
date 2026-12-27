@@ -60,6 +60,8 @@ export function useArtworkDetails(imageId: string | undefined) {
           artwork: {
             artworkId: res.artwork__artwork_id,
             imageUrl: res.artwork__url,
+            imageSourceOriginalUrl:
+              res.artwork__source_meta__source_download_url,
             artist: res.artist__full_name,
             title: res.artwork__title,
             origin: res.artwork__creation_location,
@@ -76,6 +78,7 @@ export function useArtworkDetails(imageId: string | undefined) {
             objectKey: res.artwork__object__object_key, // TODO
             artType: res.artwork__art_type,
             sourceCode: res.artwork__source__source_code,
+            sourceFullName: res.artist__source__source_full_name,
             contentType: res.artwork__object__content_type,
             dateStr: makeDateString(
               +res.artwork__start_date,
@@ -90,6 +93,7 @@ export function useArtworkDetails(imageId: string | undefined) {
             styles: parseStringProp("style", res),
             venues: parseStringProp("venue", res),
             mediums: parseStringProp("medium", res),
+            artistBiography: res.artist__biography,
             raw: res,
           },
         }),
