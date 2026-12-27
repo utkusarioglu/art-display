@@ -171,5 +171,6 @@ class WikiArt(PluginCommon, IPlugin):
                 content_type=img["content_type"],
                 genres=artwork.genres,
                 tags=artwork.tags,
+                styles=artwork.styles,
             )
         )

@@ -27,6 +27,9 @@ CREATE_LIST = [
     "v2/artwork/artwork_tag_assoc/create",
     "v2/artwork/artwork_tag_assoc/agg_v",
     "v2/artwork/artwork_tag_assoc/json_group_of_artwork_id__agg_v",
+    "v2/artwork/artwork_style_assoc/create",
+    "v2/artwork/artwork_style_assoc/agg_v",
+    "v2/artwork/artwork_style_assoc/json_group_of_artwork_id__agg_v",
     "v2/artwork/artworks/agg_v",
     #
     # Source root
@@ -52,6 +55,9 @@ CREATE_LIST = [
     #
     # tag root
     "v2/tag/tags/create",
+    #
+    # style root
+    "v2/style/styles/create",
 ]
 
 INIT_SQL: list[ExecuteManyItem] = [(n, None, None) for n in CREATE_LIST]
