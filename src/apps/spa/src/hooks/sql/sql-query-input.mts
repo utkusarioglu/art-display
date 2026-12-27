@@ -5,13 +5,14 @@ import { useDeferredValue } from "preact/compat";
 class Args {
   public static serialize(args: string | null): string {
     if (args === null) return "";
-    const p = Object.fromEntries(
-      args
-        .split("\n")
-        .map((v) => v.split(":").map((a) => a.trim()))
-        .map(([k, v]) => [k, v === undefined ? "" : v]),
-    );
-    return JSON.stringify(p);
+    const entries = args
+      .split("\n")
+      .map((v) => v.split(":").map((a) => a.trim()))
+      .filter(([k, _]) => k !== "")
+      .map(([k, v]) => [k, v === undefined ? "" : v]);
+
+    if (entries.length === 0) return "";
+    return JSON.stringify(Object.fromEntries(entries));
   }
 
   public static parse(args: string | null): string {
@@ -20,6 +21,7 @@ class Args {
     return Object.entries<string>(p)
       .map(([k, v]) => [k, v ? v : ""])
       .map((v) => v.map((e) => e.trim()))
+      .filter(([k, _]) => k !== "")
       .map(([k, v]) => `${k}: ${v}`)
       .join("\n");
   }
@@ -37,6 +39,21 @@ class Name {
   }
 }
 
+class Params {
+  public static serialize(
+    serializedName: string,
+    serializedArgs: string,
+  ): string {
+    const entries = [
+      ["name", serializedName],
+      ["param", serializedArgs],
+    ].filter((v) => v[1]);
+    if (entries.length === 0) return "";
+    const paramsStr = entries.map(([k, v]) => `${k}=${v}`).join("&");
+    return "?" + paramsStr;
+  }
+}
+
 export function useSqlQueryInput() {
   const [search] = useSearchParams();
   const [, navigate] = useLocation();
@@ -48,14 +65,8 @@ export function useSqlQueryInput() {
   const serializedName = Name.serialize(dName);
 
   useEffect(() => {
-    const params = {
-      name: serializedName,
-      param: serializedArgs,
-    };
-    const paramsStr = Object.entries(params)
-      .map(([k, v]) => `${k}=${v}`)
-      .join("&");
-    const url = `${window.location.pathname}?${paramsStr}`;
+    const paramsStr = Params.serialize(serializedName, serializedArgs);
+    const url = `${window.location.pathname}${paramsStr}`;
     navigate(url, { replace: true });
   }, [serializedName, serializedArgs]);
 
