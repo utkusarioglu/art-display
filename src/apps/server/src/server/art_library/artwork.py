@@ -40,6 +40,7 @@ class ArtworkClient(TypedDict):
     current_location: Union[str, None]
     brightness: float
     genres: list[ArtworkGenre]
+    tags: list[ArtworkTag]
 
 
 class ArtworkObject(TypedDict):
@@ -61,6 +62,11 @@ class ArtworkRandomToClient(
 
 class ArtworkGenre(TypedDict):
     genre_id: str
+    normalized_name: str
+
+
+class ArtworkTag(TypedDict):
+    tag_id: str
     normalized_name: str
 
 
@@ -87,6 +93,7 @@ class ArtworkSaved:
     height: int
     brightness: float
     genres: list[ArtworkGenre] = field(default_factory=list)
+    tags: list[ArtworkTag] = field(default_factory=list)
 
     def to_client(self) -> ArtworkClient:
         return {
@@ -106,6 +113,7 @@ class ArtworkSaved:
             "source_code": self.source_code,
             "brightness": self.brightness,
             "genres": self.genres,
+            "tags": self.tags,
         }
 
 
@@ -130,6 +138,7 @@ class ArtworkNew:
     content_type: str
     image: bytes
     genres: list[str] = field(default_factory=list)
+    tags: list[str] = field(default_factory=list)
     hash: str = field(init=False)
     extname: str = field(init=False)
     size: int = field(init=False)
@@ -153,6 +162,9 @@ class ArtworkNew:
 
     def to_genres_table(self):
         return [{"normalized_name": string_normalize(n)} for n in self.genres]
+
+    def to_tags_table(self):
+        return [{"normalized_name": string_normalize(n)} for n in self.tags]
 
     def to_source_raw_data_table(self):
         return {

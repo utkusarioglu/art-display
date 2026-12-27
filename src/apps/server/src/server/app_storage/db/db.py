@@ -129,6 +129,6 @@ class Db:
         )
 
     def save_artwork(self, artwork: ArtworkNew) -> str:
-        genre_ids = self.save_genre_list(artwork.genres)
+        # genre_ids = self.save_genre_list(artwork.genres)
         result = self.sql.execute_many(save_artwork(artwork))
         return result["v2/artwork/artworks/insert"][0][0]["artwork_id"]
