@@ -16,6 +16,33 @@
   text-align: inherit;
   appearance: none;
   line-height: normal;
+
+  &:disabled {
+    color: gray;
+  }
+}
+
+.nameContainer {
+  display: grid;
+  grid-template-columns: 1fr max-content;
+  gap: 1rem;
+}
+
+.refresh {
+  background-color: #202020;
+  border: none;
+  padding: 0.5em 1em;
+  color: white;
+  outline: none;
+  box-sizing: border-box;
+  text-align: inherit;
+  appearance: none;
+  line-height: normal;
+  cursor: pointer;
+
+  &:disabled {
+    color: gray;
+  }
 }
 
 .name {

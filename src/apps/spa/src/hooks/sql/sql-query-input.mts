@@ -27,15 +27,66 @@ class Args {
   }
 }
 
+interface NameSerializeProps {
+  drop?: boolean;
+  view?: boolean;
+}
+
+interface NameParsed {
+  parts: string[];
+  drop: boolean;
+  view: boolean;
+}
+
 class Name {
-  public static serialize(name: string | null): string {
-    if (name === null) return "";
-    return name.trim();
+  public static serialize(
+    name: NameParsed,
+    props?: NameSerializeProps,
+  ): string {
+    const parts = name.parts.map((v) => v.trim());
+    if (name.drop) {
+      if (props?.drop === false) {
+        parts.splice(-1, 0);
+      }
+    } else {
+      if (props?.drop === true) {
+        parts.splice(-1, 0, "DROP");
+      }
+    }
+
+    if (name.view) {
+      if (props?.view === false) {
+        parts.splice(-1, 1, parts.at(-1)!.slice(-2, -1));
+      }
+    } else {
+      if (props?.view === true) {
+        parts.splice(-1, 1, `${parts.at(-1)}_v`);
+      }
+    }
+    return parts.join("/");
   }
 
-  public static parse(name: string | null): string {
-    if (name === null) return "";
-    return name;
+  public static parse(name: string | null): NameParsed {
+    if (name === null)
+      return {
+        parts: [],
+        drop: false,
+        view: false,
+      };
+    const parts = name.split("/");
+    let drop = false;
+    let view = false;
+    if (parts.at(-2) === "DROP") {
+      drop = true;
+    }
+    if (parts.at(-1)?.endsWith("_v")) {
+      view = true;
+    }
+    return {
+      parts,
+      drop,
+      view,
+    };
   }
 }
 
@@ -54,26 +105,54 @@ class Params {
   }
 }
 
+class CustomUrl {
+  public static parse(serializedName: string, serializedArgs: string) {
+    const paramsStr = Params.serialize(serializedName, serializedArgs);
+    const url = `${window.location.pathname}${paramsStr}`;
+    return url;
+  }
+}
+
 export function useSqlQueryInput() {
   const [search] = useSearchParams();
   const [, navigate] = useLocation();
   const [name, setName] = useState(Name.parse(search.get("name")));
   const [args, setArgs] = useState(Args.parse(search.get("param")));
+  const [disabled, setDisabled] = useState(false);
   const dName = useDeferredValue(name);
   const dArgs = useDeferredValue(args);
   const serializedArgs = Args.serialize(dArgs);
   const serializedName = Name.serialize(dName);
 
   useEffect(() => {
-    const paramsStr = Params.serialize(serializedName, serializedArgs);
-    const url = `${window.location.pathname}${paramsStr}`;
-    navigate(url, { replace: true });
+    navigate(CustomUrl.parse(serializedName, serializedArgs), {
+      replace: true,
+    });
   }, [serializedName, serializedArgs]);
 
   return {
-    name,
-    setName,
+    name: serializedName,
+    setName: (n: string) => {
+      setName(Name.parse(n));
+    },
     args,
     setArgs,
+    disabled,
+    refresh: () => {
+      setDisabled(true);
+      const r = { replace: true };
+      const dropNView = Name.serialize(dName, { drop: true, view: true });
+      navigate(CustomUrl.parse(dropNView, serializedArgs), r);
+
+      setTimeout(() => {
+        const view = Name.serialize(dName, { drop: false, view: true });
+        navigate(CustomUrl.parse(view, serializedArgs), r);
+      }, 1000);
+
+      setTimeout(() => {
+        navigate(CustomUrl.parse(serializedName, serializedArgs), r);
+        setDisabled(false);
+      }, 2000);
+    },
   };
 }
