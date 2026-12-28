@@ -74,10 +74,17 @@ class Storage:
         references = self.db.get_artwork_references(artwork_id)
         assert references, f"no references: {references}"
         artwork["references"] = references
-        # artwork["artwork__description"] = TEMP_description_parser(
-        #     artwork["artwork__description"]
-        # )
         return artwork
+
+    def get_stats(self):
+        counts = self.db.get_counts()
+        artist = self.db.get_artists_with_most_works(10)
+        objects_size = self.store.get_total_size_bytes()
+        return {
+            "counts": counts,
+            "artists_with_most_works": artist,
+            "total_objects_size": objects_size,
+        }
 
     @at_least_one
     def get_image_of_source(self, source_code: str):

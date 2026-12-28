@@ -15,6 +15,7 @@ from app_server.routes.sys.sys import get_reboot, get_shutdown
 from app_server.routes.app.config import get_app_config, post_app_config
 from app_config.config import config
 from app_server.routes.api.interact import get_interact
+from app_server.routes.api.stats import get_stats
 
 ENABLE_SQL_ROUTES = config.get_enable_sql_routes()
 ENABLE_SYS_ROUTES = config.get_enable_sys_routes()
@@ -37,6 +38,7 @@ ROUTES: RouteSpecDict = {
     "/api/interact": {
         "GET": get_interact,
     },
+    "/api/stats": {"GET": get_stats},
     **(
         {
             "/app": {

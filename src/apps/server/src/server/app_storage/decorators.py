@@ -40,3 +40,14 @@ def not_none(func: Callable[P, Union[list[T], None]]) -> Callable[P, list[T]]:
         return result
 
     return wrapper
+
+
+def first_elem_of_execute_one(f: Callable[P, Union[list[T], None]]) -> Callable[P, T]:
+    def wrapper(*args: P.args, **kwargs: P.kwargs):
+        result = f(*args, **kwargs)
+        assert result
+        result = result[0]
+        assert result
+        return result
+
+    return wrapper

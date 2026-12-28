@@ -5,6 +5,7 @@ from app_storage.db.sql.sql import Sql
 from app_storage.db.init import INIT_SQL
 from app_storage.db.execs.artwork import save_artwork
 from app_storage.db.execs.artist import save_artist
+from app_storage.decorators import first_elem_of_execute_one, not_none
 
 
 class Db:
@@ -132,3 +133,13 @@ class Db:
         # genre_ids = self.save_genre_list(artwork.genres)
         result = self.sql.execute_many(save_artwork(artwork))
         return result["v2/artwork/artworks/insert"][0][0]["artwork_id"]
+
+    @first_elem_of_execute_one
+    def get_counts(self):
+        return self.sql.execute_one("v2/_cross/count_stats", None, True)
+
+    @not_none
+    def get_artists_with_most_works(self, limit: int):
+        return self.sql.execute_one(
+            "v2/_cross/artist_with_most_works", [{"limit": limit}], True
+        )
