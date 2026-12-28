@@ -7,6 +7,7 @@ import { SqlExamplesRoute } from "../routes/sql-examples/SqlExamples.route";
 import { SWRConfig } from "swr";
 import { SERVER_URL } from "../../constants.mts";
 import { SqlQueryRoute } from "../routes/sql-query/SqlQuery.route";
+import { StatsRoute } from "../routes/stats/Stats.route";
 
 const fetcher = (path: string) => {
   const url = new URL(path, SERVER_URL);
@@ -26,6 +27,7 @@ export const App = () => {
         <Route path="/app/config" component={AppConfigRoute} />
         <Route path="/sql" component={SqlExamplesRoute} />
         <Route path="/sql/query" component={SqlQueryRoute} />
+        <Route path="/stats" component={StatsRoute} />
         <Route component={Route404} />
       </Switch>
     </SWRConfig>
