@@ -1,0 +1,1 @@
+import{a as e,i as t,n,o as r,r as i,t as a}from"./index-DC_8leBy.js";function o(){return a(`/api/stats`)}var s=()=>{let{data:e,isLoading:n,error:r}=o();return r?t(`div`,{children:r.stack||r.toString()}):n?t(`div`,{children:`Loading`}):t(`pre`,{children:t(i,{code:JSON.stringify(e,null,2)})})};r();var c=()=>t(e,{children:[t(n,{}),t(s,{})]});export{c as StatsRoute};

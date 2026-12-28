@@ -7,7 +7,13 @@ import { SqlExamplesRoute } from "../routes/sql-examples/SqlExamples.route";
 import { SWRConfig } from "swr";
 import { SERVER_URL } from "../../constants.mts";
 import { SqlQueryRoute } from "../routes/sql-query/SqlQuery.route";
-import { StatsRoute } from "../routes/stats/Stats.route";
+// import { StatsRoute } from "../routes/stats/Stats.route";
+import { lazy, Suspense } from "preact/compat";
+import { Frame } from "../views/frame/Frame";
+
+const StatsRoute = lazy(() =>
+  import("../routes/stats/Stats.route").then((v) => v.StatsRoute),
+);
 
 const fetcher = (path: string) => {
   const url = new URL(path, SERVER_URL);
@@ -21,15 +27,17 @@ const fetcher = (path: string) => {
 export const App = () => {
   return (
     <SWRConfig value={{ fetcher }}>
-      <Switch>
-        <Route path="/" component={ArtworkRoute} />
-        <Route path="/details/:imageId?" component={DetailsRoute} />
-        <Route path="/app/config" component={AppConfigRoute} />
-        <Route path="/sql" component={SqlExamplesRoute} />
-        <Route path="/sql/query" component={SqlQueryRoute} />
-        <Route path="/stats" component={StatsRoute} />
-        <Route component={Route404} />
-      </Switch>
+      <Suspense fallback={<Frame type="loading" />}>
+        <Switch>
+          <Route path="/" component={ArtworkRoute} />
+          <Route path="/details/:imageId?" component={DetailsRoute} />
+          <Route path="/app/config" component={AppConfigRoute} />
+          <Route path="/sql" component={SqlExamplesRoute} />
+          <Route path="/sql/query" component={SqlQueryRoute} />
+          <Route path="/stats" component={StatsRoute} />
+          <Route component={Route404} />
+        </Switch>
+      </Suspense>
     </SWRConfig>
   );
 };
