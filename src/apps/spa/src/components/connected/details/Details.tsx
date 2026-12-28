@@ -140,14 +140,14 @@ const DetailsArtwork: FC<UseArtworkDetailsResolved> = ({ artwork }) => {
       </hgroup>
 
       {artwork.origin ? (
-        <section>
+        <section className={style.section}>
           <h3 className={style.sectionTitle}>Creation Location</h3>
           <span class={style.sectionTitle}>{artwork.origin}</span>
         </section>
       ) : null}
 
       {artwork.currentLocation ? (
-        <section>
+        <section className={style.section}>
           <h3 className={style.sectionTitle}>Current Location</h3>
           <span class={style.sectionTitle}>{artwork.currentLocation}</span>
         </section>
