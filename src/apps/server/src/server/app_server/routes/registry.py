@@ -3,7 +3,7 @@ from app_server.routes.object.object import get_object
 from app_server.routes.art.random import get_art_random
 from app_server.routes.art.details import get_art_details
 from app_server.routes.sql.sql import get_sql_query, get_sql_examples
-from app_server.routes.spa.spa import get_spa
+from app_server.routes.spa.spa import get_static
 from app_server.routes.app.local import get_pyz, get_log
 from app_server.routes.app.test import get_test
 from app_server.routes.app.sys import (
@@ -24,7 +24,7 @@ ENABLE_APP_ROUTES = config.get_enable_app_routes()
 
 ROUTES: RouteSpecDict = {
     "*": {
-        "GET": get_spa,
+        "GET": get_static,
     },
     "/object": {
         "GET": get_object,
