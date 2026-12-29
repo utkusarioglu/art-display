@@ -22,8 +22,8 @@ jobs:
             i386/debian:bookworm \
             bash scripts/bundle.sh
 
-      - run: ls -al .
-        working-directory: src/apps/server/src/server/dist
+      - run: ls -al dist
+        working-directory: src/apps/server
 
       - uses: actions/upload-artifact@v7
         with:
