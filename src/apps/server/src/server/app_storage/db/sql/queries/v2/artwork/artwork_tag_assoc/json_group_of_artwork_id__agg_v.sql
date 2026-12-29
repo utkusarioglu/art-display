@@ -17,18 +17,16 @@ SELECT
   "artwork_id",
   json_group_array(
     json_object(
-      'art_id',
-      "artwork_art_assoc_v__art_id",
-      'normalized_name',
-      "artwork_art_assoc_v__normalized_name"
+      'tag_id', "artwork_tag_assoc_v__art_id",
+      'normalized_name', "artwork_tag_assoc_v__normalized_name"
     )
-  ) AS "arts"
+  ) AS "tags"
 FROM
   (
     SELECT
       *
     FROM
-      "artwork_art_assoc__agg_v"
+      "artwork_tag_assoc__agg_v"
     ORDER BY
       "normalized_name"
   )
