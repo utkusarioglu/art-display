@@ -7,6 +7,9 @@ from app_server.types import (
     RequestHandlerInterface,
 )
 from app_server.routes.registry import ROUTES
+from urllib.parse import urlsplit
+
+IGNORED = ["/favicon.ico", "/.well-known", "/api/app/log"]
 
 
 class HttpHandler(RequestHandlerInterface):
@@ -68,3 +71,10 @@ class HttpHandler(RequestHandlerInterface):
         self.send_header("Access-Control-Max-Age", "86400")
         self.add_cors_headers()
         self.end_headers()
+
+    def log_message(self, format, *args):
+        for p in IGNORED:
+            if self.path.startswith(p):
+                return
+
+        super().log_message(format, *args)

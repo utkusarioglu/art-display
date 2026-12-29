@@ -3,8 +3,6 @@
 EXEC_FILE=./art
 SOURCE_URL="192.168.1.151:5000/app/exec"
 START_URL="localhost:5000"
-# this is the filename /app/log expects
-LOG_FILE="art.log"
 
 function move_mouse {
   # This ensures that the mouse cursor is hidden in kiosk mode
@@ -38,10 +36,9 @@ function start_app {
 
   start_firefox
 
-  chmod +x $EXEC_FILE
   echo "Starting server…"
-  ls -al $EXEC_FILE
-  $EXEC_FILE > $LOG_FILE 2>&1
+  chmod +x $EXEC_FILE
+  $EXEC_FILE
   exit_status=$?
   echo "Exited with $exit_status"
 }

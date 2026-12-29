@@ -1,3 +1,11 @@
+import contextlib
+import sys
+
+log = open("art.log", "a", buffering=1)
+
+contextlib.redirect_stdout(log).__enter__()
+contextlib.redirect_stderr(log).__enter__()
+
 from app_config.config import config
 from app_server.server import serve_forever
 from app_storage.storage import storage
