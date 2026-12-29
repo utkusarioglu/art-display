@@ -6,10 +6,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - run: pip install -r requirements.txt
-        working-directory: src/apps/server
-      - run: scripts/bundle.sh
-        working-directory: src/apps/server
+      - working-directory: src/apps/server
+        run: pip install -r requirements.txt
+      - working-directory: src/apps/server
+        run: |
+          chmod +x scripts/bundle.sh
+          scripts/bundle.sh
       - run: actions/upload-artifacts@v7
 
       - name: Upload executable
