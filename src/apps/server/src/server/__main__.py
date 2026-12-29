@@ -20,8 +20,9 @@ if __name__ == "__main__":
     )
     print(f"ALL LOGS FORWARDED TO {LOG_FILE}")
     print(f"SQLITE VERSION: {sqlite3.sqlite_version}")
-
-    # browser.start()
-
-    # mouse.start()
+    print("CONFIG:\n", config.get_report())
+    if config.get_start_firefox():
+        browser.start()
+    if config.get_start_mouse_move():
+        mouse.start()
     serve_forever(config)

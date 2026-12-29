@@ -1,6 +1,7 @@
 from pathlib import Path
 import tomllib
 import socket
+import json
 
 
 class AppConfig:
@@ -10,6 +11,9 @@ class AppConfig:
         with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as s:
             s.connect(("8.8.8.8", 80))
             self.ip = s.getsockname()[0]
+
+    def get_report(self):
+        return json.dumps(self.config)
 
     def get_db_path(self):
         storage = self.config["storage"]
@@ -61,6 +65,14 @@ class AppConfig:
             [1 for _ in range(len(art["sources"]))],
         )
         return weights
+
+    def get_start_firefox(self) -> bool:
+        display = self.config["display"]
+        return display.get("start_firefox", True)
+
+    def get_start_mouse_move(self) -> bool:
+        display = self.config["display"]
+        return display.get("start_mouse_move", True)
 
 
 config = AppConfig()
