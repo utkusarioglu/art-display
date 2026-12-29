@@ -28,56 +28,24 @@ class ObjectStore:
             return f.read()
 
     def get_total_size_bytes(self):
-        # if platform.system() == "Windows":
-        #     command = [
-        #         "powershell",
-        #         "-NoProfile",
-        #         "-Command",
-        #         f"(Get-ChildItem -LiteralPath '{self.objects_root}' -Recurse -File | Measure-Object -Property Length -Sum).Sum",
-        #     ]
-        # else:
-        #     command = ["du", "-sb", self.objects_root]
+        try:
+            if platform.system() == "Windows":
+                command = [
+                    "powershell",
+                    "-NoProfile",
+                    "-Command",
+                    "(Get-ChildItem -LiteralPath $env:TARGET_PATH -Recurse -File | Measure-Object Length -Sum).Sum",
+                ]
+            else:
+                command = ["du", "-sb", str(self.objects_root)]
 
-        # result = subprocess.check_output(command, text=True).strip()
+            result = subprocess.check_output(
+                command,
+                text=True,
+                env={**os.environ, "TARGET_PATH": str(self.objects_root)},
+            )
 
-        # return int(result.split()[0] if platform.system() != "Windows" else result or 0)
-        # size = int(
-        #     subprocess.check_output(
-        #         ["du", "-sb", self.objects_root],
-        #         text=True,
-        #     ).split()[0]
-        # )
-        # return size
-
-        # path = self.objects_root
-        # if platform.system() == "Windows":
-        #     command = [
-        #         "powershell",
-        #         "-NoProfile",
-        #         "-Command",
-        #         "$p = $args[0]; (Get-ChildItem -LiteralPath $p -Recurse -File | Measure-Object Length -Sum).Sum",
-        #         path,
-        #     ]
-        #     return int(subprocess.check_output(command, text=True).strip() or 0)
-
-        # result = subprocess.check_output(
-        #     ["du", "-sb", path],
-        #     text=True,
-        # )
-        # return int(result.split()[0])
-
-        if platform.system() == "Windows":
-            command = [
-                "powershell",
-                "-NoProfile",
-                "-Command",
-                "(Get-ChildItem -LiteralPath $env:TARGET_PATH -Recurse -File | Measure-Object Length -Sum).Sum",
-            ]
-
-        result = subprocess.check_output(
-            command,
-            text=True,
-            env={**os.environ, "TARGET_PATH": str(self.objects_root)},
-        )
-
-        return int(result.strip() or 0)
+            return int(result.split()[0])
+        except Exception as e:
+            print("error in get_total_size_bytes", e)
+            return 0
