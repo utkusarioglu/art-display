@@ -22,6 +22,7 @@ switch ($conclusion) {
       gh run view $runId --log-failed
   }
   "success" {
+    rm -r dist/debian32
     gh run download $runId -D dist
   }
   default {
