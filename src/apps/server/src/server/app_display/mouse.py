@@ -1,5 +1,9 @@
 import subprocess
 
+import os
+import signal
+import subprocess
+
 
 class MouseController:
     PROCESS_NAME = "mouse-controller"
@@ -16,10 +20,13 @@ class MouseController:
                 "-c",
                 f"""
                 exec -a {self.PROCESS_NAME} bash -c '
+                    trap "exit 0" TERM INT
                     while true; do
-                        sleep 10
+                        sleep 10 &
+                        wait $!
                         xdotool mousemove 1920 0
-                        sleep 1
+                        sleep 1 &
+                        wait $!
                         xdotool mousemove 1920 1080
                     done
                 '
@@ -34,8 +41,7 @@ class MouseController:
         pid = self._find_process()
 
         if pid:
-            subprocess.run(["pkill", "-TERM", "-P", str(pid)])
-            subprocess.run(["kill", "-TERM", str(pid)])
+            os.killpg(pid, signal.SIGTERM)
 
         subprocess.run(["xdotool", "mousemove", "100", "100"])
 
