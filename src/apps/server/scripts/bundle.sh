@@ -1,4 +1,4 @@
-
+pip install -r requirements.txt
 pyinstaller \
   --paths src/server \
   --add-data "src/server/app_storage/db/sql/queries:app_storage/db/sql/queries" \
