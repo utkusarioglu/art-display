@@ -17,7 +17,7 @@ SELECT
   "artwork_id",
   json_group_array(
     json_object(
-      'tag_id', "artwork_tag_assoc_v__art_id",
+      'tag_id', "artwork_tag_assoc_v__tag_id",
       'normalized_name', "artwork_tag_assoc_v__normalized_name"
     )
   ) AS "tags"
