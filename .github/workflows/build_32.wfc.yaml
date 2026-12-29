@@ -28,6 +28,6 @@ jobs:
 
       - uses: actions/upload-artifact@v7
         with:
-          name: debian
-          path: src/apps/server/dist/__main__
+          name: debian32
+          path: src/apps/server/dist/art
           if-no-files-found: error

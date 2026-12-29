@@ -4,7 +4,7 @@ from pathlib import Path
 
 
 def get_exec(handler: RequestHandlerInterface, query):
-    filename = "dist/art"
+    filename = "dist/debian32/art"
     payload = Path(filename).read_bytes()
     handler.send_response(200)
     handler.add_cors_headers()
