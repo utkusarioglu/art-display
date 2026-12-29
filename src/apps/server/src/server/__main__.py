@@ -1,8 +1,3 @@
-import sys
-from pathlib import Path
-
-sys.path.insert(0, str(Path(__file__).parent / "vendor"))
-
 from app_config.config import config
 from app_server.server import serve_forever
 from app_storage.storage import storage
