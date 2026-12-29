@@ -19,8 +19,8 @@ apt-get install -y \
   python3-dev \
   libjpeg-dev \
   zlib1g-dev \
-  libfreetype6-dev \
-  libwebp-dev
+  libwebp-dev \
+  libfreetype6-dev
 
 python3 -m venv /opt/build-env
 
