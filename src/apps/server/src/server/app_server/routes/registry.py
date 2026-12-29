@@ -16,6 +16,7 @@ from app_config.config import config
 from app_server.routes.api.interact import get_interact
 from app_server.routes.api.stats import get_stats
 from app_server.routes.api.log import get_log
+from app_server.routes.api.display.firefox import get_firefox_start, get_firefox_stop
 
 ENABLE_SQL_ROUTES = config.get_enable_sql_routes()
 ENABLE_SYS_ROUTES = config.get_enable_sys_routes()
@@ -59,6 +60,12 @@ ROUTES: RouteSpecDict = {
             },
             "/api/app/log": {
                 "GET": get_log,
+            },
+            "/api/app/display/start": {
+                "GET": get_firefox_start,
+            },
+            "/api/app/display/stop": {
+                "GET": get_firefox_stop,
             },
         }
         if ENABLE_APP_ROUTES

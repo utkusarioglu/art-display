@@ -1,7 +1,7 @@
 import contextlib
-import sys
 
-log = open("art.log", "a", buffering=1)
+LOG_FILE = "art.log"
+log = open(LOG_FILE, "a", buffering=1)
 
 contextlib.redirect_stdout(log).__enter__()
 contextlib.redirect_stderr(log).__enter__()
@@ -16,5 +16,6 @@ if __name__ == "__main__":
         "runtime/startup",
         host=config.get_host_ip_port(),
     )
-    print("SQLITE VERSION", sqlite3.sqlite_version)
+    print("ALL LOGS FORWARDED TO {LOG_FILE}")
+    print("SQLITE VERSION:", sqlite3.sqlite_version)
     serve_forever(config)
