@@ -8,6 +8,39 @@ import json
 from art_library.utils import string_normalize
 
 
+class ArtworkObject(TypedDict):
+    content_type: str
+    size: int
+    extname: str
+    hash: str
+    brightness: float
+
+
+class ArtworkGenre(TypedDict):
+    genre_id: str
+    normalized_name: str
+
+
+class ArtworkStyle(TypedDict):
+    style_id: str
+    normalized_name: str
+
+
+class ArtworkMedium(TypedDict):
+    medium_id: str
+    normalized_name: str
+
+
+class ArtworkVenue(TypedDict):
+    venue_id: str
+    normalized_name: str
+
+
+class ArtworkTag(TypedDict):
+    tag_id: str
+    normalized_name: str
+
+
 class ImageTable(TypedDict):
     download_url: str
     source_url: Union[str, None]
@@ -46,14 +79,6 @@ class ArtworkClient(TypedDict):
     venues: list[ArtworkVenue]
 
 
-class ArtworkObject(TypedDict):
-    content_type: str
-    size: int
-    extname: str
-    hash: str
-    brightness: float
-
-
 class ArtworkRandomToClient(
     ArtworkClient,
     TypedDict,
@@ -61,31 +86,6 @@ class ArtworkRandomToClient(
     details_url: str
     image_id: str
     image_url: str
-
-
-class ArtworkGenre(TypedDict):
-    genre_id: str
-    normalized_name: str
-
-
-class ArtworkStyle(TypedDict):
-    style_id: str
-    normalized_name: str
-
-
-class ArtworkMedium(TypedDict):
-    medium_id: str
-    normalized_name: str
-
-
-class ArtworkVenue(TypedDict):
-    venue_id: str
-    normalized_name: str
-
-
-class ArtworkTag(TypedDict):
-    tag_id: str
-    normalized_name: str
 
 
 @dataclass

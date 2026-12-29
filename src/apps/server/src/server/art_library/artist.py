@@ -3,7 +3,7 @@ import json
 from typing import Any, Literal
 from datetime import datetime
 
-type ArtistEntityType = Literal["person", "group"]
+ArtistEntityType = Literal["person", "group"]
 
 
 @dataclass

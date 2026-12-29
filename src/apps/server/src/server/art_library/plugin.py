@@ -48,9 +48,6 @@ class PluginCommon(IPlugin):
             "content_type": content_type,
         }
 
-    # def _save_new(self, n: ArtistNew, a: ArtistNew) -> ArtworkSaved:
-    #     storage.save_artist(n)
-
     def _save_new_artist(self, n: ArtistNew) -> str:
         return storage.save_artist(n)
 

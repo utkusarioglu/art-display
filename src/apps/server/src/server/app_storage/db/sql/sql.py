@@ -38,27 +38,33 @@ class Sql:
         params: SqlParamsStatic | None,
         fetch_with: SqlFetchWith,
     ):
-        factory = None
-        if fetch_with == True:
-            factory = dict_factory
-        elif callable(fetch_with):
-            factory = fetch_with
-        if factory:
-            cursor.row_factory = factory
-        sql = self.get_sql(name)
-        if params is None:
-            cursor.execute(sql)
+        try:
+            factory = None
+            if fetch_with == True:
+                factory = dict_factory
+            elif callable(fetch_with):
+                factory = fetch_with
             if factory:
-                return cursor.fetchall()
-        else:
-            if factory:
-                results = []
-                for row in params:
-                    cursor.execute(sql, row)
-                    results.extend(cursor.fetchall())
-                return results
+                cursor.row_factory = factory
+            sql = self.get_sql(name)
+            if params is None:
+                cursor.execute(sql)
+                if factory:
+                    return cursor.fetchall()
             else:
-                cursor.executemany(sql, params)
+                if factory:
+                    results = []
+                    for row in params:
+                        cursor.execute(sql, row)
+                        results.extend(cursor.fetchall())
+                    return results
+                else:
+                    cursor.executemany(sql, params)
+        except Exception as e:
+            print("name", name)
+            print("sql", sql)
+            print(e)
+            raise
 
     def execute_one(
         self,

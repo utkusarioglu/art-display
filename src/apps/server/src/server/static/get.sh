@@ -32,7 +32,7 @@ function start_app {
   fi
 
   echo "Scheduling firefox kiosk for 5 at $START_URL…"
-  bash -c "sleep 5; firefox --kiosk $START_URL" &
+ #  bash -c "sleep 5; firefox --kiosk $START_URL" &
 
   echo "Starting server…"
   python3 $PYZ_FILE > $LOG_FILE
@@ -41,7 +41,7 @@ function start_app {
 }
 
 function main {
-  move_mouse &
+  # move_mouse &
 
   while [ true ]; do
     case $exit_status in
