@@ -16,6 +16,6 @@ if __name__ == "__main__":
         "runtime/startup",
         host=config.get_host_ip_port(),
     )
-    print("ALL LOGS FORWARDED TO {LOG_FILE}")
-    print("SQLITE VERSION:", sqlite3.sqlite_version)
+    print(f"ALL LOGS FORWARDED TO {LOG_FILE}")
+    print(f"SQLITE VERSION: {sqlite3.sqlite_version}")
     serve_forever(config)

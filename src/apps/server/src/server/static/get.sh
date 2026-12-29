@@ -34,7 +34,7 @@ function start_app {
     wget $SOURCE_URL -O $EXEC_FILE
   fi
 
-  start_firefox
+  # start_firefox
 
   echo "Starting server…"
   chmod +x $EXEC_FILE
