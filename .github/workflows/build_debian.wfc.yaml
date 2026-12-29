@@ -1,5 +1,7 @@
 on:
   push:
+    branches:
+      - cat
 
 jobs:
   build:

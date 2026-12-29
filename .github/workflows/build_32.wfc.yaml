@@ -1,0 +1,32 @@
+name: Build Debian 32-bit executable
+
+on:
+  # workflow_dispatch:
+  push:
+    # branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Build 32-bit executable
+        working-directory: src/apps/server
+        run: |
+          docker run --rm \
+            --platform linux/386 \
+            -v "$PWD:/workdir" \
+            -w /workdir \
+            i386/debian:bookworm \
+            bash scripts/bundle.sh
+
+      - run: ls -al .
+        working-directory: src/apps/server/src/server/dist
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: debian
+          path: src/apps/server/dist/__main__
+          if-no-files-found: error
