@@ -1,7 +1,5 @@
 on:
-  push:
-    branches:
-      - cat
+  workflow_dispatch:
 
 jobs:
   build:
@@ -19,6 +17,6 @@ jobs:
 
       - uses: actions/upload-artifact@v7
         with:
-          name: debian
+          name: debian-i386
           path: src/apps/server/dist/__main__
           if-no-files-found: error

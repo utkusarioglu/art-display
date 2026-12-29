@@ -2,8 +2,9 @@ name: Build Debian 32-bit executable
 
 on:
   # workflow_dispatch:
-  push:
-    # branches: [main]
+  # push:
+  # branches: [main]
+  workflow_dispatch:
 
 jobs:
   build:

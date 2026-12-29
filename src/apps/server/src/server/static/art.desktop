@@ -1,0 +1,5 @@
+[Desktop Entry]
+Type=Application
+Name=Art Startup
+Exec=konsole --hold -e bash -c "cd ~/art && start.sh start-only"
+Terminal=false
