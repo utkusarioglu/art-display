@@ -1,21 +1,21 @@
 gh workflow run "build_32.wfc.yaml"
 
-Write-Host "Sleeping for 2…"
-Start-Sleep 2
-
-gh run list
+Write-Host "Sleeping for 5…"
+Start-Sleep 5
 
 $runIds = gh run list --json status,databaseId | jq -re '.[] | select(.status == "in_progress") | .databaseId' | ConvertFrom-Json
 
-# $runIds = gh run list --json status,databaseId | jq -re '.[] | select(.status == "completed") | .databaseId' | ConvertFrom-Json
+Write-Host $runIds
 
 $runId = $runIds[0]
 
 Write-Host "Run Id: $runId"
 
+gh run watch $runId
+
 $conclusion = gh run view $runId --json conclusion --jq '.conclusion'
 
-Write-Host "Conclusion: $conclusion"
+Write-Host "Conclusion: ${conclusion}"
 
 switch ($conclusion) {
   "failure" {

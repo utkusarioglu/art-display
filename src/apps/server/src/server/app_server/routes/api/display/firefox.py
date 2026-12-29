@@ -4,6 +4,7 @@ from app_display.browser import browser
 
 
 def get_firefox_start(handler: RequestHandlerInterface, query):
+    print("start firefox")
     storage.save_event(
         "server/response",
         path=handler.path,
@@ -16,6 +17,7 @@ def get_firefox_start(handler: RequestHandlerInterface, query):
 
 
 def get_firefox_stop(handler: RequestHandlerInterface, query):
+    print("stop firefox")
     storage.save_event(
         "server/response",
         path=handler.path,

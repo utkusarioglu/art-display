@@ -17,6 +17,7 @@ from app_server.routes.api.interact import get_interact
 from app_server.routes.api.stats import get_stats
 from app_server.routes.api.log import get_log
 from app_server.routes.api.display.firefox import get_firefox_start, get_firefox_stop
+from app_server.routes.api.display.mouse import get_mouse_start, get_mouse_stop
 
 ENABLE_SQL_ROUTES = config.get_enable_sql_routes()
 ENABLE_SYS_ROUTES = config.get_enable_sys_routes()
@@ -66,6 +67,12 @@ ROUTES: RouteSpecDict = {
             },
             "/api/app/display/stop": {
                 "GET": get_firefox_stop,
+            },
+            "/api/app/mouse/start": {
+                "GET": get_mouse_start,
+            },
+            "/api/app/mouse/stop": {
+                "GET": get_mouse_stop,
             },
         }
         if ENABLE_APP_ROUTES

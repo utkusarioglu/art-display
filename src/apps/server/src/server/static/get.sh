@@ -4,26 +4,20 @@ EXEC_FILE=./art
 SOURCE_URL="192.168.1.151:5000/app/exec"
 START_URL="localhost:5000"
 
-function move_mouse {
-  # This ensures that the mouse cursor is hidden in kiosk mode
-  echo "Starting mouse move for every 10seconds"
-  (
-    flock -n 200 || exit 0
+# function move_mouse {
+#   # This ensures that the mouse cursor is hidden in kiosk mode
+#   echo "Starting mouse move for every 10seconds"
+#   (
+#     flock -n 200 || exit 0
 
-    while true; do
-      sleep 10
-      xdotool mousemove 1920 0
-      sleep 1
-      xdotool mousemove 1920 1080
-    done
-  ) 200>/tmp/move_mouse.lock
-}
-
-function start_firefox {
-  echo "Scheduling firefox kiosk for 5 at $START_URL…"
-  bash -c "sleep 5; firefox --kiosk $START_URL" &
-}
-
+#     while true; do
+#       sleep 10
+#       xdotool mousemove 1920 0
+#       sleep 1
+#       xdotool mousemove 1920 1080
+#     done
+#   ) 200>/tmp/move_mouse.lock
+# }
 
 function start_app {
   start_mode=${1:="pull"}
@@ -34,8 +28,6 @@ function start_app {
     wget $SOURCE_URL -O $EXEC_FILE
   fi
 
-  # start_firefox
-
   echo "Starting server…"
   chmod +x $EXEC_FILE
   $EXEC_FILE
@@ -44,7 +36,7 @@ function start_app {
 }
 
 function main {
-  move_mouse &
+  # move_mouse &
 
   while [ true ]; do
     case $exit_status in

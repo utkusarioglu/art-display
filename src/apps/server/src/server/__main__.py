@@ -9,6 +9,8 @@ contextlib.redirect_stderr(log).__enter__()
 from app_config.config import config
 from app_server.server import serve_forever
 from app_storage.storage import storage
+from app_display.mouse import mouse
+from app_display.browser import browser
 import sqlite3
 
 if __name__ == "__main__":
@@ -18,4 +20,8 @@ if __name__ == "__main__":
     )
     print(f"ALL LOGS FORWARDED TO {LOG_FILE}")
     print(f"SQLITE VERSION: {sqlite3.sqlite_version}")
+
+    # browser.start()
+
+    # mouse.start()
     serve_forever(config)
