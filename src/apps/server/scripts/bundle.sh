@@ -10,7 +10,17 @@ apt-get update
 #   --add-data "src/server/static:static" \
 #   --onefile src/server/__main__.py
 
-apt-get install -y python3 python3-venv
+apt-get install -y \
+  python3 \
+  python3-venv \
+  build-essential \
+  gcc \
+  g++ \
+  python3-dev \
+  libjpeg-dev \
+  zlib1g-dev \
+  libfreetype6-dev \
+  libwebp-dev
 
 python3 -m venv /opt/build-env
 
