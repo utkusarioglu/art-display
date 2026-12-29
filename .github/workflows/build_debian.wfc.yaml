@@ -12,10 +12,9 @@ jobs:
         run: |
           chmod +x scripts/bundle.sh
           scripts/bundle.sh
-      - run: actions/upload-artifacts@v7
 
       - name: Upload executable
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: debian
           path: dist/__main__
