@@ -14,9 +14,8 @@ jobs:
           scripts/bundle.sh
           ls -al dist
 
-      - name: Upload executable
-        uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@v7
         with:
           name: debian
-          path: dist/__main__
+          path: src/apps/server/dist/__main__
           if-no-files-found: error
