@@ -12,7 +12,7 @@
 --   GROUP BY "artwork_id"
 -- ;
 
-CREATE VIEW IF NOT EXISTS "artwork_art_assoc__json_group_of_artwork_id__agg_v" AS
+CREATE VIEW IF NOT EXISTS "artwork_tag_assoc__json_group_of_artwork_id__agg_v" AS
 SELECT
   "artwork_id",
   json_group_array(
