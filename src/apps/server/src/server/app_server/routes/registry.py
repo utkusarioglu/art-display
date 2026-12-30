@@ -4,7 +4,7 @@ from app_server.routes.art.random import get_art_random
 from app_server.routes.art.details import get_art_details
 from app_server.routes.sql.sql import get_sql_query, get_sql_examples
 from app_server.routes.spa.spa import get_static
-from app_server.routes.app.local import get_exec
+from app_server.routes.app.local import get_install_app
 from app_server.routes.app.sys import (
     get_app_pull_restart,
     get_app_restart,
@@ -46,8 +46,8 @@ ROUTES: RouteSpecDict = {
             "/install": {
                 "GET": get_install,
             },
-            "/app/exec": {
-                "GET": get_exec,
+            "/install/app": {
+                "GET": get_install_app,
             },
             "/app/pull-restart": {
                 "GET": get_app_pull_restart,

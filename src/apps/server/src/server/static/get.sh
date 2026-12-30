@@ -1,7 +1,7 @@
 #!/env/bin/bash
 
 EXEC_FILE=./art
-SOURCE_URL="192.168.1.151:5000/app/exec"
+SOURCE_URL="192.168.1.151:5000/install/app"
 START_URL="localhost:5000"
 
 function start_app {

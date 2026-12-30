@@ -3,7 +3,7 @@ from app_server.types import RequestHandlerInterface
 from pathlib import Path
 
 
-def get_exec(handler: RequestHandlerInterface, query):
+def get_install_app(handler: RequestHandlerInterface, query):
     filename = "dist/debian32/art"
     payload = Path(filename).read_bytes()
     handler.send_response(200)
