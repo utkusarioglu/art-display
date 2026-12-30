@@ -1,0 +1,1 @@
+import{f as e,t}from"./index-mJ__iotX.js";function n(){return t(`/api/sql`)}function r(){let n=e();return t(`/api/sql/query?${n}`,null,{revalidateOnMount:!0,dedupingInterval:0})}export{r as n,n as t};
