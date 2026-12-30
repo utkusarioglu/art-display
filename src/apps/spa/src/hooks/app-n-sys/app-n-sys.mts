@@ -45,7 +45,7 @@ function useCall(path: string) {
     async (path: string, { arg }: { arg: CallArgs }) => {
       const url = new URL(SERVER_URL);
       url.pathname = path;
-      url.searchParams.append("status", arg["req"]);
+      url.searchParams.append("req", arg["req"]);
       console.log(arg);
       const response = await fetch(url);
       console.log(response);
