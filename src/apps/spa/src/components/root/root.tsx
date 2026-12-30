@@ -12,8 +12,8 @@ import {
   SqlQueryRouteLazy,
   StatsRouteLazy,
   AppRouteLazy,
+  LogRouteLazy,
 } from "./lazy.mts";
-import { AppLogRoute } from "../routes/app/log/Log.route";
 
 export const Root = () => {
   return (
@@ -24,7 +24,7 @@ export const Root = () => {
           <Route path="/details/:imageId?" component={DetailsRouteLazy} />
           <Route path="/app" component={AppRouteLazy} />
           <Route path="/app/config" component={AppConfigRouteLazy} />
-          <Route path="/app/log" component={AppLogRoute} />
+          <Route path="/app/log" component={LogRouteLazy} />
           <Route path="/sql" component={SqlExamplesRouteLazy} />
           <Route path="/sql/query" component={SqlQueryRouteLazy} />
           <Route path="/stats" component={StatsRouteLazy} />
