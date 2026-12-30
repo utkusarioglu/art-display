@@ -1,1 +1,0 @@
-import{f as e,t}from"./index-8AqY_2eE.js";function n(){return t(`/api/sql`)}function r(){let n=e();return t(`/api/sql/query?${n}`,null,{revalidateOnMount:!0,dedupingInterval:0})}export{r as n,n as t};

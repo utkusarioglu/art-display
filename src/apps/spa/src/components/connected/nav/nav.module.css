@@ -1,9 +1,17 @@
+.nav {
+  overflow-x: scroll;
+  scrollbar-width: none;
+}
+
 .ul {
   display: flex;
   justify-content: center;
   gap: 1em;
   list-style: none;
   background-color: #151515;
+  box-sizing: border-box;
+  width: max-content;
+  padding-inline: 1rem;
 }
 
 .link {
