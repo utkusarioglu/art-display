@@ -4,7 +4,7 @@ from app_display.mouse import mouse
 
 
 def get_mouse(handler: RequestHandlerInterface, query):
-    display = query["status"][0]
+    display = query["req"][0]
     match display:
         case "start":
             print("start mouse move")

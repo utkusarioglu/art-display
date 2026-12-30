@@ -9,7 +9,7 @@ from app_server.types import (
 from app_server.routes.registry import ROUTES
 from urllib.parse import urlsplit
 
-IGNORED = ["/favicon.ico", "/.well-known", "/api/app/log"]
+IGNORED = ["/favicon.ico", "/.well-known", "/api/app/log", "/assets"]
 
 
 class HttpHandler(RequestHandlerInterface):

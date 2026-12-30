@@ -4,7 +4,7 @@ from app_display.browser import browser
 
 
 def get_display(handler: RequestHandlerInterface, query):
-    display = query["status"][0]
+    display = query["req"][0]
     match display:
         case "start":
             print("start firefox")
