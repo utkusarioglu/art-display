@@ -1,5 +1,5 @@
 import { SERVER_URL } from "../../constants.mts";
-import useSwr from "swr";
+import useSwrMutation from "swr/mutation";
 
 const rebootUrl = new URL(SERVER_URL);
 rebootUrl.pathname = "sys/reboot";
@@ -35,40 +35,39 @@ export function useAppCalls() {
   };
 }
 
-const MOUSE_PATH = "api/mouse";
+interface CallArgs {
+  req: string;
+}
 
-export function useMouseCalls() {
+function useCall(path: string) {
+  return useSwrMutation<string, Error, string, CallArgs>(
+    path,
+    async (path: string, { arg }: { arg: CallArgs }) => {
+      const url = new URL(SERVER_URL);
+      url.pathname = path;
+      url.searchParams.append("status", arg["req"]);
+      console.log(arg);
+      const response = await fetch(url);
+      console.log(response);
+      return response.text();
+    },
+  );
+}
+
+export function useDisplayCalls() {
+  const display = useCall("/api/display");
   return {
-    start: () => {
-      const mouseUrl = new URL(SERVER_URL);
-      mouseUrl.pathname = MOUSE_PATH;
-      mouseUrl.searchParams.append("status", "start");
-      return useSwr(mouseUrl);
-    },
-    stop: () => {
-      const mouseUrl = new URL(SERVER_URL);
-      mouseUrl.pathname = MOUSE_PATH;
-      mouseUrl.searchParams.append("status", "stop");
-      return useSwr(mouseUrl);
-    },
+    ...display,
+    start: () => display.trigger({ req: "start" }),
+    stop: () => display.trigger({ req: "stop" }),
   };
 }
 
-const DISPLAY_PATH = "api/mouse";
-
-export function useDisplayCalls() {
+export function useMouseCalls() {
+  const mouse = useCall("/api/display");
   return {
-    start: () => {
-      const displayUrl = new URL(SERVER_URL);
-      displayUrl.pathname = DISPLAY_PATH;
-      displayUrl.searchParams.append("status", "start");
-      return useSwr(displayUrl);
-    },
-    stop: () => {
-      const displayUrl = new URL(SERVER_URL);
-      displayUrl.pathname = DISPLAY_PATH;
-      displayUrl.searchParams.append("status", "stop");
-      return useSwr(displayUrl);
-    },
+    ...mouse,
+    start: () => mouse.trigger({ req: "start" }),
+    stop: () => mouse.trigger({ req: "stop" }),
   };
 }

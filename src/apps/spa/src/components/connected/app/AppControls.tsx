@@ -35,13 +35,21 @@ export const AppControl = () => {
 };
 
 export const DisplayControl = () => {
-  const { start, stop } = useDisplayCalls();
+  const display = useDisplayCalls();
   return (
     <div>
-      <button className={style.button} onClick={start}>
+      <button
+        disabled={display.isMutating}
+        className={style.button}
+        onClick={() => display.start()}
+      >
         DISPLAY/Start
       </button>
-      <button className={style.button} onClick={stop}>
+      <button
+        disabled={display.isMutating}
+        className={style.button}
+        onClick={() => display.stop()}
+      >
         DISPLAY/Stop
       </button>
     </div>
@@ -49,13 +57,13 @@ export const DisplayControl = () => {
 };
 
 export const MouseControl = () => {
-  const { start, stop } = useMouseCalls();
+  const mouse = useMouseCalls();
   return (
     <div>
-      <button className={style.button} onClick={start}>
+      <button className={style.button} onClick={() => mouse.start()}>
         MOUSE/Start
       </button>
-      <button className={style.button} onClick={stop}>
+      <button className={style.button} onClick={() => mouse.stop()}>
         MOUSE/Stop
       </button>
     </div>
