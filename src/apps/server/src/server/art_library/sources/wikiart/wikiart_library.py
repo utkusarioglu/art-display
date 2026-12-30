@@ -16,8 +16,9 @@ class WikiArtLibrary:
     library: dict[str, ArtistPortfolio] = dict()
     fetch_art: Fetch_Art_Cb
 
-    def __init__(self, fetch_art: Fetch_Art_Cb) -> None:
+    def __init__(self, fetch_art: Fetch_Art_Cb, logger) -> None:
         self.fetch_art = fetch_art
+        self.logger = logger
 
     def get_random_artwork(self):
         random_artist = random.choice(list(self.library.values()))
@@ -84,8 +85,12 @@ class WikiArtLibrary:
         if not artist:
             title = work["title"]
             artist_name = work["artistName"]
-            print(
-                f"Artist '{artist_name}' doesn't exist. work '{title}' cannot be added"
+            self.logger.warn(
+                "Trying to push works to an artist that doesn't exit",
+                extra={
+                    "artist_name": artist_name,
+                    "title": title,
+                },
             )
             return
         artist.add_work(work)

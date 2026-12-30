@@ -4,6 +4,7 @@ from app_config.config import config
 import json
 from art_library.library import ArtLibrary
 import time
+from app_logger import logger
 
 HOST = config.get_host_ip_port()
 
@@ -27,15 +28,26 @@ def get_art_random(handler: RequestHandlerInterface, query):
             )
             success = True
         except Exception as e:
-            print("Fail:", try_no, e)
+            logger.error(
+                "Random art retrieve fail",
+                extra={
+                    "path": handler.path,
+                    "client": handler.get_client(),
+                    "image_id": artwork.artwork_client.artwork_id,
+                    "try_no": try_no,
+                    "error": e,
+                },
+            )
 
     payload = json.dumps(artwork.to_client(HOST)).encode("utf-8")
-    storage.save_event(
-        "server/response",
-        path=handler.path,
-        image_id=artwork.artwork_client.artwork_id,
-        client=handler.get_client(),
-        try_no=try_no,
+    logger.info(
+        "Server response",
+        extra={
+            "path": handler.path,
+            "client": handler.get_client(),
+            "image_id": artwork.artwork_client.artwork_id,
+            "try_no": try_no,
+        },
     )
     handler.send_response(200)
     handler.add_cors_headers()

@@ -8,11 +8,6 @@ STATIC = files("static")
 
 
 def get_app_pull_restart(handler: RequestHandlerInterface, query):
-    storage.save_event(
-        "server/response",
-        path=handler.path,
-        client=handler.get_client(),
-    )
     payload = "PULL_RESTART".encode("utf-8")
     handler.send_response(200)
     handler.add_cors_headers()
@@ -23,11 +18,6 @@ def get_app_pull_restart(handler: RequestHandlerInterface, query):
 
 
 def get_app_restart(handler: RequestHandlerInterface, query):
-    storage.save_event(
-        "server/response",
-        path=handler.path,
-        client=handler.get_client(),
-    )
     payload = "RESTART".encode("utf-8")
     handler.send_response(200)
     handler.add_cors_headers()

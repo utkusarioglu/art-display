@@ -1,7 +1,6 @@
 from pathlib import Path
 import tomllib
 import socket
-import json
 
 
 class AppConfig:
@@ -13,7 +12,7 @@ class AppConfig:
             self.ip = s.getsockname()[0]
 
     def get_report(self):
-        return json.dumps(self.config)
+        return self.config
 
     def get_db_path(self):
         storage = self.config["storage"]

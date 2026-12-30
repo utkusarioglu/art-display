@@ -11,7 +11,6 @@ def get_art_details(handler: RequestHandlerInterface, query):
     image_id = query.get("image_id")[0]
     assert image_id, "Image id required"
     artwork = ArtLibrary().get_artwork_details(image_id)
-    storage.save_event("view/details", image_id=image_id)
     payload = json.dumps(artwork.to_client(HOST)).encode("utf-8")
     handler.send_response(200)
     handler.add_cors_headers()

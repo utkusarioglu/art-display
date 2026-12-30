@@ -24,7 +24,6 @@ class WikiArtSession(TypedDict):
 
 
 class WikiArt(PluginCommon, IPlugin):
-
     library: WikiArtLibrary
     is_connected = False
 
@@ -40,7 +39,7 @@ class WikiArt(PluginCommon, IPlugin):
         if hasattr(self, "init"):
             return
         self.init = True
-        self.library = WikiArtLibrary(self.get_artist_works)
+        self.library = WikiArtLibrary(self.get_artist_works, self._get_logger())
 
     def connect(self):
         self.login()
@@ -48,7 +47,7 @@ class WikiArt(PluginCommon, IPlugin):
         self.is_connected = True
 
     def login(self):
-        print("connect")
+        self._get_logger().info("Wikiart connecting")
         response = requests.get(
             f"{BASE_URL}/login",
             params={
@@ -57,7 +56,10 @@ class WikiArt(PluginCommon, IPlugin):
             },
         )
         if response.status_code != 200:
-            raise RuntimeError("Cannot login to wikiart:", response.text)
+            self._get_logger().info(
+                "Wikiart failed to connect", extra={"response": response.text}
+            )
+            raise RuntimeError("Cannot login to wikiart:")
         session = response.json()
         self.session = session
 
@@ -70,7 +72,7 @@ class WikiArt(PluginCommon, IPlugin):
             data = response.json()
             return data
         except Exception as e:
-            print("_fetch_artists failed:", e)
+            self._get_logger().error("fetch artist failed", extra={"error": e})
 
     def get_updated_artists(self):
         try:
@@ -82,7 +84,7 @@ class WikiArt(PluginCommon, IPlugin):
             for artist in artists:
                 self.library.add_artist(artist)
         except Exception as e:
-            print("get_updated", e)
+            self._get_logger().error("get updated artist failed", extra={"error": e})
 
     def _fetch_artist_works(self, artist_id: str) -> None | dict:
         try:
@@ -94,7 +96,9 @@ class WikiArt(PluginCommon, IPlugin):
             data = response.json()
             return data
         except Exception as e:
-            print("artist_works", e)
+            self._get_logger().error(
+                "get fetch artist works failed", extra={"error": e}
+            )
 
     def get_artist_works(self, artist_id: str):
         try:
@@ -103,7 +107,7 @@ class WikiArt(PluginCommon, IPlugin):
             for work in data["data"]:
                 self.library.add_short_work(work)
         except Exception as e:
-            print("artist_works", e)
+            self._get_logger().error("get artist works failed", extra={"error": e})
 
     def __convert_microsoft_json_date(self, date_str: str | None) -> datetime | None:
         if date_str is None:
@@ -113,7 +117,9 @@ class WikiArt(PluginCommon, IPlugin):
             date = EPOCH + timedelta(milliseconds=timestamp_ms)
             return date
         except Exception as e:
-            return None
+            self._get_logger().error(
+                "convert microsoft json failed", extra={"error": e}
+            )
 
     def get_new(self) -> ArtworkSaved:
         if not self.is_connected:

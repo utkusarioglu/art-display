@@ -3,6 +3,7 @@ from app_config.config import config
 import os
 import subprocess
 import platform
+from app_logger import logger
 
 
 class ObjectStore:
@@ -47,5 +48,8 @@ class ObjectStore:
 
             return int(result.split()[0])
         except Exception as e:
-            print("error in get_total_size_bytes", e)
+            logger.error(
+                "error in get_total_size_bytes",
+                extra={"error": e},
+            )
             return 0

@@ -13,6 +13,7 @@ from app_storage.db.types import (
     SqlParamsStatic,
 )
 from app_storage.db.factories import dict_factory
+from app_logger import logger
 
 SQL = files("app_storage.db.sql.queries")
 
@@ -61,9 +62,14 @@ class Sql:
                 else:
                     cursor.executemany(sql, params)
         except Exception as e:
-            print("name", name)
-            print("sql", sql)
-            print(e)
+            logger.error(
+                "Server response",
+                extra={
+                    "name": name,
+                    "sql": sql,
+                    "error": e,
+                },
+            )
             raise
 
     def execute_one(
@@ -108,7 +114,13 @@ class Sql:
             cursor.execute("COMMIT")
         except Exception:
             if self.connection.in_transaction:
-                print("ROLLING BACK TRANSACTION\n", params, "\n", response)
+                logger.critical(
+                    "Rolling back transaction",
+                    extra={
+                        "params": params,
+                        "response": response,
+                    },
+                )
                 cursor.execute("ROLLBACK")
             raise
         finally:

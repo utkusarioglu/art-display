@@ -63,8 +63,8 @@ class Storage:
             case _:
                 raise RuntimeError(f"Unrecognized get_all type: {type}")
 
-    def save_event(self, event_type: EventTypes, **details):
-        self.db.save_event(event_type, json.dumps(details).encode("utf-8"))
+    # def save_event(self, event_type: EventTypes, **details):
+    #     self.db.save_event(event_type, json.dumps(details).encode("utf-8"))
 
     def get_artwork_details(self, artwork_id: str):
         artwork = self.db.get_artwork_n_artist(artwork_id)

@@ -17,15 +17,15 @@ def get_sql_query(handler: RequestHandlerInterface, query):
             parsed_params.append(json.loads(param))
 
     result = storage.db.sql.execute_one(name, parsed_params, True)
-    storage.save_event(
-        "server/response",
-        path=handler.path,
-        client=handler.get_client(),
-        name=name,
-        params=params,
-        parsed_params=parsed_params,
-        query=query,
-    )
+    # storage.save_event(
+    #     "server/response",
+    #     path=handler.path,
+    #     client=handler.get_client(),
+    #     name=name,
+    #     params=params,
+    #     parsed_params=parsed_params,
+    #     query=query,
+    # )
     payload = json.dumps(result).encode("utf-8")
     handler.send_response(200)
     handler.add_cors_headers()

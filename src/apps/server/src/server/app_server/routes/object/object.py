@@ -12,12 +12,6 @@ def get_object(handler: RequestHandlerInterface, query):
         handler.send_response(404)
         handler.end_headers()
         return
-    storage.save_event(
-        "server/response",
-        path=handler.path,
-        key=key,
-        client=handler.get_client(),
-    )
     handler.send_response(200)
     handler.add_cors_headers()
     # TODO why image/jpg? this should be read from the db

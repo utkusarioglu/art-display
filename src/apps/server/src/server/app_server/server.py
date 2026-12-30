@@ -4,20 +4,20 @@ from app_server.handler import HttpHandler
 from app_storage.storage import storage
 from app_display.browser import browser
 from app_display.mouse import mouse
+from app_logger import logger
 
 
 def serve_forever(config: AppConfig):
     host_port = config.get_server_host_port()
     server = ThreadingHTTPServer(host_port, HttpHandler)
 
-    print(f"Starting on {host_port}")
+    logger.info("App server starting", extra={"hostPort": host_port})
     try:
         server.serve_forever()
     except KeyboardInterrupt:
-        print("Closing…")
-        storage.save_event("runtime/shutdown")
+        logger.info("App server starting", extra={"hostPort": host_port})
         if config.get_start_firefox():
             browser.stop()
         if config.get_start_mouse_move():
             mouse.stop()
-        print("Done.")
+        logger.info("Closed.", extra={"hostPort": host_port})

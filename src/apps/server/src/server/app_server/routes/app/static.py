@@ -6,11 +6,6 @@ static = files("static")
 
 
 def get_install(handler: RequestHandlerInterface, query):
-    storage.save_event(
-        "server/response",
-        path=handler.path,
-        client=handler.get_client(),
-    )
     handler.send_response(200)
     handler.add_cors_headers()
     handler.send_header("Content-Type", "application/octet-stream")

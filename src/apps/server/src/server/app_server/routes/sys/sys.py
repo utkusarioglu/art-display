@@ -1,14 +1,11 @@
 from app_storage.storage import storage
 from app_server.types import RequestHandlerInterface
+from app_logger import logger
 import os
 
 
 def get_reboot(handler: RequestHandlerInterface, query):
-    storage.save_event(
-        "server/response",
-        path=handler.path,
-        client=handler.get_client(),
-    )
+    logger.info("Rebooting")
     payload = "REBOOT".encode("utf-8")
     handler.send_response(200)
     handler.add_cors_headers()
@@ -19,11 +16,7 @@ def get_reboot(handler: RequestHandlerInterface, query):
 
 
 def get_shutdown(handler: RequestHandlerInterface, query):
-    storage.save_event(
-        "server/response",
-        path=handler.path,
-        client=handler.get_client(),
-    )
+    logger.info("Shutting down")
     payload = "SHUTDOWN".encode("utf-8")
     handler.send_response(200)
     handler.add_cors_headers()

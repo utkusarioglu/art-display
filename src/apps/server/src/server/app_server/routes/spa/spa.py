@@ -7,11 +7,6 @@ STATIC = files("static")
 
 def get_static(handler: RequestHandlerInterface, query):
     try:
-        storage.save_event(
-            "server/response",
-            path=handler.path,
-            client=handler.get_client(),
-        )
         if handler.path.startswith("/assets"):
             path = handler.path[1:]
         else:

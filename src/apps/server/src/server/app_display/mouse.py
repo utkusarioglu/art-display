@@ -1,6 +1,7 @@
 import os
 import signal
 import subprocess
+from app_logger import logger
 
 
 class MouseController:
@@ -10,7 +11,7 @@ class MouseController:
         if self._find_process():
             return
 
-        print("start mouse enabled")
+        logger.info("mouse move enabled")
 
         process = subprocess.Popen(
             [
@@ -31,7 +32,7 @@ class MouseController:
         )
 
     def stop(self):
-        print("mouse move disabled")
+        logger.info("mouse move disabled")
 
         pid = self._find_process()
 

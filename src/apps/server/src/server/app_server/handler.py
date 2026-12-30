@@ -7,9 +7,9 @@ from app_server.types import (
     RequestHandlerInterface,
 )
 from app_server.routes.registry import ROUTES
-from urllib.parse import urlsplit
+from app_logger import logger
 
-IGNORED = ["/favicon.ico", "/.well-known", "/api/app/log", "/assets"]
+IGNORED = ["/favicon.ico", "/.well-known", "/api/app/log", "/assets", "/app/log"]
 
 
 class HttpHandler(RequestHandlerInterface):
@@ -26,6 +26,31 @@ class HttpHandler(RequestHandlerInterface):
             self.send_header("Access-Control-Allow-Origin", origin)
             self.send_header("Vary", "Origin")
 
+    def log_request(self, code: int | str = "-", size: int | str = "-") -> None:
+        for p in IGNORED:
+            if self.path.startswith(p):
+                return
+        logger.info(
+            "Request",
+            extra={
+                "code": code,
+                "size": size,
+                "path": self.path,
+                "client": self.get_client(),
+            },
+        )
+
+    def log_error(self, code: int | str = "-", size: int | str = "-") -> None:
+        logger.error(
+            "Request",
+            extra={
+                "code": code,
+                "size": size,
+                "path": self.path,
+                "client": self.get_client(),
+            },
+        )
+
     def parse_url(self):
         url = urlparse(self.path)
         path = url.path
@@ -36,12 +61,13 @@ class HttpHandler(RequestHandlerInterface):
         url = self.parse_url()
         route = ROUTES.get(url.path, ROUTES.get("*"))
         if not route:
-            print("404", verb)
+
+            logger.info("404", extra={"verb": verb})
             self.send_response(404)
             return
         handler = route.get(verb, None)
         if not handler:
-            print("500", verb)
+            logger.info("500", extra={"verb": verb})
             self.send_response(500)
             return
         handler(self, url.query)
@@ -72,9 +98,9 @@ class HttpHandler(RequestHandlerInterface):
         self.add_cors_headers()
         self.end_headers()
 
-    def log_message(self, format, *args):
-        for p in IGNORED:
-            if self.path.startswith(p):
-                return
+    # def log_message(self, format, *args):
+    #     for p in IGNORED:
+    #         if self.path.startswith(p):
+    #             return
 
-        super().log_message(format, *args)
+    #     super().log_message(format, *args)

@@ -96,4 +96,9 @@ class ArtSearch(PluginCommon, IPlugin):
                 )
             )
         except Exception as e:
-            print("fetch failed", e)
+            self._get_logger().error(
+                "Art search fetch failed",
+                extra={
+                    "error": e,
+                },
+            )

@@ -8,6 +8,7 @@ from art_library.collection import CollectionNew
 from app_storage.storage import storage
 from art_library.contants import UNKNOWN_ARTIST
 import json
+from app_logger import logger
 
 
 class SourceMetadata(TypedDict):
@@ -126,3 +127,6 @@ class PluginCommon(IPlugin):
             height=row["height"],
             brightness=row["brightness"],
         )
+
+    def _get_logger(self):
+        return logger

@@ -12,6 +12,7 @@ from art_library.types import (
     ArtworkSelectionFilters,
     LibraryArtworkDetails,
 )
+from app_logger import logger
 
 ART_SOURCES = config.get_art_library_sources()
 ART_SOURCE_WEIGHTS = config.get_art_library_source_weights()
@@ -62,7 +63,7 @@ class ArtLibrary:
             raise ValueError(
                 f"Image too small for current screen ({screen_size}) => {[artwork.width, artwork.height]}"
             )
-        storage.save_event("artwork/random", image_id=artwork.artwork_id)
+        logger.info("random artwork", extra={"imageId": artwork.artwork_id})
         artwork = LibraryArtwork(
             artwork_client=artwork,
             details_url_pathname=f"/details/{artwork.artwork_id}",

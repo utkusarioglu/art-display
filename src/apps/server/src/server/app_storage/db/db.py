@@ -110,12 +110,12 @@ class Db:
         result = self.sql.execute_many(save_artist(n))
         return result["v2/artist/artists/insert"][0][0]["artist_id"]
 
-    def save_event(self, event_type: str, details: bytes):
-        return self.sql.execute_one(
-            "v2/events/insert",
-            [{"event_type": event_type, "details": details}],
-            None,
-        )
+    # def save_event(self, event_type: str, details: bytes):
+    #     return self.sql.execute_one(
+    #         "v2/events/insert",
+    #         [{"event_type": event_type, "details": details}],
+    #         None,
+    #     )
 
     def get_artwork_of_source(self, source_code: str):
         return self.sql.execute_one(
