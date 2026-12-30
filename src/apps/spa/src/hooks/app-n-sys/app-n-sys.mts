@@ -64,7 +64,7 @@ export function useDisplayCalls() {
 }
 
 export function useMouseCalls() {
-  const mouse = useCall("/api/display");
+  const mouse = useCall("/api/mouse");
   return {
     ...mouse,
     start: () => mouse.trigger({ req: "start" }),
