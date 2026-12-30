@@ -9,7 +9,7 @@ from app_server.routes.app.sys import (
     get_app_pull_restart,
     get_app_restart,
 )
-from app_server.routes.app.static import get_sh
+from app_server.routes.app.static import get_install
 from app_server.routes.sys.sys import get_reboot, get_shutdown
 from app_server.routes.app.config import get_app_config, post_app_config
 from app_config.config import config
@@ -43,8 +43,8 @@ ROUTES: RouteSpecDict = {
     "/api/stats": {"GET": get_stats},
     **(
         {
-            "/app": {
-                "GET": get_sh,
+            "/install": {
+                "GET": get_install,
             },
             "/app/exec": {
                 "GET": get_exec,

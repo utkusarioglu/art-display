@@ -5,7 +5,7 @@ from importlib.resources import files
 static = files("static")
 
 
-def get_sh(handler: RequestHandlerInterface, query):
+def get_install(handler: RequestHandlerInterface, query):
     storage.save_event(
         "server/response",
         path=handler.path,
