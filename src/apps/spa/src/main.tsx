@@ -1,5 +1,5 @@
 import { render } from "preact";
 import "./main.css";
-import { App } from "./components/app/app.tsx";
+import { Root } from "./components/root/root.tsx";
 
-render(<App />, document.getElementById("app")!);
+render(<Root />, document.getElementById("app")!);

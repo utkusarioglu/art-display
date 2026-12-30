@@ -9,10 +9,10 @@ export const SysControl = () => {
   return (
     <div>
       <button className={style.button} onClick={reboot}>
-        Reboot
+        SYS/Reboot
       </button>
       <button className={style.button} onClick={shutdown}>
-        Shutdown
+        SYS/Shutdown
       </button>
     </div>
   );
@@ -23,11 +23,20 @@ export const AppControl = () => {
   return (
     <div>
       <button className={style.button} onClick={restart}>
-        Restart
+        APP/Restart
       </button>
       <button className={style.button} onClick={pullRestart}>
-        Pull & Restart
+        APP/Pull & Restart
       </button>
     </div>
+  );
+};
+
+export const App = () => {
+  return (
+    <>
+      <AppControl />
+      <SysControl />
+    </>
   );
 };

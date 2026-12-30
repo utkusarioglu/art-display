@@ -1,10 +1,10 @@
 import { lazy } from "preact/compat";
 
 export const DetailsRouteLazy = lazy(() =>
-  import("../routes/details/Details").then((v) => v.DetailsRoute),
+  import("../routes/details/Details.route").then((v) => v.DetailsRoute),
 );
 export const AppConfigRouteLazy = lazy(() =>
-  import("../routes/app/config/Config").then((v) => v.AppConfigRoute),
+  import("../routes/app/config/Config.route").then((v) => v.AppConfigRoute),
 );
 export const SqlExamplesRouteLazy = lazy(() =>
   import("../routes/sql-examples/SqlExamples.route").then(
@@ -16,4 +16,12 @@ export const SqlQueryRouteLazy = lazy(() =>
 );
 export const StatsRouteLazy = lazy(() =>
   import("../routes/stats/Stats.route").then((v) => v.StatsRoute),
+);
+
+export const AppRouteLazy = lazy(() =>
+  import("../routes/app/App.route").then((v) => v.AppRoute),
+);
+
+export const LogRouteLazy = lazy(() =>
+  import("../routes/app/log/Log.route").then((v) => v.AppLogRoute),
 );

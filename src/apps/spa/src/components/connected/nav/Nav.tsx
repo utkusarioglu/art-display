@@ -3,12 +3,20 @@ import style from "./nav.module.css";
 
 const LINKS = [
   {
-    title: "Stats",
-    href: "/stats",
+    title: "App",
+    href: "/app",
   },
   {
     title: "Config",
     href: "/app/config",
+  },
+  {
+    title: "Log",
+    href: "/app/log",
+  },
+  {
+    title: "Stats",
+    href: "/stats",
   },
   {
     title: "SQL",

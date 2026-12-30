@@ -1,6 +1,5 @@
 import { useAppConfig } from "../../../hooks/app-config/config.hook.mts";
 import style from "./config.module.css";
-import { SysControl, AppControl } from "./AppControls";
 
 export const AppConfig = () => {
   const { state, config, submitConfig, updateConfig } = useAppConfig();
@@ -25,8 +24,6 @@ export const AppConfig = () => {
           Send
         </button>
       </form>
-      <SysControl />
-      <AppControl />
     </>
   );
 };
