@@ -1,5 +1,5 @@
 import { Link, useLocation } from "wouter-preact";
-import style from "./nav.module.css";
+import s from "./nav.module.css";
 import type { FC, PropsWithChildren } from "preact/compat";
 
 const LINKS = [
@@ -36,15 +36,12 @@ const LINKS = [
 export const Nav: FC<PropsWithChildren> = ({ children }) => {
   const [location] = useLocation();
   return (
-    <nav>
-      <ul className={style.ul}>
+    <nav className={s.nav}>
+      <ul className={s.ul}>
         {LINKS.map(({ title, href }) => (
           <li>
             <Link
-              className={[
-                style.link,
-                location === href ? style.active : undefined,
-              ]
+              className={[s.link, location === href ? s.active : undefined]
                 .filter((v) => v !== undefined)
                 .join(" ")}
               href={href}
