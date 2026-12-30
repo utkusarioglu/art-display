@@ -1,0 +1,13 @@
+.anki {
+  display: grid;
+  grid-template-columns: 1fr 2fr 2fr;
+  gap: 0.5rem;
+  background-color: #101010;
+  margin-bottom: 1rem;
+}
+
+.title {
+  font-size: medium;
+  color: white;
+  padding: 1rem;
+}

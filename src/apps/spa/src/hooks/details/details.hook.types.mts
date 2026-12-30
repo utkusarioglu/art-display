@@ -54,9 +54,11 @@ export interface ArtworkDetailsDerived {
   aspectRatio: number;
 }
 
+export type ArtworkDetails = ArtworkDetailsSchema & ArtworkDetailsDerived;
+
 export interface UseArtworkDetailsResolved {
   type: "artwork";
-  artwork: ArtworkDetailsSchema & ArtworkDetailsDerived;
+  artwork: ArtworkDetails;
 }
 
 export interface UseArtworkDetailsError {

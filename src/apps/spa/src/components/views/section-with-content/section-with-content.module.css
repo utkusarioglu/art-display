@@ -1,0 +1,10 @@
+.section {
+  padding-inline: 1rem;
+  margin-block: 1rem;
+}
+
+.sectionTitle {
+  font-weight: 900;
+  /* line-height: 2rem; */
+  margin-bottom: 0.4rem;
+}

@@ -1,0 +1,6 @@
+.pre {
+  background-color: #151515;
+  padding: 1em;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}

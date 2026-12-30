@@ -1,0 +1,11 @@
+.container {
+  margin-bottom: 1rem;
+  display: grid;
+
+  background-color: var(--color);
+  overflow: hidden;
+
+  /* &:hover {
+    background-color: hsl(from var(--color) h calc(s * 1.3) l);
+  } */
+}

@@ -2,6 +2,20 @@
   --img-padding: 0;
   --content-container-bg: #00000030;
   --content-container-text: #ccc;
+
+  --font-main: monospace;
+  --color-main: white;
+  --color-orange-1: #dd8604;
+  --color-green-1: #095a38;
+  --color-red-1: #570909;
+
+  --color-blue-1: #1449ac;
+  --color-blue-2: #173366;
+  --color-blue-3: #212d3d;
+
+  --color-gray-1: #151515;
+  --color-gray-2: #191919;
+  --color-gray-3: #303030;
 }
 
 * {
@@ -21,3 +35,27 @@ h1,
 h2 {
   display: inline-block;
 }
+
+/* .color-orange {
+}
+
+.color-green {
+}
+
+.color-crimson {
+}
+
+.color-blue {
+}
+
+.color-blue2 {
+}
+
+.color-dark {
+}
+
+.color-gray1 {
+}
+
+.color-gray2 {
+} */

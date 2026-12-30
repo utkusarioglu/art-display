@@ -1,0 +1,9 @@
+.hgroup {
+  padding: 1rem;
+}
+
+.heading {
+  display: block;
+  margin-block: 0.4rem;
+  font-weight: 900;
+}

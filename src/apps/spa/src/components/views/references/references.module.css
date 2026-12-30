@@ -1,0 +1,31 @@
+.reference {
+  display: grid;
+  grid-template-columns: 1fr max-content;
+  gap: 0.5rem;
+}
+
+/* .link {
+} */
+/* .referencePrimary {
+  background-color: #173366;
+} */
+
+/* .referenceSecondary {
+  background-color: #212d3d;
+  background-color: #19222e;
+  /* background-color: #101010; */
+/* } */
+.button {
+  cursor: pointer;
+  box-sizing: border-box;
+  text-decoration: none;
+  font-size: medium;
+  text-align: left;
+  font-family: monospace;
+  font-weight: 100;
+  border: none;
+  display: block;
+  width: 100%;
+  color: white;
+  padding: 1rem;
+}

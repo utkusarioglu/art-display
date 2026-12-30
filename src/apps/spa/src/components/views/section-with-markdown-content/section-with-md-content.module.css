@@ -1,0 +1,7 @@
+.mdLink {
+  color: #3c7cf3;
+
+  &:hover {
+    color: #6398fa;
+  }
+}

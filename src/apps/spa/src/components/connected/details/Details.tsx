@@ -1,4 +1,4 @@
-import { useState, type FC } from "preact/compat";
+import { type FC } from "preact/compat";
 import { useArtworkDetails } from "../../../hooks/details/details.hook.mts";
 import {
   type UseArtworkDetailsResolved,
@@ -7,52 +7,14 @@ import {
 import style from "./details.module.css";
 import { Frame } from "../../views/frame/Frame";
 import { ImageDisplay } from "../../views/image-display/ImageDisplay";
-import { useInteract } from "../../../hooks/interact/interact.mts";
-import { Json } from "../../views/json/Json";
-import Markdown from "markdown-to-jsx";
-
-const ankiFront = (val: string) =>
-  `
-:::image
-- url: ${val}
-`.trim();
-
-type AnkiBack = UseArtworkDetailsResolved["artwork"];
-// {
-//   name: string;
-//   artist: string;
-//   creationDate: string;
-//   style: string;
-//   genre: string;
-//   dimensions: string;
-// }
-
-const ankiBack = ({
-  title,
-  artist,
-  origin,
-  currentLocation,
-  description,
-  dateStr,
-  artType,
-  genres,
-}: AnkiBack) =>
-  [
-    ":::dl",
-    ...[
-      ["Name", title],
-      ["Artist", artist],
-      ["Origin", origin],
-      ["Creation Date", dateStr],
-      ["Current Location", currentLocation],
-      ["Description", description],
-      ["Genres", genres.map(({ name }) => name).join(", ")],
-      ["Art Type", artType],
-      // ["Source", sourceCode],
-    ]
-      .filter(([_, v]) => !!v)
-      .map(([n, v]) => `# ${n}\n${v}\n`),
-  ].join("\n");
+import { Interact } from "../interact/Interact";
+import { References } from "../../views/references/References";
+import { Anki } from "../../views/anki/Anki";
+import { DetailsData } from "../../views/details-data/DetailsData";
+import { NormalizedNames } from "./NormalizedNames";
+import { SectionWithContent } from "../../views/section-with-content/SectionWithContent";
+import { DetailsHGroup } from "./DetailsHGroup";
+import { SectionWithMdContent } from "../../views/section-with-markdown-content/SectionWIthMdContent";
 
 interface DetailsProps {
   imageId: string | undefined;
@@ -90,8 +52,6 @@ const DetailsContent: FC<DetailsContentProps> = ({ details }) => {
 };
 
 const DetailsArtwork: FC<UseArtworkDetailsResolved> = ({ artwork }) => {
-  const [dataOpen, setDataOpen] = useState(false);
-  const interact = useInteract(artwork);
   return (
     <>
       <ImageDisplay
@@ -101,213 +61,49 @@ const DetailsArtwork: FC<UseArtworkDetailsResolved> = ({ artwork }) => {
         height="50svh"
         attachAnchor={true}
       />
-      <div className={style.interact}>
-        <button
-          onClick={interact.vibe}
-          className={[style.interactButton, style.interactVibe].join(" ")}
-        >
-          Vibe
-        </button>
-        <button
-          onClick={interact.like}
-          className={[style.interactButton, style.interactLike].join(" ")}
-        >
-          Like
-        </button>
-        <button
-          onClick={interact.dislike}
-          className={[style.interactButton, style.interactDislike].join(" ")}
-        >
-          Dislike
-        </button>
-        <button
-          className={[style.interactButton, style.interactDownload].join(" ")}
-          onClick={interact.download}
-        >
-          Download ▼
-        </button>
-      </div>
-      <div className={style.shim} />
-
-      <hgroup className={style.hgroup}>
-        <h1 class={style.heading}>{artwork.title}</h1>
-        <h2 class={style.heading}>{artwork.artist}</h2>
-        <span class={style.heading}>{artwork.dateStr}</span>
-        <span class={style.heading}>{artwork.artType}</span>
-        <span class={style.heading}>
-          {artwork.width}×{artwork.height} ({artwork.aspectRatio})
-        </span>
-      </hgroup>
+      <Interact artwork={artwork} />
+      <DetailsHGroup artwork={artwork} />
 
       {artwork.origin ? (
-        <section className={style.section}>
-          <h3 className={style.sectionTitle}>Creation Location</h3>
-          <span class={style.sectionTitle}>{artwork.origin}</span>
-        </section>
+        <SectionWithContent
+          Title="Creation Location"
+          Content={artwork.origin}
+        />
       ) : null}
-
       {artwork.currentLocation ? (
-        <section className={style.section}>
-          <h3 className={style.sectionTitle}>Current Location</h3>
-          <span class={style.sectionTitle}>{artwork.currentLocation}</span>
-        </section>
+        <SectionWithContent
+          Title="Current Location"
+          Content={artwork.currentLocation}
+        />
       ) : null}
 
-      <section className={style.section}>
-        <h3 className={style.sectionTitle}>Source</h3>
-        <span>
-          {artwork.sourceFullName}{" "}
-          <code className={style.code}>{artwork.sourceCode}</code>
-        </span>
-      </section>
-
+      <SectionWithContent
+        Title="Source"
+        Content={
+          <span>
+            {artwork.sourceFullName}{" "}
+            <code className={style.code}>{artwork.sourceCode}</code>
+          </span>
+        }
+      />
       {artwork.description ? (
-        <section className={style.section}>
-          <h3 className={style.sectionTitle}>Description</h3>
-          <Markdown
-            options={{
-              overrides: {
-                a: {
-                  props: {
-                    className: style.mdLink,
-                    target: "_blank",
-                    rel: "noopener noreferrer",
-                  },
-                },
-              },
-            }}
-          >
-            {artwork.description}
-          </Markdown>
-          {/* <p className={style.description}>{artwork.description}</p> */}
-        </section>
+        <SectionWithMdContent
+          Title="Description"
+          content={artwork.description}
+        />
       ) : null}
 
-      {[
-        {
-          title: "Genres",
-          content: artwork.genres,
-        },
-        {
-          title: "Styles",
-          content: artwork.styles,
-        },
-        {
-          title: "Tags",
-          content: artwork.tags,
-        },
-        {
-          title: "Media",
-          content: artwork.mediums,
-        },
-        {
-          title: "Venues",
-          content: artwork.venues,
-        },
-      ].map(({ title, content }) =>
-        content.length ? (
-          <section className={style.section} key={title}>
-            <h3 className={style.sectionTitle}>{title}</h3>
-            {content.map(({ name }) => (
-              <span className={style.normalizedName} key={name}>
-                {name}
-              </span>
-            ))}
-          </section>
-        ) : null,
-      )}
-
+      <NormalizedNames artwork={artwork} />
       {artwork.artistBiography ? (
-        <section className={style.section}>
-          <h3 className={style.sectionTitle}>{artwork.artist} Biography</h3>
-          <Markdown
-            options={{
-              overrides: {
-                a: {
-                  props: {
-                    className: style.mdLink,
-                    target: "_blank",
-                    rel: "noopener noreferrer",
-                  },
-                },
-              },
-            }}
-          >
-            {artwork.artistBiography}
-          </Markdown>
-          {/* <p className={style.description}>{artwork.description}</p> */}
-        </section>
+        <SectionWithMdContent
+          Title={`${artwork.artist} Biography`}
+          content={artwork.artistBiography}
+        />
       ) : null}
-
       <div className={style.shim} />
-
-      {artwork.references.map(({ type, description, url }) => (
-        <div className={style.reference}>
-          <a
-            class={[
-              style.button,
-              type === "source_page"
-                ? style.sourcePrimary
-                : style.sourceSecondary,
-            ].join(" ")}
-            href={url}
-            target="_blank"
-          >
-            {description} ↗
-          </a>
-          <button
-            onClick={() => {
-              window.navigator.share({
-                title: artwork.title,
-                text: url,
-              });
-            }}
-            class={[
-              style.button,
-              type === "source_page"
-                ? style.sourcePrimary
-                : style.sourceSecondary,
-            ].join(" ")}
-          >
-            Share
-          </button>
-        </div>
-      ))}
-
-      <div className={style.anki}>
-        <button
-          className={[style.button, style.buttonSecondary].join(" ")}
-          onClick={() => {
-            navigator.clipboard.writeText(ankiFront(artwork.imageUrl));
-          }}
-        >
-          Anki Front ⧉
-        </button>
-        <button
-          className={[style.button, style.buttonSecondary].join(" ")}
-          onClick={() => {
-            navigator.clipboard.writeText(ankiBack(artwork));
-          }}
-        >
-          Anki Back ⧉
-        </button>
-      </div>
-      <button
-        className={[
-          style.button,
-          dataOpen ? style.buttonEnabled : style.buttonSecondary,
-        ].join(" ")}
-        onClick={() => setDataOpen((v) => !v)}
-      >
-        Data
-      </button>
-      {dataOpen ? (
-        <pre className={style.pre}>
-          <code>
-            <Json code={JSON.stringify(artwork, null, 2)} />
-          </code>
-        </pre>
-      ) : null}
+      <References title={artwork.title} references={artwork.references} />
+      <Anki artwork={artwork} />
+      <DetailsData artwork={artwork} />
     </>
   );
 };
