@@ -5,10 +5,10 @@ SOURCE_URL="192.168.1.151:5000/install/app"
 START_URL="localhost:5000"
 
 function start_app {
-  start_mode=${1:="pull"}
+  start_mode=${1:="update"}
 
   echo "Starting in mode $start_mode…"
-  if [ "$start_mode" == "pull" ]; then
+  if [ "$start_mode" == "update" ]; then
     echo "Pulling $SOURCE_URL to $EXEC_FILE"
     wget $SOURCE_URL -O $EXEC_FILE
   fi
@@ -25,12 +25,12 @@ function main {
     case $exit_status in
       41)
         echo "Pulling & Starting…"
-        start_app pull
+        start_app update
         ;;
       42)
-        echo "Pulling & Restarting after 5…"
+        echo "Updating & Restarting after 5…"
         sleep 5
-        start_app pull
+        start_app update
         ;;
       43)
         echo "Starting…"
@@ -63,10 +63,10 @@ function main {
   done
 }
 
-# Will pull the latest version. requires running server
+# Will update the latest version. requires running server
 exit_status=41
 if [ "$1" == "start-only" ]; then
-  # Will not pull, it will use the local file
+  # Will not update, it will use the local file
   exit_status=43
 fi
 
