@@ -19,31 +19,53 @@ from app_logger import logger
 SQL = files("app_storage.db.sql.queries")
 
 
-def process_name(item, parent_path: Traversable):
-    parent = parent_path.joinpath(item.name)
+def build_normalized_item(memo: dict, item: Traversable, parent_path: Traversable):
+    full_path = parent_path.joinpath(item.name)
     if item.is_dir():
-        return item.name, build_tree(item, parent)
-    name = item.name.replace(".sql", "")
-    content = parent.read_text()
-    sql_name = str(Path(str(parent_path.joinpath(name))).relative_to(str(SQL))).replace(
-        "\\", "/"
-    )
-    return (
-        name,
-        {
-            "extname": ".sql",
-            "name": sql_name,
-            "content": content,
-        },
-    )
+        id = str(
+            Path(str(parent_path.joinpath(item.name))).relative_to(str(SQL))
+        ).replace("\\", "/")
+        children = []
+        for c in item.iterdir():
+            r = build_normalized_item(memo, c, item)
+            if r is not None:
+                children.append(r)
+        if len(children) > 0:
+            memo[id] = {
+                "id": id,
+                "title": item.name,
+                "type": "directory",
+                "children": children,
+            }
+            return id
+    if item.name.endswith(".sql"):
+        sql_name = item.name.replace(".sql", "")
+        id = str(
+            Path(str(parent_path.joinpath(sql_name))).relative_to(str(SQL))
+        ).replace("\\", "/")
+        memo[id] = {
+            "id": id,
+            "type": "sql",
+            "title": sql_name,
+            "content": "later",
+        }
+        return id
 
 
-def build_tree(resource, parent_path: Traversable):
-    return dict(
-        process_name(item, parent_path)
-        for item in resource.iterdir()
-        if item.is_dir() or item.name.endswith(".sql")
-    )
+def build_normalized(resource: Traversable, parent_path: Traversable):
+    memo = dict()
+    children = []
+    for item in resource.iterdir():
+        r = build_normalized_item(memo, item, parent_path)
+        if r is not None:
+            children.append(r)
+    memo["root"] = {
+        "id": "/",
+        "type": "directory",
+        "children": children,
+        "title": "/",
+    }
+    return memo
 
 
 class Sql:
@@ -165,5 +187,5 @@ class Sql:
         return SQL.joinpath(filename).read_text()
 
     def get_queries(self):
-        tree = build_tree(SQL, SQL)
+        tree = build_normalized(SQL, SQL)
         return tree
