@@ -33,7 +33,7 @@ def build_normalized_item(memo: dict, item: Traversable, parent_path: Traversabl
         if len(children) > 0:
             memo[id] = {
                 "id": id,
-                "title": item.name,
+                "name": item.name,
                 "type": "directory",
                 "children": children,
             }
@@ -46,7 +46,7 @@ def build_normalized_item(memo: dict, item: Traversable, parent_path: Traversabl
         memo[id] = {
             "id": id,
             "type": "sql",
-            "title": sql_name,
+            "name": sql_name,
             "content": "later",
         }
         return id
