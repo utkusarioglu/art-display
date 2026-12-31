@@ -25,7 +25,17 @@ def process_name(item, parent_path: Traversable):
         return item.name, build_tree(item, parent)
     name = item.name.replace(".sql", "")
     content = parent.read_text()
-    return (name, {"extname": ".sql", "content": content})
+    sql_name = str(Path(str(parent_path.joinpath(name))).relative_to(str(SQL))).replace(
+        "\\", "/"
+    )
+    return (
+        name,
+        {
+            "extname": ".sql",
+            "sql_name": sql_name,
+            "content": content,
+        },
+    )
 
 
 def build_tree(resource, parent_path: Traversable):
