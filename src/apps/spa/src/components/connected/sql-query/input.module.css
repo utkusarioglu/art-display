@@ -1,9 +1,10 @@
 .form {
-  padding: 1rem;
-  display: grid;
-  grid-template-rows: min-content max-content;
+  padding-block: 1rem;
+  padding-left: 1rem;
+  /* display: grid; */
+  /* grid-template-rows: min-content max-content; */
   /* grid-template-columns: 2fr 1fr; */
-  gap: 1rem;
+  /* gap: 1rem; */
 }
 
 .input {
@@ -22,13 +23,13 @@
   }
 }
 
-.nameContainer {
+/* .nameContainer {
   display: grid;
   grid-template-columns: 1fr max-content;
   gap: 1rem;
-}
+} */
 
-.refresh {
+/* .refresh {
   background-color: #202020;
   border: none;
   padding: 0.5em 1em;
@@ -43,15 +44,20 @@
   &:disabled {
     color: gray;
   }
-}
+} */
 
-.name {
+/* .name {
   margin: 0;
   height: max-content;
-}
+} */
 
 .args {
   min-height: 70px;
   resize: vertical;
   margin: 0;
+  width: 100%;
+
+  &:disabled {
+    color: gray;
+  }
 }

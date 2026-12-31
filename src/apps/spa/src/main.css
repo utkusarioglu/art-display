@@ -16,6 +16,8 @@
   --color-gray-1: #151515;
   --color-gray-2: #191919;
   --color-gray-3: #303030;
+
+  --color-transparent: none;
 }
 
 * {

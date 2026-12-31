@@ -12,6 +12,7 @@
     "@headless-tree/core": "^1.8.1",
     "@headless-tree/react": "^1.8.1",
     "@types/qrcode": "^1.5.6",
+    "classnames": "^2.5.1",
     "hast-util-to-jsx-runtime": "^2.3.7",
     "markdown-to-jsx": "^9.12.1",
     "preact": "^11.2.0",

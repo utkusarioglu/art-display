@@ -1,0 +1,24 @@
+.button {
+  background-color: var(--color);
+  border: none;
+  color: white;
+  font-family: monospace;
+  cursor: pointer;
+
+  /* &[aria-expanded="true"] {
+    color: red;
+  } */
+
+  &[aria-selected="true"] {
+    color: orange;
+  }
+
+  &:disabled {
+    color: gray;
+  }
+}
+
+.container {
+  height: 1.2rem;
+  margin-left: 1rem;
+}

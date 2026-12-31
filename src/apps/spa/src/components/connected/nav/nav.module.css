@@ -12,6 +12,7 @@
   box-sizing: border-box;
   width: max-content;
   padding-inline: 1rem;
+  min-width: 100%;
 }
 
 .link {
