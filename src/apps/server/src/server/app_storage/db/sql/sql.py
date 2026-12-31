@@ -32,7 +32,7 @@ def process_name(item, parent_path: Traversable):
         name,
         {
             "extname": ".sql",
-            "sql_name": sql_name,
+            "name": sql_name,
             "content": content,
         },
     )
