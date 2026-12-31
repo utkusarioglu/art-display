@@ -28,7 +28,7 @@ export const AppControl = () => {
         APP/Restart
       </button>
       <button className={style.button} onClick={pullRestart}>
-        APP/Pull & Restart
+        APP/Update
       </button>
     </div>
   );
