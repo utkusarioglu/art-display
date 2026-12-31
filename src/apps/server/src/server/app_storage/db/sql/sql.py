@@ -3,6 +3,7 @@ import sqlite3
 from app_config.config import config
 import os
 from importlib.resources import files
+from importlib.resources.abc import Traversable
 import threading
 from typing import Any
 from app_storage.db.types import (
@@ -16,6 +17,23 @@ from app_storage.db.factories import dict_factory
 from app_logger import logger
 
 SQL = files("app_storage.db.sql.queries")
+
+
+def process_name(item, parent_path: Traversable):
+    parent = parent_path.joinpath(item.name)
+    if item.is_dir():
+        return item.name, build_tree(item, parent)
+    name = item.name.replace(".sql", "")
+    content = parent.read_text()
+    return (name, {"extname": ".sql", "content": content})
+
+
+def build_tree(resource, parent_path: Traversable):
+    return dict(
+        process_name(item, parent_path)
+        for item in resource.iterdir()
+        if item.is_dir() or item.name.endswith(".sql")
+    )
 
 
 class Sql:
@@ -128,4 +146,14 @@ class Sql:
         return response
 
     def get_sql(self, name: str) -> str:
-        return SQL.joinpath(f"{name}.sql").read_text()
+        return self._get_sql_with_filename(self._make_sql_filename(name))
+
+    def _make_sql_filename(self, name: str):
+        return f"{name}.sql"
+
+    def _get_sql_with_filename(self, filename: str) -> str:
+        return SQL.joinpath(filename).read_text()
+
+    def get_queries(self):
+        tree = build_tree(SQL, SQL)
+        return tree

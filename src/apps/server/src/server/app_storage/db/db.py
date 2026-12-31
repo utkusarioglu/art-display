@@ -143,3 +143,6 @@ class Db:
         return self.sql.execute_one(
             "v2/_cross/artist_with_most_works", [{"limit": limit}], True
         )
+
+    def get_queries(self):
+        return self.sql.get_queries()

@@ -90,5 +90,8 @@ class Storage:
     def get_image_of_source(self, source_code: str):
         return self.db.get_artwork_of_source(source_code)
 
+    def get_queries(self):
+        return self.db.get_queries()
+
 
 storage = Storage(config)

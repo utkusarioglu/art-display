@@ -18,6 +18,7 @@ from app_server.routes.api.stats import get_stats
 from app_server.routes.api.log import get_log
 from app_server.routes.api.display.firefox import get_display
 from app_server.routes.api.display.mouse import get_mouse
+from app_server.routes.sql.query_paths import get_sql_query_paths
 
 ENABLE_SQL_ROUTES = config.get_enable_sql_routes()
 ENABLE_SYS_ROUTES = config.get_enable_sys_routes()
@@ -91,6 +92,9 @@ ROUTES: RouteSpecDict = {
             },
             "/api/sql/query": {
                 "GET": get_sql_query,
+            },
+            "/api/sql/query-paths": {
+                "GET": get_sql_query_paths,
             },
         }
         if ENABLE_SQL_ROUTES
